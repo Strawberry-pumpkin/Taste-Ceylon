@@ -1,26 +1,12 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import { CAPTION_LANGUAGES, type Language } from "@/content/languages";
 import { CheckIcon, GlobeIcon } from "./icons";
-
-type Language = { code: string; name: string; font?: string; dir?: "rtl" };
 
 // TODO(product): the UI-language list is not defined. This reuses the minimum caption
 // languages from CLAUDE.md; confirm which languages the interface itself will ship in.
-const LANGUAGES: readonly Language[] = [
-  { code: "en", name: "English" },
-  { code: "fr", name: "Français" },
-  { code: "de", name: "Deutsch" },
-  { code: "es", name: "Español" },
-  { code: "it", name: "Italiano" },
-  { code: "ja", name: "日本語" },
-  { code: "zh", name: "中文" },
-  { code: "ko", name: "한국어" },
-  { code: "ta", name: "தமிழ்", font: "font-ta" },
-  { code: "hi", name: "हिन्दी" },
-  { code: "ru", name: "Русский" },
-  { code: "ar", name: "العربية", dir: "rtl" },
-];
+const LANGUAGES = CAPTION_LANGUAGES;
 
 // TODO(i18n): replace this localStorage store with the i18n layer's locale once it exists.
 const STORAGE_KEY = "rasa.lang";

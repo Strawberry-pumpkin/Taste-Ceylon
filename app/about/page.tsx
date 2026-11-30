@@ -1,5 +1,21 @@
-import { PageShell } from "@/components/layout/PageShell";
+import { AboutHero } from "@/components/about/AboutHero";
+import { FairToCooks } from "@/components/about/FairToCooks";
+import { LanguageBand } from "@/components/about/LanguageBand";
+import { RegionTiles } from "@/components/about/RegionTiles";
+import { WaysIn } from "@/components/about/WaysIn";
 
 export default function AboutPage() {
-  return <PageShell title="About" />;
+  return (
+    <main className="min-w-0 flex-1">
+      <AboutHero />
+      <WaysIn />
+      {/* TODO: 4 tinted step cards (between WaysIn and RegionTiles). */}
+      <RegionTiles />
+      {/* TODO: 4 sample cooks (between RegionTiles and FairToCooks). */}
+      <FairToCooks />
+      <LanguageBand />
+      {/* TODO: FAQ + help card, contact,
+          "Ready to cook?" band (CLAUDE.md > Screens > About). */}
+    </main>
+  );
 }

@@ -39,6 +39,23 @@ export function CameraIcon(props: IconProps) {
   );
 }
 
+export function UploadIcon(props: IconProps) {
+  return (
+    <Line {...props}>
+      <path d="M12 15V4.5M7.5 9 12 4.5 16.5 9M5 14.5V18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3.5" />
+    </Line>
+  );
+}
+
+export function SparkleIcon(props: IconProps) {
+  return (
+    <Line {...props}>
+      <path d="M10.5 4c.7 4 2.3 5.6 6.3 6.3-4 .7-5.6 2.3-6.3 6.3-.7-4-2.3-5.6-6.3-6.3 4-.7 5.6-2.3 6.3-6.3Z" />
+      <path d="M18 15.5c.3 1.6.9 2.2 2.5 2.5-1.6.3-2.2.9-2.5 2.5-.3-1.6-.9-2.2-2.5-2.5 1.6-.3 2.2-.9 2.5-2.5Z" />
+    </Line>
+  );
+}
+
 export function SearchIcon(props: IconProps) {
   return (
     <Line {...props}>
@@ -53,6 +70,15 @@ export function ClockIcon(props: IconProps) {
     <Line {...props}>
       <circle cx="12" cy="12" r="8.5" />
       <path d="M12 7.5V12l3 2" />
+    </Line>
+  );
+}
+
+/** Save / saved. Pass `fill="currentColor"` for the saved state. */
+export function HeartIcon(props: IconProps) {
+  return (
+    <Line {...props}>
+      <path d="M12 19.5s-7-4.3-7-9.6A3.9 3.9 0 0 1 8.9 6c1.3 0 2.4.6 3.1 1.6.7-1 1.8-1.6 3.1-1.6A3.9 3.9 0 0 1 19 9.9c0 5.3-7 9.6-7 9.6Z" />
     </Line>
   );
 }
@@ -78,6 +104,23 @@ export function CheckIcon(props: IconProps) {
   return (
     <Line {...props}>
       <path d="m5 12.5 4.5 4.5L19 7.5" />
+    </Line>
+  );
+}
+
+export function ChevronRightIcon(props: IconProps) {
+  return (
+    <Line {...props}>
+      <path d="m9.5 6 6 6-6 6" />
+    </Line>
+  );
+}
+
+export function ChefHatIcon(props: IconProps) {
+  return (
+    <Line {...props}>
+      <path d="M7 14.5A4 4 0 0 1 8 6.6a4.5 4.5 0 0 1 8 0 4 4 0 0 1 1 7.9V20H7Z" />
+      <path d="M7 17h10" />
     </Line>
   );
 }

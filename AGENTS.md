@@ -69,7 +69,7 @@ Never hard-code a hex value or pixel size in a component; add a token instead.
 | `--leaf` | #1F4A2A | Primary: main buttons, active nav, headers, links, logo |
 | `--leaf-deep` | #15351E | Pressed primary, dark panels |
 | `--leaf-done` | #2F6A37 | Ticked ingredients, finished steps, success |
-| `--cinnamon` | #A24D1C | Accent: ONLY pay, book, join and scan actions |
+| `--cinnamon` | #A24D1C | Accent: ONLY pay, book, join and scan actions (exceptions on About: the "West" region tag and Rasa's share in the fee bar) |
 | `--sand` | #F6F2EA | Page background (light only, no dark theme) |
 | `--card` | #FFFFFF | Cards, sheets, inputs |
 | `--ink` | #17261B | Body and heading text |
@@ -245,7 +245,7 @@ Esc; live captions in an `aria-live="polite"` region; images have real alt text.
 
 ## Do not
 - Add a dark theme, gradients on UI chrome, coloured headline words or emoji icons.
-- Use cinnamon for anything except pay/book/join/scan.
+- Use cinnamon for anything except pay/book/join/scan (only exceptions: the About "West" region tag and Rasa's share in the About fee bar).
 - Use `100vh` on phones (use `100dvh`), fixed pixel widths, or hover-only interactions.
 - Put text below 13 px, or let a layout scroll sideways at 360 px.
 - Hard-code a border-radius, or use `rounded-full` on anything that is not a pill or circle.

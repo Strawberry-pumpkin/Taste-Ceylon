@@ -23,6 +23,7 @@
   --alert: #c8402a; /* LIVE badge, leave call, errors */
   --footer: #142b19; /* footer band */
   --live-bg: #0d150f; /* live class screen */
+  --viewfinder: #132a31; /* Scan screen viewfinder */
   --tab-idle: #66706b; /* inactive tab-bar items */
 
   /* Text on leaf, cinnamon and footer */
@@ -39,6 +40,11 @@
   --plum-tint: #f6e9f0;
   --red-tint: #fcede9;
   --turmeric: #ddae45;
+
+  /* Notice box (e.g. "sample policy" on Legal). Always paired with an icon and words. */
+  --note-bg: #fbf1e6;
+  --note-line: #efd9c3;
+  --note-ink: #6a3a18; /* 9.4:1 on --note-bg */
 
   /* Spacing (4-pt). Tailwind's default scale already matches: s1 = p-1 ... s8 = p-14. */
   --s1: 4px;
@@ -61,6 +67,11 @@
   --row-card-w: 200px; /* phone side-scroll cards (next one peeks) */
   --grid-card-min: 220px; /* desktop auto-fill grids */
   --spice-dot: 6px; /* SpiceMeter dot */
+  --chip-h: 38px; /* Chip pill height */
+
+  /* Legal */
+  --legal-nav-w: 240px; /* desktop policy sidebar */
+  --legal-max: 720px; /* policy text column */
 
   /* Home hero */
   --hero-min-h: 560px;
@@ -86,6 +97,47 @@
   --glass-dark-filter: blur(14px);
   --glass-card-bg: rgb(255 255 255 / 0.9);
   --glass-card-filter: blur(18px) saturate(1.4);
+
+  /* About hero: full-bleed photo, giant headline, 3 figures, Sri Lanka outline with pins */
+  --about-hero-min-h: 640px;
+  --about-hero-min-h-desk: max(720px, 100dvh);
+  --about-headline-max: 7.5em; /* relative to the headline size: 4 lines on every width */
+  --about-stats-max: 720px;
+  --about-map-w: 180px; /* phones: faint, behind the copy */
+  --about-map-w-desk: clamp(220px, 24vw, 340px);
+  --about-map-opacity: 0.4; /* phones only */
+  --map-pin: 10px;
+  --map-stroke: var(--on-dark);
+  --map-fill: rgb(255 255 255 / 0.06);
+  --on-dark-line: rgb(255 255 255 / 0.22); /* hairline on a dark photo */
+
+  /* About region tiles: tag colours (white text, all >= 4.5:1) and the photo scrim */
+  --amber-deep: #9c5b0e; /* --amber is 3.6:1 with white text; this is 5.4:1 */
+  --tile-scrim: linear-gradient(
+    180deg,
+    rgb(13 21 15 / 0) 35%,
+    rgb(13 21 15 / 0.55) 60%,
+    rgb(13 21 15 / 0.9) 100%
+  );
+
+  /* About "Fair to cooks" panel */
+  --leaf-tint: #eef4ec;
+  --leaf-tint-line: #d7e5d2;
+
+  /* CaptionBar: black 66% + blur, over video or a photo */
+  --caption-bg: rgb(0 0 0 / 0.66);
+  --about-scrim: linear-gradient(
+    180deg,
+    rgb(13 21 15 / 0.55) 0%,
+    rgb(13 21 15 / 0.7) 45%,
+    rgb(13 21 15 / 0.92) 100%
+  );
+  --about-scrim-desk: linear-gradient(
+    90deg,
+    rgb(13 21 15 / 0.9) 0%,
+    rgb(13 21 15 / 0.78) 50%,
+    rgb(13 21 15 / 0.55) 100%
+  );
 
   /* Radius: base sizes (Safari, Firefox). Enlarged below where squircles are supported. */
   --r-tag: 6px;
@@ -155,10 +207,13 @@
   --color-alert: var(--alert);
   --color-footer: var(--footer);
   --color-live-bg: var(--live-bg);
+  --color-viewfinder: var(--viewfinder);
   --color-tab-idle: var(--tab-idle);
   --color-on-dark: var(--on-dark);
   --color-on-dark-mute: var(--on-dark-mute);
   --color-footer-line: var(--footer-line);
+  --color-on-dark-line: var(--on-dark-line);  --color-map-stroke: var(--map-stroke);
+  --color-map-fill: var(--map-fill);
   --color-amber: var(--amber);
   --color-amber-tint: var(--amber-tint);
   --color-blue: var(--blue);
@@ -167,6 +222,9 @@
   --color-plum-tint: var(--plum-tint);
   --color-red-tint: var(--red-tint);
   --color-turmeric: var(--turmeric);
+  --color-note: var(--note-bg);
+  --color-note-line: var(--note-line);
+  --color-note-ink: var(--note-ink);
 
   /* Fonts (variables set by next/font in app/layout.tsx): font-sans, font-si, font-ta */
   --font-sans: var(--font-nunito), ui-rounded, system-ui, sans-serif;
@@ -187,6 +245,7 @@
 
   /* Layout: max-w-content, px-gutter */
   --container-content: var(--content-max);
+  --container-legal: var(--legal-max);
   --spacing-gutter: var(--gutter);
 }
 
@@ -225,6 +284,27 @@
   --text-display-desk--line-height: 1.1;
   --text-display-desk--letter-spacing: -0.035em;
   --text-display-desk--font-weight: 700;
+
+  /* About hero: one giant headline and big figures */
+  --text-mega: 40px;
+  --text-mega--line-height: 1.02;
+  --text-mega--letter-spacing: -0.04em;
+  --text-mega--font-weight: 700;
+  --text-mega-desk: clamp(56px, 5.6vw, 88px);
+  --text-mega-desk--line-height: 1.02;
+  --text-mega-desk--letter-spacing: -0.04em;
+  --text-mega-desk--font-weight: 700;
+  --text-stat: 28px;
+  --text-stat--line-height: 1.05;
+  --text-stat--letter-spacing: -0.03em;
+  --text-stat--font-weight: 700;
+  --text-stat-desk: 60px;
+  --text-stat-desk--line-height: 1.05;
+  --text-stat-desk--letter-spacing: -0.03em;
+  --text-stat-desk--font-weight: 700;
+
+  /* Long-form reading (policies): leading-prose */
+  --leading-prose: 1.65;
 
   /* Elevation: shadow-card and shadow-nav only. Tailwind's default shadows are removed. */
   --shadow-*: initial;

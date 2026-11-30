@@ -11,6 +11,12 @@ export function formatPrice(usd: number) {
   return `$${Math.round(usd)}`;
 }
 
+/** US dollars, cents only when needed: 28 -> "$28", 23.8 -> "$23.80", 1.4 -> "$1.40". */
+export function formatMoney(usd: number) {
+  const cents = Math.round(usd * 100);
+  return cents % 100 === 0 ? `$${cents / 100}` : `$${(cents / 100).toFixed(2)}`;
+}
+
 /**
  * Short session label, e.g. "Thu 6 PM" or "Sat 10:30 AM", in `timeZone`
  * (omit for the viewer's own zone). TODO(i18n): pass the UI locale.

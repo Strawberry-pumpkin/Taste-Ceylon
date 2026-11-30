@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CONTACT } from "@/content/contact";
 import { RasaMark } from "./icons";
 
 // TODO(i18n): strings go through the i18n layer once it exists.
@@ -34,16 +35,6 @@ const GROUPS: readonly { title: string; links: readonly FooterLink[] }[] = [
     ],
   },
 ];
-
-// TODO(product): sample contact details from the design. Replace with real ones before
-// launch, then remove the "Sample contact details" note below.
-const CONTACT = {
-  email: "hello@rasa.example",
-  phone: { display: "+94 11 555 0142", tel: "+94115550142" },
-  whatsapp: { display: "+94 77 555 0142", wa: "94775550142" },
-  address: "Colombo 03, Sri Lanka",
-  hours: "Mon to Sat, 9 am to 6 pm (Sri Lanka time)",
-};
 
 // Static on purpose: Cache Components can't prerender `new Date()`. Update yearly.
 const COPYRIGHT_YEAR = 2026;
