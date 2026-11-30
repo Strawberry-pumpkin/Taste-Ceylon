@@ -1,5 +1,14 @@
-import { PageShell } from "@/components/layout/PageShell";
+import { HomeHero } from "@/components/home/HomeHero";
+import { ClassesThisWeek } from "@/components/home/ClassesThisWeek";
+import { PopularDishes } from "@/components/home/PopularDishes";
 
 export default function HomePage() {
-  return <PageShell title="Home" />;
+  return (
+    <main className="min-w-0 flex-1 pb-12">
+      <HomeHero />
+      {/* TODO: live banner (CLAUDE.md > Screens > Home). */}
+      <PopularDishes />
+      <ClassesThisWeek />
+    </main>
+  );
 }

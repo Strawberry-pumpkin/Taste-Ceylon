@@ -28,6 +28,7 @@
   /* Text on leaf, cinnamon and footer */
   --on-dark: #ffffff;
   --on-dark-mute: #d3e6d1;
+  --footer-line: rgb(255 255 255 / 0.12); /* hairline on the footer band */
 
   /* Tints: admin priority and About accents only. Always pair with an icon and a word. */
   --amber: #c47417;
@@ -50,6 +51,41 @@
   --s8: 56px;
   --gutter: 16px;
   --content-max: 1200px;
+
+  /* Navigation */
+  --tabbar-row: 52px; /* phone TabBar item row */
+  --tabbar-pad: 10px; /* TabBar padding-bottom, added to the safe-area inset */
+  --menu-max-h: 420px; /* dropdown menus (language) */
+
+  /* Cards and lists */
+  --row-card-w: 200px; /* phone side-scroll cards (next one peeks) */
+  --grid-card-min: 220px; /* desktop auto-fill grids */
+  --spice-dot: 6px; /* SpiceMeter dot */
+
+  /* Home hero */
+  --hero-min-h: 560px;
+  --hero-copy-max: 600px; /* title, intro and search column */
+  --hero-card-w: 400px; /* desktop "Identify a dish" card */
+  --hero-parallax: 0.35;
+  /* Photo scrims (on the photo, not UI chrome): darken behind the text. */
+  --hero-scrim: linear-gradient(
+    180deg,
+    rgb(13 21 15 / 0.25) 0%,
+    rgb(13 21 15 / 0.55) 45%,
+    rgb(13 21 15 / 0.85) 100%
+  );
+  --hero-scrim-desk: linear-gradient(
+    90deg,
+    rgb(13 21 15 / 0.82) 0%,
+    rgb(13 21 15 / 0.6) 45%,
+    rgb(13 21 15 / 0.2) 100%
+  );
+  /* Frosted field and card over a dark photo */
+  --glass-dark-bg: rgb(255 255 255 / 0.12);
+  --glass-dark-line: rgb(255 255 255 / 0.28);
+  --glass-dark-filter: blur(14px);
+  --glass-card-bg: rgb(255 255 255 / 0.9);
+  --glass-card-filter: blur(18px) saturate(1.4);
 
   /* Radius: base sizes (Safari, Firefox). Enlarged below where squircles are supported. */
   --r-tag: 6px;
@@ -122,6 +158,7 @@
   --color-tab-idle: var(--tab-idle);
   --color-on-dark: var(--on-dark);
   --color-on-dark-mute: var(--on-dark-mute);
+  --color-footer-line: var(--footer-line);
   --color-amber: var(--amber);
   --color-amber-tint: var(--amber-tint);
   --color-blue: var(--blue);
@@ -212,6 +249,37 @@
   background-color: var(--glass-header-bg);
   -webkit-backdrop-filter: var(--glass-header-filter);
   backdrop-filter: var(--glass-header-filter);
+}
+
+/* Frosted surfaces over a dark photo (Home hero search field and scan card). */
+@utility glass-dark {
+  background-color: var(--glass-dark-bg);
+  border-color: var(--glass-dark-line);
+  -webkit-backdrop-filter: var(--glass-dark-filter);
+  backdrop-filter: var(--glass-dark-filter);
+}
+
+@utility glass-card {
+  background-color: var(--glass-card-bg);
+  -webkit-backdrop-filter: var(--glass-card-filter);
+  backdrop-filter: var(--glass-card-filter);
+}
+
+/* Side-scrolling rows: no visible scrollbar (still scrolls by touch, wheel and keyboard). */
+@utility scrollbar-none {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility hero-scrim {
+  background-image: var(--hero-scrim);
+
+  @variant desk {
+    background-image: var(--hero-scrim-desk);
+  }
 }
 
 /* ==========================================================================
