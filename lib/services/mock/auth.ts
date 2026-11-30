@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import type { Auth, Role, Session } from "../auth";
 
 /**
@@ -12,14 +13,20 @@ export const MOCK_USERS: Record<Role, Session> = {
   admin: { userId: "u_admin", name: "Sample admin", role: "admin" },
 };
 
-function isRole(value: string): value is Role {
-  return value in MOCK_USERS;
+export const MOCK_ROLE_COOKIE = "mock_role";
+
+function isRole(value: string | undefined): value is Role {
+  return value !== undefined && value in MOCK_USERS;
 }
 
-/** Pick who you are signed in as with MOCK_SESSION_ROLE in .env.local; unset = signed out. */
+/**
+ * Who you are signed in as: the `mock_role` cookie, else MOCK_SESSION_ROLE in .env.local.
+ * Neither set = signed out. Reading cookies() keeps the session a per-request value.
+ */
 export const mockAuth: Auth = {
   async getSession() {
-    const role = process.env.MOCK_SESSION_ROLE;
-    return role && isRole(role) ? MOCK_USERS[role] : null;
+    const fromCookie = (await cookies()).get(MOCK_ROLE_COOKIE)?.value;
+    const role = fromCookie ?? process.env.MOCK_SESSION_ROLE;
+    return isRole(role) ? MOCK_USERS[role] : null;
   },
 };

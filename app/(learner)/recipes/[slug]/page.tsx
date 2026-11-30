@@ -1,7 +1,19 @@
+import { Suspense } from "react";
 import { PageShell } from "@/components/layout/PageShell";
 
-export default async function RecipePage(props: PageProps<"/recipes/[slug]">) {
-  const { slug } = await props.params;
+type Params = PageProps<"/recipes/[slug]">["params"];
 
-  return <PageShell title="Recipe">{slug}</PageShell>;
+export default function RecipePage(props: PageProps<"/recipes/[slug]">) {
+  return (
+    <PageShell title="Recipe">
+      <Suspense fallback={null}>
+        <RecipeDetail params={props.params} />
+      </Suspense>
+    </PageShell>
+  );
+}
+
+async function RecipeDetail({ params }: { params: Params }) {
+  const { slug } = await params;
+  return <>{slug}</>;
 }

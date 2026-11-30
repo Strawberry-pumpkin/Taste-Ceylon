@@ -26,16 +26,22 @@ for look and behaviour: https://claude.ai/artifact/TSvqaXMothjQGBA8BE5b4D
 - `pnpm dev` · `pnpm build` · `pnpm lint` · `pnpm typecheck` (tsc --noEmit)
 - `pnpm test` (Vitest + Testing Library) · `pnpm test:e2e` (Playwright, phone + desktop projects)
 - Server Components by default; add `"use client"` only for interactive leaves.
+- Cache Components is on: anything that reads the session, `cookies()`, `params` or `searchParams` must
+  render inside `<Suspense>` (see `components/auth/RequireSession.tsx`), never at a layout's top level.
+  Locally, pick the mock user with a `mock_role` cookie or `MOCK_SESSION_ROLE` (learner, cook, moderator,
+  support, admin).
 - No new dependency without a clear reason stated in the PR.
 
 ## Structure
 ```
 app/(learner)/            page.tsx (Home), recipes/, recipes/[slug]/, scan/, classes/,
                           classes/[id]/, checkout/, bookings/[id]/, live/[id]/, profile/
-app/(cook)/studio/        page.tsx, new/, live/[id]/
+app/(auth)/               login/, signup/, verify/, reset/, staff/login/   (no staff sign-up)
+app/(cook)/studio/        page.tsx, new/, live/[id]/, classes/[id]/edit/, earnings/, profile/
 app/about/  app/legal/[slug]/  app/admin/[section]/   (staff only, role-gated)
 components/ui/            Button, Chip, Tag, Card, IconButton, Segmented, Stepper, Sheet, Toast
 components/layout/        TopNav, TabBar, Header, Footer, PageShell
+components/auth/          RequireSession (every sign-in and role check)
 components/               DishCard, ClassCard, SpiceMeter, IngredientRow, StepRow, CaptionBar
 lib/services/             interfaces + mock/ implementations (see Services)
 lib/tokens.ts             token values for JS (charts, canvas); CSS reads app/globals.css

@@ -1,11 +1,14 @@
-import { redirect } from "next/navigation";
-import { auth } from "@/lib/services";
+import { Suspense } from "react";
+import { RequireSession } from "@/components/auth/RequireSession";
 import { isStaff } from "@/lib/services/auth";
 
-export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
-  const session = await auth.getSession();
-  if (!session || !isStaff(session.role)) redirect("/staff/login");
-
+export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   // Grouped 248 px sidebar on desk; section chips on phones.
-  return <>{children}</>;
+  return (
+    <Suspense fallback={null}>
+      <RequireSession signInHref="/staff/login" allow={isStaff} deniedHref="/staff/login">
+        {children}
+      </RequireSession>
+    </Suspense>
+  );
 }

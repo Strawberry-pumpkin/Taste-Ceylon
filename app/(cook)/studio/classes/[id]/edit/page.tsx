@@ -1,7 +1,19 @@
+import { Suspense } from "react";
 import { PageShell } from "@/components/layout/PageShell";
 
-export default async function EditClassPage(props: PageProps<"/studio/classes/[id]/edit">) {
-  const { id } = await props.params;
+type Params = PageProps<"/studio/classes/[id]/edit">["params"];
 
-  return <PageShell title="Edit class">{id}</PageShell>;
+export default function EditClassPage(props: PageProps<"/studio/classes/[id]/edit">) {
+  return (
+    <PageShell title="Edit class">
+      <Suspense fallback={null}>
+        <EditClassDetail params={props.params} />
+      </Suspense>
+    </PageShell>
+  );
+}
+
+async function EditClassDetail({ params }: { params: Params }) {
+  const { id } = await params;
+  return <>{id}</>;
 }

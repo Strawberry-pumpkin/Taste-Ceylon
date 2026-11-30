@@ -1,10 +1,13 @@
-import { redirect } from "next/navigation";
+import { Suspense } from "react";
+import { RequireSession, loginHref } from "@/components/auth/RequireSession";
 import { PageShell } from "@/components/layout/PageShell";
-import { auth } from "@/lib/services";
 
-export default async function ProfilePage() {
-  const session = await auth.getSession();
-  if (!session) redirect(`/login?next=${encodeURIComponent("/profile")}`);
-
-  return <PageShell title="Profile" />;
+export default function ProfilePage() {
+  return (
+    <Suspense fallback={null}>
+      <RequireSession signInHref={loginHref("/profile")}>
+        <PageShell title="Profile" />
+      </RequireSession>
+    </Suspense>
+  );
 }

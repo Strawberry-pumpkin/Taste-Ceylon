@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { PageShell } from "@/components/layout/PageShell";
 
@@ -20,8 +21,16 @@ export function generateStaticParams() {
   return Object.keys(SECTIONS).map((section) => ({ section }));
 }
 
-export default async function AdminSectionPage(props: PageProps<"/admin/[section]">) {
-  const { section } = await props.params;
+export default function AdminSectionPage(props: PageProps<"/admin/[section]">) {
+  return (
+    <Suspense fallback={null}>
+      <AdminSection params={props.params} />
+    </Suspense>
+  );
+}
+
+async function AdminSection({ params }: { params: PageProps<"/admin/[section]">["params"] }) {
+  const { section } = await params;
   if (!isSection(section)) notFound();
 
   return <PageShell title={SECTIONS[section]} />;
