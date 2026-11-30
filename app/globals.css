@@ -1,26 +1,250 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   Design tokens (source of truth). See "Design tokens" in CLAUDE.md / AGENTS.md.
+   Raw values live on :root so plain CSS and lib/tokens.ts can read them;
+   the @theme block below maps them to Tailwind utilities.
+   Light theme only: there is no dark theme.
+   ========================================================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Core colours */
+  --leaf: #1f4a2a; /* primary: main buttons, active nav, headers, links, logo */
+  --leaf-deep: #15351e; /* pressed primary, dark panels */
+  --leaf-done: #2f6a37; /* ticked ingredients, finished steps, success */
+  --cinnamon: #a24d1c; /* accent: ONLY pay, book, join and scan actions */
+  --sand: #f6f2ea; /* page background */
+  --card: #ffffff; /* cards, sheets, inputs */
+  --ink: #17261b; /* body and heading text */
+  --mute: #5c6864; /* secondary text, inactive nav */
+  --line: #e6dfd3; /* hairlines, card and input borders */
+  --chip: #efe9df; /* tags, segmented track, quiet fills */
+  --avatar: #e7ddcd; /* initials avatars */
+  --alert: #c8402a; /* LIVE badge, leave call, errors */
+  --footer: #142b19; /* footer band */
+  --live-bg: #0d150f; /* live class screen */
+  --tab-idle: #66706b; /* inactive tab-bar items */
+
+  /* Text on leaf, cinnamon and footer */
+  --on-dark: #ffffff;
+  --on-dark-mute: #d3e6d1;
+
+  /* Tints: admin priority and About accents only. Always pair with an icon and a word. */
+  --amber: #c47417;
+  --amber-tint: #fcf1e2;
+  --blue: #2d4677;
+  --blue-tint: #e8edf7;
+  --plum: #7a2f57;
+  --plum-tint: #f6e9f0;
+  --red-tint: #fcede9;
+  --turmeric: #ddae45;
+
+  /* Spacing (4-pt). Tailwind's default scale already matches: s1 = p-1 ... s8 = p-14. */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 56px;
+  --gutter: 16px;
+  --content-max: 1200px;
+
+  /* Radius: base sizes (Safari, Firefox). Enlarged below where squircles are supported. */
+  --r-tag: 6px;
+  --r-s: 8px;
+  --r-1: 10px;
+  --r-btn: 12px;
+  --r-2: 14px;
+  --r-3: 20px;
+
+  /* Glass */
+  --glass-nav-bg: rgb(255 255 255 / 0.82);
+  --glass-nav-filter: blur(18px) saturate(1.4);
+  --glass-tab-bg: rgb(255 255 255 / 0.96);
+  --glass-tab-filter: blur(12px);
+  --glass-header-bg: color-mix(in srgb, var(--sand) 88%, transparent);
+  --glass-header-filter: blur(14px);
+
+  /* Motion */
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-push: 360ms; /* phone: detail slides in from the right */
+  --dur-fade-out: 160ms; /* tab switch / desktop: old page fades out */
+  --dur-rise: 300ms; /* tab switch / desktop: new page rises 10px */
+  --dur-hero: 440ms; /* shared `hero` photo morph */
+  --push-shift: 26%; /* how far the old page shifts left on push */
+  --rise-distance: 10px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+/* Squircle corners where supported (Chromium 139+). Pills and circles stay round. */
+@supports (corner-shape: squircle) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --r-tag: 10px;
+    --r-s: 13px;
+    --r-1: 16px;
+    --r-btn: 18px;
+    --r-2: 22px;
+    --r-3: 32px;
+  }
+
+  *,
+  *::before,
+  *::after {
+    corner-shape: squircle;
+  }
+
+  .rounded-full {
+    corner-shape: round;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ==========================================================================
+   Tailwind mapping. `inline` makes utilities use var(--leaf) etc. directly.
+   ========================================================================== */
+
+@theme inline {
+  /* Colours: bg-leaf, text-ink, border-line, bg-leaf-deep, text-on-dark-mute ... */
+  --color-leaf: var(--leaf);
+  --color-leaf-deep: var(--leaf-deep);
+  --color-leaf-done: var(--leaf-done);
+  --color-cinnamon: var(--cinnamon);
+  --color-sand: var(--sand);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-chip: var(--chip);
+  --color-avatar: var(--avatar);
+  --color-alert: var(--alert);
+  --color-footer: var(--footer);
+  --color-live-bg: var(--live-bg);
+  --color-tab-idle: var(--tab-idle);
+  --color-on-dark: var(--on-dark);
+  --color-on-dark-mute: var(--on-dark-mute);
+  --color-amber: var(--amber);
+  --color-amber-tint: var(--amber-tint);
+  --color-blue: var(--blue);
+  --color-blue-tint: var(--blue-tint);
+  --color-plum: var(--plum);
+  --color-plum-tint: var(--plum-tint);
+  --color-red-tint: var(--red-tint);
+  --color-turmeric: var(--turmeric);
+
+  /* Fonts (variables set by next/font in app/layout.tsx): font-sans, font-si, font-ta */
+  --font-sans: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+  --font-si: var(--font-sinhala), var(--font-nunito), sans-serif;
+  --font-ta: var(--font-tamil), var(--font-nunito), sans-serif;
+
+  /* Radius: rounded-tag, rounded-badge, rounded-r1, rounded-btn, rounded-r2, rounded-r3.
+     (`rounded-s` is a built-in logical utility in Tailwind v4, so --r-s maps to `badge`.) */
+  --radius-tag: var(--r-tag);
+  --radius-badge: var(--r-s);
+  --radius-r1: var(--r-1);
+  --radius-btn: var(--r-btn);
+  --radius-r2: var(--r-2);
+  --radius-r3: var(--r-3);
+
+  /* Motion: ease-standard */
+  --ease-standard: var(--ease);
+
+  /* Layout: max-w-content, px-gutter */
+  --container-content: var(--content-max);
+  --spacing-gutter: var(--gutter);
+}
+
+@theme {
+  /* Breakpoints: desk: (phone -> web layout) and wide: */
+  --breakpoint-desk: 900px;
+  --breakpoint-wide: 1250px;
+
+  /* Type scale. Phone sizes by default; use the -desk sizes behind `desk:`. */
+  --text-tab: 11px; /* tab-bar label only; everything else is >= 13px */
+  --text-tab--line-height: 1.2;
+  --text-tab--font-weight: 600;
+  --text-cap: 13px;
+  --text-cap--line-height: 1.4;
+  --text-sm: 14px;
+  --text-sm--line-height: 1.45;
+  --text-base: 16px;
+  --text-base--line-height: 1.5;
+  --text-h2: 19px;
+  --text-h2--line-height: 1.25;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h2--font-weight: 700;
+  --text-h1: 30px;
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.03em;
+  --text-h1--font-weight: 700;
+  --text-h1-desk: 40px;
+  --text-h1-desk--line-height: 1.1;
+  --text-h1-desk--letter-spacing: -0.03em;
+  --text-h1-desk--font-weight: 700;
+  --text-display: 30px;
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.035em;
+  --text-display--font-weight: 700;
+  --text-display-desk: 54px;
+  --text-display-desk--line-height: 1.1;
+  --text-display-desk--letter-spacing: -0.035em;
+  --text-display-desk--font-weight: 700;
+
+  /* Elevation: shadow-card and shadow-nav only. Tailwind's default shadows are removed. */
+  --shadow-*: initial;
+  --shadow-card: 0 1px 2px rgb(20 40 24 / 0.04);
+  --shadow-nav: 0 10px 30px -12px rgb(20 40 24 / 0.25), 0 2px 6px rgb(20 40 24 / 0.05);
+}
+
+/* Glass surfaces */
+@utility glass-nav {
+  background-color: var(--glass-nav-bg);
+  -webkit-backdrop-filter: var(--glass-nav-filter);
+  backdrop-filter: var(--glass-nav-filter);
+}
+
+@utility glass-tab {
+  background-color: var(--glass-tab-bg);
+  -webkit-backdrop-filter: var(--glass-tab-filter);
+  backdrop-filter: var(--glass-tab-filter);
+}
+
+@utility glass-header {
+  background-color: var(--glass-header-bg);
+  -webkit-backdrop-filter: var(--glass-header-filter);
+  backdrop-filter: var(--glass-header-filter);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+@layer base {
+  body {
+    background-color: var(--sand);
+    color: var(--ink);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--cinnamon);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }

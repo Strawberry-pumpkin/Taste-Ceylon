@@ -9,7 +9,7 @@ agents; when you change a rule, change it in both files.
 - After UI changes, run the Playwright screenshot test for the screens you touched on both
   projects (`pnpm test:e2e --project=iphone-15 --project=desktop`) and look at the images.
 - Reuse `components/ui` before writing new markup. Use token classes (`bg-leaf`, `rounded-r2`);
-  if a value is missing, add it to `app/globals.css` and `tailwind.config.ts` first.
+  if a value is missing, add it to `app/globals.css` (`:root` + `@theme`) first.
 - Do not invent product rules (prices, fees, refund terms, languages). Leave a
   `TODO(product):` comment and mention it in your summary.
 - Never commit secrets or `.env*` files. Commit only when asked, as Conventional Commits.
@@ -44,7 +44,8 @@ public/img/               dish photos, `<slug>.jpg`, square, min 1200 px
 ```
 
 ## Design tokens
-Defined once as CSS variables in `app/globals.css` and mapped in `tailwind.config.ts`.
+Defined once as CSS variables in `app/globals.css` and mapped to Tailwind v4 utilities with `@theme`
+in the same file (there is no `tailwind.config.ts`).
 Never hard-code a hex value or pixel size in a component; add a token instead.
 
 | Token | Value | Use |
@@ -118,32 +119,21 @@ turn it all off under prefers-reduced-motion. Ease `cubic-bezier(.32,.72,0,1)`.
 **Breakpoints.** Mobile first. `desk` = min-width 900 px (phone → web layout); `wide` = 1250 px.
 Design and test the phone layout at **393 × 852** (iPhone 15/16) and check 360 px wide.
 
-```ts
-// tailwind.config.ts (excerpt). Tailwind's default spacing already matches: p-4 = 16px.
-theme: {
-  screens: { desk: '900px', wide: '1250px' },
-  extend: {
-    colors: {
-      leaf: { DEFAULT: 'var(--leaf)', deep: 'var(--leaf-deep)', done: 'var(--leaf-done)' },
-      cinnamon: 'var(--cinnamon)', sand: 'var(--sand)', card: 'var(--card)', ink: 'var(--ink)',
-      mute: 'var(--mute)', line: 'var(--line)', chip: 'var(--chip)', alert: 'var(--alert)',
-      footer: 'var(--footer)', avatar: 'var(--avatar)', 'live-bg': 'var(--live-bg)',
-    },
-    fontFamily: { sans: ['var(--font-nunito)', 'ui-rounded', 'system-ui', 'sans-serif'],
-      si: ['var(--font-sinhala)', 'var(--font-nunito)'], ta: ['var(--font-tamil)', 'var(--font-nunito)'] },
-    fontSize: { cap: ['13px', '1.4'], sm: ['14px', '1.45'], base: ['16px', '1.5'],
-      h2: ['19px', { lineHeight: '1.25', letterSpacing: '-0.02em', fontWeight: '700' }],
-      h1: ['30px', { lineHeight: '1.1', letterSpacing: '-0.03em', fontWeight: '700' }],
-      'h1-desk': ['40px', { lineHeight: '1.1', letterSpacing: '-0.03em', fontWeight: '700' }],
-      display: ['54px', { lineHeight: '1.05', letterSpacing: '-0.035em', fontWeight: '700' }] },
-    borderRadius: { tag: 'var(--r-tag)', s: 'var(--r-s)', r1: 'var(--r-1)', btn: 'var(--r-btn)',
-      r2: 'var(--r-2)', r3: 'var(--r-3)', full: '9999px' },
-    boxShadow: { card: '0 1px 2px rgb(20 40 24 / .04)',
-      nav: '0 10px 30px -12px rgb(20 40 24 / .25), 0 2px 6px rgb(20 40 24 / .05)' },
-    maxWidth: { content: '1200px' },
-  },
-}
+```css
+/* app/globals.css (Tailwind v4: no tailwind.config.ts). Raw values on :root, mapped with @theme. */
+@theme inline { --color-leaf: var(--leaf); /* ...every colour token */ --radius-r2: var(--r-2); }
+@theme { --breakpoint-desk: 900px; --breakpoint-wide: 1250px; --text-h1: 30px; /* ... */ }
 ```
+Classes: colours `bg-leaf` `bg-leaf-deep` `text-leaf-done` `bg-cinnamon` `bg-sand` `bg-card` `text-ink`
+`text-mute` `border-line` `bg-chip` `bg-avatar` `text-alert` `bg-footer` `bg-live-bg` `text-tab-idle`
+`text-on-dark` `text-on-dark-mute`; tints `text-amber`/`bg-amber-tint`, `blue`/`blue-tint`,
+`plum`/`plum-tint`, `bg-red-tint`, `bg-turmeric`. Fonts `font-sans` (Nunito, default) `font-si` `font-ta`.
+Type `text-tab` `text-cap` `text-sm` `text-base` `text-h2` `text-h1 desk:text-h1-desk`
+`text-display desk:text-display-desk`. Radius `rounded-tag` `rounded-badge` (= `--r-s`; Tailwind v4's
+`rounded-s` is a logical start-side utility) `rounded-r1` `rounded-btn` `rounded-r2` `rounded-r3`
+`rounded-full`. Elevation `shadow-card` `shadow-nav` (default Tailwind shadows are removed). Glass
+`glass-nav` `glass-tab` `glass-header`. Motion `ease-standard`; durations in `--dur-*` variables.
+Layout `max-w-content` `px-gutter`; spacing uses Tailwind's default 4-px scale (`p-4` = 16 px).
 
 ## Mobile layout rules (must match the prototype)
 - Base styles are the phone design. Desktop changes go behind `desk:`; never the other way round.
@@ -225,6 +215,8 @@ Secrets only in env vars (`.env.local`, never committed).
 
 ## Admin and moderation
 - `/admin` is staff only (moderator, support, admin); the only public link is "Staff sign-in".
+- Staff accounts are added by hand in the database; there is no staff sign-up page or invite flow.
+  `/signup` only creates learner and cook accounts and must never grant a staff role.
 - Each case: what happened, evidence, then ONE suggested action and its effect. Safe decisions are
   one click with an 8 s undo; suspend, reject and end-class ask to confirm.
 - Automatic checks only hold content; a person decides (reason, notice, appeal, audit log). Staff
