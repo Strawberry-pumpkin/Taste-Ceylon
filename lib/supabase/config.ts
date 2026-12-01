@@ -1,8 +1,10 @@
 export function getSupabaseConfig() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
-  if (!url || !anonKey) return null;
-  return { url, anonKey };
+  // Public key for the browser and server clients; RLS protects the data.
+  const publishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim();
+  // A placeholder such as "..." counts as not configured (mock services), not a crash.
+  if (!url || !publishableKey || !URL.canParse(url) || !/^https?:\/\//.test(url)) return null;
+  return { url, publishableKey };
 }
 
 export function isSupabaseConfigured(): boolean {
