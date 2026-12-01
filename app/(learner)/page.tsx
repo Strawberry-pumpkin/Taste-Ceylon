@@ -1,10 +1,15 @@
+import { Suspense } from "react";
 import { HomeHero } from "@/components/home/HomeHero";
 import { ClassesThisWeek } from "@/components/home/ClassesThisWeek";
 import { PopularDishes } from "@/components/home/PopularDishes";
+import { WelcomeBanner } from "@/components/home/WelcomeBanner";
 
-export default function HomePage() {
+export default function HomePage(props: PageProps<"/">) {
   return (
     <main className="min-w-0 flex-1 pb-12">
+      <Suspense fallback={null}>
+        <WelcomeBanner searchParams={props.searchParams} />
+      </Suspense>
       <HomeHero />
       {/* TODO: live banner (CLAUDE.md > Screens > Home). */}
       <PopularDishes />
