@@ -13,6 +13,13 @@ export interface Session {
   userId: string;
   name: string;
   role: Role;
+  email?: string;
+  captionLang?: string;
+  city?: string | null;
+  avatarUrl?: string | null;
+  status?: "active" | "suspended";
+  suspendedReason?: string | null;
+  aal?: "aal1" | "aal2";
 }
 
 /**

@@ -72,7 +72,7 @@ function PolicyArticle({ policy }: { policy: Policy }) {
       ) : null}
 
       {policy.sections.map((section) => (
-        <section key={section.id} aria-labelledby={section.id}>
+        <section key={section.id} data-reveal aria-labelledby={section.id}>
           <h2 id={section.id} className="mb-2 mt-7 scroll-mt-6 text-h2 desk:scroll-mt-28">
             {section.heading}
           </h2>

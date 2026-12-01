@@ -1,40 +1,14 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
-import { CAPTION_LANGUAGES, type Language } from "@/content/languages";
+import { useEffect, useId, useRef, useState } from "react";
+import type { Language } from "@/content/languages";
+import { LANGUAGES, useLanguage } from "@/lib/use-language";
 import { CheckIcon, GlobeIcon } from "./icons";
-
-// TODO(product): the UI-language list is not defined. This reuses the minimum caption
-// languages from CLAUDE.md; confirm which languages the interface itself will ship in.
-const LANGUAGES = CAPTION_LANGUAGES;
-
-// TODO(i18n): replace this localStorage store with the i18n layer's locale once it exists.
-const STORAGE_KEY = "rasa.lang";
-const DEFAULT_CODE = "en";
-const listeners = new Set<() => void>();
-
-function subscribe(onChange: () => void) {
-  listeners.add(onChange);
-  window.addEventListener("storage", onChange);
-  return () => {
-    listeners.delete(onChange);
-    window.removeEventListener("storage", onChange);
-  };
-}
-
-function readCode() {
-  const saved = window.localStorage.getItem(STORAGE_KEY);
-  return saved && LANGUAGES.some((l) => l.code === saved) ? saved : DEFAULT_CODE;
-}
-
-function writeCode(code: string) {
-  window.localStorage.setItem(STORAGE_KEY, code);
-  listeners.forEach((l) => l());
-}
 
 export function LanguageMenu() {
   const [open, setOpen] = useState(false);
-  const code = useSyncExternalStore(subscribe, readCode, () => DEFAULT_CODE);
+  const [current, setCode] = useLanguage();
+  const code = current.code;
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const listId = useId();
@@ -58,10 +32,8 @@ export function LanguageMenu() {
     };
   }, [open]);
 
-  const current = LANGUAGES.find((l) => l.code === code) ?? LANGUAGES[0];
-
   function choose(next: Language) {
-    writeCode(next.code);
+    setCode(next.code);
     setOpen(false);
     buttonRef.current?.focus();
   }

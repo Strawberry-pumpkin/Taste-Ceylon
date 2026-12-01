@@ -9,9 +9,14 @@ type SectionHeaderProps = {
 };
 
 /** Home section title with a "See all" link on the right. */
-export function SectionHeader({ id, title, seeAllHref, seeAllLabel }: SectionHeaderProps) {
+export function SectionHeader({
+  id,
+  title,
+  seeAllHref,
+  seeAllLabel,
+}: SectionHeaderProps) {
   return (
-    <div className="flex items-baseline justify-between gap-4 px-gutter desk:px-0">
+    <div data-reveal className="flex items-baseline justify-between gap-4 px-gutter desk:px-0">
       <h2 id={id} className="text-h2 text-ink">
         {title}
       </h2>

@@ -21,7 +21,7 @@ export function FairToCooks() {
 
   return (
     <section aria-labelledby="fair-title" className="mx-auto w-full max-w-content px-gutter py-12 desk:py-20">
-      <div className="grid items-center gap-8 rounded-r3 border border-(--leaf-tint-line) bg-(--leaf-tint) p-6 desk:grid-cols-2 desk:gap-12 desk:p-10 wide:p-14">
+      <div data-reveal-group className="grid items-center gap-8 rounded-r3 border border-(--leaf-tint-line) bg-(--leaf-tint) p-6 desk:grid-cols-2 desk:gap-12 desk:p-10 wide:p-14">
         <div className="min-w-0">
           <span className="inline-flex h-9 items-center gap-2 rounded-full bg-card px-3.5 text-sm font-semibold text-leaf">
             <ChefHatIcon className="size-5" />

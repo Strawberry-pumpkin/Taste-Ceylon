@@ -1,5 +1,47 @@
-import { PageShell } from "@/components/layout/PageShell";
+import { Suspense } from "react";
+import { AuthFrame } from "@/components/auth/AuthFrame";
+import { VerifyForm } from "@/components/auth/VerifyForm";
+import { isSupabaseConfigured, safeNextPath } from "@/lib/supabase/config";
 
-export default function CheckYourEmailPage() {
-  return <PageShell title="Check your email" />;
+export default function VerifyEmailPage(props: PageProps<"/verify">) {
+  return (
+    <Suspense fallback={null}>
+      <VerifyContent searchParams={props.searchParams} />
+    </Suspense>
+  );
+}
+
+async function VerifyContent({
+  searchParams,
+}: {
+  searchParams: PageProps<"/verify">["searchParams"];
+}) {
+  const params = await searchParams;
+  const email = typeof params.email === "string" ? params.email : "";
+  const wants = params.wants === "teach" ? "teach" : "learn";
+  const name = typeof params.name === "string" ? params.name : "";
+  const nextRaw = typeof params.next === "string" ? params.next : "/";
+
+  return (
+    <AuthFrame
+      title="Check your email"
+      subtitle={
+        email
+          ? `Enter the 6-digit code we sent to ${email}.`
+          : "Enter the 6-digit verification code we sent to your email."
+      }
+      photoSrc="/dhal.jpg"
+      photoAlt="Clay bowl of Sri Lankan dhal curry with curry leaves"
+      backHref="/signup"
+      backLabel="Back to sign up"
+    >
+      <VerifyForm
+        email={email}
+        wants={wants}
+        name={name}
+        nextPath={safeNextPath(nextRaw, "/")}
+        supabaseReady={isSupabaseConfigured()}
+      />
+    </AuthFrame>
+  );
 }
