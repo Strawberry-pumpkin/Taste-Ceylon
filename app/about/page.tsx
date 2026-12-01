@@ -1,8 +1,11 @@
+import { PHOTO_HERO_VIEWPORT } from "@/lib/photo-hero-viewport";
 import { AboutHero } from "@/components/about/AboutHero";
 import { FairToCooks } from "@/components/about/FairToCooks";
 import { LanguageBand } from "@/components/about/LanguageBand";
 import { RegionTiles } from "@/components/about/RegionTiles";
 import { WaysIn } from "@/components/about/WaysIn";
+
+export const viewport = PHOTO_HERO_VIEWPORT;
 
 export default function AboutPage() {
   return (

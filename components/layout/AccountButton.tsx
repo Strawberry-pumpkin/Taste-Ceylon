@@ -2,9 +2,10 @@ import Link from "next/link";
 import { auth } from "@/lib/services";
 import { loginHref } from "@/components/auth/RequireSession";
 
-function initials(name: string) {
+export function initials(name: string) {
   const parts = name.trim().split(/\s+/).filter(Boolean);
-  const letters = parts.length > 1 ? parts[0][0] + parts[parts.length - 1][0] : (parts[0] ?? "").slice(0, 2);
+  const letters =
+    parts.length > 1 ? parts[0][0] + parts[parts.length - 1][0] : (parts[0] ?? "").slice(0, 2);
   return letters.toUpperCase();
 }
 

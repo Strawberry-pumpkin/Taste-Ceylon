@@ -1,0 +1,66 @@
+"use client";
+
+import { useEffect, useId, useRef, type ReactNode } from "react";
+import { CloseIcon } from "@/components/layout/icons";
+
+type SheetProps = {
+  open: boolean;
+  /** Called when the person closes it (close button, Esc, tap outside). */
+  onClose: () => void;
+  title: string;
+  children: ReactNode;
+};
+
+/**
+ * Phones: bottom sheet with a grab handle, max 80% of the screen. Desk: centred 480 px dialog.
+ * Built on a modal <dialog>, which traps focus, closes on Esc and makes the page inert.
+ */
+export function Sheet({ open, onClose, title, children }: SheetProps) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const openRef = useRef(open);
+  const titleId = useId();
+
+  useEffect(() => {
+    openRef.current = open;
+    const dialog = ref.current;
+    if (!dialog) return;
+    if (open && !dialog.open) dialog.showModal();
+    if (!open && dialog.open) dialog.close();
+  }, [open]);
+
+  return (
+    <dialog
+      ref={ref}
+      aria-labelledby={titleId}
+      // Only report closes the person made; closing because `open` went false is ours.
+      onClose={() => openRef.current && onClose()}
+      // A click whose target is the <dialog> itself landed on the backdrop.
+      onClick={(event) => event.target === event.currentTarget && onClose()}
+      // `sheet` (globals.css): slide-up / rise animation, backdrop scrim and page scroll lock.
+      className="sheet m-0 mt-auto max-h-[80dvh] w-full max-w-none rounded-t-r3 border-0 bg-sand p-0 text-ink shadow-nav desk:m-auto desk:max-w-(--sheet-w) desk:rounded-r3"
+    >
+      <div className="flex max-h-[80dvh] flex-col">
+        <span
+          aria-hidden="true"
+          className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-line desk:hidden"
+        />
+        <div className="flex shrink-0 items-center justify-between gap-4 px-gutter pt-3 pb-4 desk:pt-5">
+          <h2 id={titleId} className="min-w-0 text-h2">
+            {title}
+          </h2>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-line text-ink transition-colors duration-150 hover:bg-chip active:bg-chip"
+          >
+            <CloseIcon className="size-6" />
+          </button>
+        </div>
+        <div className="min-h-0 overflow-y-auto overscroll-contain px-gutter pb-[calc(env(safe-area-inset-bottom)+var(--s5))]">
+          {children}
+        </div>
+      </div>
+    </dialog>
+  );
+}

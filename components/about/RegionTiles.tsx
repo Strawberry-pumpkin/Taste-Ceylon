@@ -74,6 +74,7 @@ export function RegionTiles() {
       />
 
       <ul
+        data-reveal-group
         // Keyboard users can focus the row and scroll it with the arrow keys on phones.
         tabIndex={0}
         aria-label="Regions"

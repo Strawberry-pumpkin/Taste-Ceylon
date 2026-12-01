@@ -3,6 +3,10 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { CameraIcon, SparkleIcon, UploadIcon } from "@/components/layout/icons";
+import { SpiceMeter } from "@/components/SpiceMeter";
+import { Tag } from "@/components/ui/Tag";
+import { getRecipeForDish } from "@/content/recipes";
+import { scanHistory } from "@/lib/services/client";
 import type { DishRecognition, ScanResponse } from "@/lib/services/dish-recognizer";
 
 // TODO(i18n): strings go through the i18n layer once it exists.
@@ -35,11 +39,13 @@ type ScanState =
   | { status: "done"; preview: string; result: DishRecognition };
 
 type DishScannerProps = {
+  /** Page title, drawn here so the phone layout can put "New scan" beside it. */
+  title: string;
   /** The scan server action. Until it is passed in, scans end with a "not connected" message. */
   scan?: (photo: FormData) => Promise<ScanResponse>;
 };
 
-export function DishScanner({ scan }: DishScannerProps) {
+export function DishScanner({ title, scan }: DishScannerProps) {
   const [state, setState] = useState<ScanState>({ status: "idle" });
   const cameraInput = useRef<HTMLInputElement>(null);
   const uploadInput = useRef<HTMLInputElement>(null);
@@ -55,7 +61,17 @@ export function DishScanner({ scan }: DishScannerProps) {
   );
 
   const busy = state.status === "scanning";
+  const done = state.status === "done";
   const preview = state.status === "idle" ? null : state.preview;
+
+  /** Phones: back to the empty viewfinder with Take photo, Upload and samples. */
+  function reset() {
+    runId.current++;
+    if (previewUrl.current) URL.revokeObjectURL(previewUrl.current);
+    previewUrl.current = null;
+    lastPhoto.current = null;
+    setState({ status: "idle" });
+  }
 
   async function send(photo: Blob) {
     const id = ++runId.current;
@@ -66,16 +82,25 @@ export function DishScanner({ scan }: DishScannerProps) {
 
     let next: ScanState;
     if (!scan) {
-      next = { status: "error", preview: url, message: "Scanning isn't connected yet." };
+      next = {
+        status: "error",
+        preview: url,
+        message: "Scanning isn't connected yet.",
+      };
     } else {
       try {
         const form = new FormData();
         form.append("photo", photo, "photo.jpg");
         const response = await scan(form);
-        next =
-          "result" in response
-            ? { status: "done", preview: url, result: response.result }
-            : { status: "error", preview: url, message: response.error };
+        if ("result" in response) {
+          next = { status: "done", preview: url, result: response.result };
+          // Keep it in "Scanned dishes" on the Recipes page. A failed save must not hide the result.
+          scanHistory.add({ photo, result: response.result }).catch((error: unknown) => {
+            console.error("[DishScanner] could not save scan", error);
+          });
+        } else {
+          next = { status: "error", preview: url, message: response.error };
+        }
       } catch {
         next = {
           status: "error",
@@ -113,134 +138,169 @@ export function DishScanner({ scan }: DishScannerProps) {
       const response = await fetch(src);
       await scanPhoto(await response.blob());
     } catch {
-      setState({ status: "error", preview: null, message: "We couldn't load that sample." });
+      setState({
+        status: "error",
+        preview: null,
+        message: "We couldn't load that sample.",
+      });
     }
   }
 
   return (
-    <div className="grid min-w-0 grid-cols-1 gap-6 text-ink desk:grid-cols-2 desk:gap-10">
-      {/* Viewfinder */}
-      <div className="relative aspect-square w-full min-w-0 overflow-hidden rounded-r3 bg-viewfinder">
-        {preview ? (
-          <Image src={preview} alt="Your dish photo" fill unoptimized className="object-cover" />
-        ) : (
-          <div className="absolute inset-0 flex flex-col items-center justify-center px-8 text-center">
-            <CameraIcon className="size-12 text-on-dark-mute" />
-            <p className="mt-6 text-h2 font-semibold text-on-dark">Point at a plate</p>
-            <p className="mt-1 text-sm text-on-dark-mute">
-              Good light and the whole dish in frame work best
-            </p>
-          </div>
-        )}
-
-        {busy ? (
-          <div className="absolute inset-0 flex items-center justify-center bg-viewfinder/60">
-            <p className="text-h2 font-semibold text-on-dark">Scanning…</p>
-          </div>
+    <>
+      <div className="flex min-w-0 items-center justify-between gap-4">
+        <h1 className="min-w-0 text-h1 desk:text-h1-desk">{title}</h1>
+        {/* Phones hide the capture controls after a result, so this is the way back. */}
+        {done ? (
+          <button
+            type="button"
+            onClick={reset}
+            className="inline-flex h-11 shrink-0 items-center rounded-r1 border border-line bg-card px-4 text-sm font-semibold text-ink hover:bg-chip active:bg-chip desk:hidden"
+          >
+            New scan
+          </button>
         ) : null}
-
-        {CORNERS.map((corner) => (
-          <span
-            key={corner}
-            aria-hidden="true"
-            className={`pointer-events-none absolute size-9 border-on-dark ${corner}`}
-          />
-        ))}
       </div>
-
-      {/* Controls and result */}
-      <div className="min-w-0">
-        <div className="grid grid-cols-2 gap-4">
-          <button
-            type="button"
-            disabled={busy}
-            onClick={() => cameraInput.current?.click()}
-            className={`${BUTTON} bg-leaf text-on-dark hover:bg-leaf-deep active:bg-leaf-deep`}
-          >
-            <CameraIcon className="size-5 shrink-0" />
-            Take photo
-          </button>
-          <button
-            type="button"
-            disabled={busy}
-            onClick={() => uploadInput.current?.click()}
-            className={`${BUTTON} border border-line text-ink hover:bg-card active:bg-card`}
-          >
-            <UploadIcon className="size-5 shrink-0" />
-            Upload
-          </button>
-        </div>
-
-        {/* capture opens the rear camera on phones; desktops fall back to a file picker. */}
-        <input
-          ref={cameraInput}
-          type="file"
-          accept="image/*"
-          capture="environment"
-          onChange={onFile}
-          className="hidden"
-        />
-        <input ref={uploadInput} type="file" accept="image/*" onChange={onFile} className="hidden" />
-
-        <p className="mt-6 text-base">No photo handy? Try one of these</p>
-        <ul className="mt-3 grid grid-cols-4 gap-2">
-          {SAMPLES.map((sample) => (
-            <li key={sample.src}>
-              <button
-                type="button"
-                disabled={busy}
-                onClick={() => void onSample(sample.src)}
-                aria-label={`Scan a sample photo of ${sample.label}`}
-                className="relative block aspect-square w-full overflow-hidden rounded-r1 disabled:opacity-60"
-              >
-                <Image
-                  src={sample.src}
-                  alt=""
-                  fill
-                  sizes="(min-width: 900px) 140px, 25vw"
-                  className="object-cover"
-                />
-              </button>
-            </li>
-          ))}
-        </ul>
-
-        <p className="sr-only" aria-live="polite">
-          {busy ? "Scanning your photo" : state.status === "done" ? `Found ${state.result.name}` : ""}
-        </p>
-
-        <div className="mt-6">
-          {state.status === "done" ? (
-            <ResultCard result={state.result} />
-          ) : state.status === "error" ? (
-            <div role="alert" className="rounded-r2 border border-line bg-card p-5 shadow-card">
-              <p className="text-sm text-alert">{state.message}</p>
-              {state.preview ? (
-                <button
-                  type="button"
-                  onClick={() => lastPhoto.current && void send(lastPhoto.current)}
-                  className="mt-3 inline-flex h-11 items-center rounded-r1 border border-line px-4 text-sm font-semibold text-ink hover:bg-sand active:bg-sand"
-                >
-                  Try again
-                </button>
-              ) : null}
-            </div>
+      <div className="mt-4 grid min-w-0 grid-cols-1 gap-6 text-ink desk:grid-cols-2 desk:gap-10">
+        {/* Viewfinder */}
+        <div className="relative aspect-square w-full min-w-0 overflow-hidden rounded-r3 bg-viewfinder">
+          {preview ? (
+            <Image src={preview} alt="Your dish photo" fill unoptimized className="object-cover" />
           ) : (
-            <div className="flex gap-4 rounded-r2 border border-line bg-card p-5 shadow-card">
-              <SparkleIcon className="mt-0.5 size-5 shrink-0 text-ink" />
-              <p className="text-sm text-mute">
-                Rasa&rsquo;s model recognises Sri Lankan dishes and their regional versions, then
-                lists likely ingredients and allergens.
+            <div className="absolute inset-0 flex flex-col items-center justify-center px-8 text-center">
+              <CameraIcon className="size-12 text-on-dark-mute" />
+              <p className="mt-6 text-h2 font-semibold text-on-dark">Point at a plate</p>
+              <p className="mt-1 text-sm text-on-dark-mute">
+                Good light and the whole dish in frame work best
               </p>
             </div>
           )}
+
+          {busy ? (
+            <div className="absolute inset-0 flex items-center justify-center bg-viewfinder/60">
+              <p className="text-h2 font-semibold text-on-dark">Scanning…</p>
+            </div>
+          ) : null}
+
+          {CORNERS.map((corner) => (
+            <span
+              key={corner}
+              aria-hidden="true"
+              className={`pointer-events-none absolute size-9 border-on-dark ${corner}`}
+            />
+          ))}
+        </div>
+
+        {/* Controls and result */}
+        <div className="min-w-0">
+          {/* Phones: replaced by "New scan" once there is a result. Desktop keeps them. */}
+          <div className={done ? "hidden desk:block" : undefined}>
+            <div className="grid grid-cols-2 gap-4">
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => cameraInput.current?.click()}
+                className={`${BUTTON} bg-leaf text-on-dark hover:bg-leaf-deep active:bg-leaf-deep`}
+              >
+                <CameraIcon className="size-5 shrink-0" />
+                Take photo
+              </button>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => uploadInput.current?.click()}
+                className={`${BUTTON} border border-line text-ink hover:bg-card active:bg-card`}
+              >
+                <UploadIcon className="size-5 shrink-0" />
+                Upload
+              </button>
+            </div>
+
+            {/* capture opens the rear camera on phones; desktops fall back to a file picker. */}
+            <input
+              ref={cameraInput}
+              type="file"
+              accept="image/*"
+              capture="environment"
+              onChange={onFile}
+              className="hidden"
+            />
+            <input
+              ref={uploadInput}
+              type="file"
+              accept="image/*"
+              onChange={onFile}
+              className="hidden"
+            />
+
+            <p className="mt-6 text-base">No photo handy? Try one of these</p>
+            <ul className="mt-3 grid grid-cols-4 gap-2">
+              {SAMPLES.map((sample) => (
+                <li key={sample.src}>
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() => void onSample(sample.src)}
+                    aria-label={`Scan a sample photo of ${sample.label}`}
+                    className="relative block aspect-square w-full overflow-hidden rounded-r1 disabled:opacity-60"
+                  >
+                    <Image
+                      src={sample.src}
+                      alt=""
+                      fill
+                      sizes="(min-width: 900px) 140px, 25vw"
+                      className="object-cover"
+                    />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <p className="sr-only" aria-live="polite">
+            {busy
+              ? "Scanning your photo"
+              : state.status === "done"
+                ? `Found ${state.result.name}`
+                : ""}
+          </p>
+
+          <div className={done ? "desk:mt-6" : "mt-6"}>
+            {state.status === "done" ? (
+              <ResultCard result={state.result} />
+            ) : state.status === "error" ? (
+              <div role="alert" className="rounded-r2 border border-line bg-card p-5 shadow-card">
+                <p className="text-sm text-alert">{state.message}</p>
+                {state.preview ? (
+                  <button
+                    type="button"
+                    onClick={() => lastPhoto.current && void send(lastPhoto.current)}
+                    className="mt-3 inline-flex h-11 items-center rounded-r1 border border-line px-4 text-sm font-semibold text-ink hover:bg-sand active:bg-sand"
+                  >
+                    Try again
+                  </button>
+                ) : null}
+              </div>
+            ) : (
+              <div className="flex gap-4 rounded-r2 border border-line bg-card p-5 shadow-card">
+                <SparkleIcon className="mt-0.5 size-5 shrink-0 text-ink" />
+                <p className="text-sm text-mute">
+                  Rasa&rsquo;s model recognises Sri Lankan dishes and their regional versions, then
+                  lists likely ingredients and allergens.
+                </p>
+              </div>
+            )}
+          </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }
 
 function ResultCard({ result }: { result: DishRecognition }) {
+  // Subtitle and spice come from our recipe content; the recognizer doesn't return them.
+  const recipe = getRecipeForDish(result.dishId);
+  const match = percent(result.confidence);
   return (
     <section
       aria-labelledby="scan-result-name"
@@ -248,47 +308,71 @@ function ResultCard({ result }: { result: DishRecognition }) {
     >
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <p className="text-cap text-mute">Best match</p>
-          <h2 id="scan-result-name" className="mt-1 text-h2">
+          <p className="text-sm font-semibold text-leaf">Looks like</p>
+          <h2 id="scan-result-name" className="mt-1 text-h1 wrap-break-word">
             {result.name}
           </h2>
-          {result.sinhalaName ? (
-            <p lang="si" className="font-si text-base text-mute">
-              {result.sinhalaName}
+          {result.sinhalaName || recipe ? (
+            <p className="mt-1 text-sm text-mute">
+              {result.sinhalaName ? (
+                <span lang="si" className="font-si">
+                  {result.sinhalaName}
+                </span>
+              ) : null}
+              {result.sinhalaName && recipe ? " · " : null}
+              {recipe?.subtitle}
             </p>
           ) : null}
         </div>
-        <span className="inline-flex h-6.5 shrink-0 items-center rounded-tag bg-chip px-2 text-cap font-semibold">
-          {percent(result.confidence)} match
-        </span>
+        <p className="shrink-0 text-right">
+          <span className="block text-h1 font-semibold tabular-nums">{match}</span>
+          <span className="block text-sm text-mute">match</span>
+        </p>
+      </div>
+
+      {/* The figure above carries the value; the bar is decoration. */}
+      <div aria-hidden="true" className="mt-4 h-1.5 overflow-hidden rounded-full bg-chip">
+        <div className="h-full rounded-full bg-leaf-done" style={{ width: match }} />
       </div>
 
       {result.ingredients.length > 0 ? (
         <>
-          <h3 className="mt-5 text-sm font-semibold">Likely ingredients</h3>
-          <p className="mt-1 text-sm text-mute">{result.ingredients.join(", ")}</p>
+          <h3 className="mt-6 text-h2">What&rsquo;s in it</h3>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {result.ingredients.map((ingredient) => (
+              <li key={ingredient}>
+                <Tag>{sentenceCase(ingredient)}</Tag>
+              </li>
+            ))}
+          </ul>
         </>
       ) : null}
 
-      <h3 className="mt-5 text-sm font-semibold">Allergens</h3>
-      {result.allergens.length > 0 ? (
-        <ul className="mt-2 flex flex-wrap gap-2">
-          {result.allergens.map((allergen) => (
-            <li
-              key={allergen}
-              className="inline-flex h-6.5 items-center rounded-tag bg-chip px-2 text-cap font-semibold"
-            >
-              {allergen}
+      <ul aria-label="Allergens and spice" className="mt-4 flex flex-wrap gap-2">
+        {result.allergens.length > 0 ? (
+          result.allergens.map((allergen) => (
+            <li key={allergen}>
+              <Tag tone="allergen">Contains {allergen.toLowerCase()}</Tag>
             </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="mt-1 text-sm text-mute">No common allergens spotted</p>
-      )}
+          ))
+        ) : (
+          <li>
+            <Tag>No common allergens spotted</Tag>
+          </li>
+        )}
+        {recipe ? (
+          <li>
+            <Tag>
+              <span className="sr-only">Spice level: </span>
+              <SpiceMeter level={recipe.spice} />
+            </Tag>
+          </li>
+        ) : null}
+      </ul>
 
       {result.alternatives.length > 0 ? (
         <>
-          <h3 className="mt-5 text-sm font-semibold">Could also be</h3>
+          <h3 className="mt-6 text-sm font-semibold">Could also be</h3>
           <ul className="mt-1 text-sm text-mute">
             {result.alternatives.map((alt) => (
               <li key={alt.dishId} className="flex justify-between gap-4 py-1">
@@ -307,13 +391,20 @@ function ResultCard({ result }: { result: DishRecognition }) {
   );
 }
 
+/** "godhamba roti" -> "Godhamba roti" (the model returns lower case). */
+function sentenceCase(text: string) {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 function percent(confidence: number) {
   return `${Math.round(Math.min(1, Math.max(0, confidence)) * 100)}%`;
 }
 
 /** Downscale to MAX_SIDE and re-encode as JPEG. Also fixes phone EXIF rotation. */
 async function shrink(source: Blob): Promise<Blob> {
-  const bitmap = await createImageBitmap(source, { imageOrientation: "from-image" });
+  const bitmap = await createImageBitmap(source, {
+    imageOrientation: "from-image",
+  });
   const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
   const canvas = document.createElement("canvas");
   canvas.width = Math.round(bitmap.width * scale);
