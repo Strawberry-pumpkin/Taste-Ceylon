@@ -2,7 +2,7 @@
 
 import { useDeferredValue, useId, useMemo, useState } from "react";
 import { DishCard } from "@/components/DishCard";
-import { HeartIcon, SearchIcon } from "@/components/layout/icons";
+import { CameraIcon, HeartIcon, SearchIcon } from "@/components/layout/icons";
 import { Chip } from "@/components/ui/Chip";
 import {
   RECIPE_CATEGORIES,
@@ -10,31 +10,37 @@ import {
   type RecipeCategory,
 } from "@/content/recipes";
 import { useSavedRecipes } from "@/lib/saved-recipes";
+import { useScanHistory } from "@/lib/use-scan-history";
 import { SaveButton } from "./SaveButton";
+import { ScannedDishes } from "./ScannedDishes";
 
 // TODO(i18n): strings go through the i18n layer once it exists.
 
-type Filter = "all" | "saved" | RecipeCategory;
+type Filter = "all" | "saved" | "scanned" | RecipeCategory;
 
 /** Lower case, no accents, single spaces: "  Kíribath " -> "kiribath". */
 function normalise(text: string) {
   return text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/\s+/g, " ").trim();
 }
 
-function matches(recipe: Recipe, query: string) {
+/** Every word must appear somewhere: "coconut rice" finds Kiribath. */
+function matches(fields: readonly string[], query: string) {
   if (!query) return true;
-  const haystack = normalise(
-    [recipe.name, recipe.subtitle, recipe.nameSi, ...recipe.keyIngredients].join(" "),
-  );
-  // Every word must appear somewhere: "coconut rice" finds Kiribath.
+  const haystack = normalise(fields.join(" "));
   return query.split(" ").every((word) => haystack.includes(word));
 }
 
-/** Recipes screen: title + count, search, category chips (incl. Saved) and the dish grid. */
+/**
+ * Recipes screen: title + count, search, chips (All, Saved, Scanned, categories), then
+ * - All (no search): "Scanned dishes" preview row, then "All recipes" grid
+ * - Scanned: every scan (search filters scans too)
+ * - anything else: the filtered recipe grid
+ */
 export function RecipeBrowser({ recipes }: { recipes: readonly Recipe[] }) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
   const { saved, toggle } = useSavedRecipes();
+  const scans = useScanHistory();
   const deferredQuery = useDeferredValue(query);
   const searchId = useId();
 
@@ -42,16 +48,29 @@ export function RecipeBrowser({ recipes }: { recipes: readonly Recipe[] }) {
     const q = normalise(deferredQuery);
     return recipes.filter((r) => {
       if (filter === "saved" && !saved.includes(r.slug)) return false;
-      if (filter !== "all" && filter !== "saved" && !r.categories.includes(filter)) return false;
-      return matches(r, q);
+      const category = filter === "all" || filter === "saved" || filter === "scanned" ? null : filter;
+      if (category && !r.categories.includes(category)) return false;
+      return matches([r.name, r.subtitle, r.nameSi, ...r.keyIngredients], q);
     });
   }, [recipes, filter, saved, deferredQuery]);
 
-  const count = `${visible.length} ${visible.length === 1 ? "dish" : "dishes"}`;
+  const visibleScans = useMemo(() => {
+    const q = normalise(deferredQuery);
+    return (
+      scans.records?.filter((s) =>
+        matches([s.result.name, s.result.sinhalaName, ...s.result.ingredients], q),
+      ) ?? null
+    );
+  }, [scans.records, deferredQuery]);
+
+  const scannedView = filter === "scanned";
+  const showPreview = filter === "all" && !deferredQuery.trim();
+  const n = scannedView ? (visibleScans?.length ?? 0) : visible.length;
+  const count = `${n} ${n === 1 ? "dish" : "dishes"}`;
 
   return (
     <>
-      <div className="flex items-baseline justify-between gap-4">
+      <div className="flex items-center justify-between gap-4">
         <h1 className="text-h1 text-ink desk:text-h1-desk">Recipes</h1>
         <p aria-live="polite" className="shrink-0 text-sm text-mute tabular-nums">
           {count}
@@ -93,6 +112,13 @@ export function RecipeBrowser({ recipes }: { recipes: readonly Recipe[] }) {
         >
           Saved
         </Chip>
+        <Chip
+          selected={scannedView}
+          onClick={() => setFilter("scanned")}
+          icon={<CameraIcon className="size-4" />}
+        >
+          Scanned
+        </Chip>
         {RECIPE_CATEGORIES.map((c) => (
           <Chip key={c.id} selected={filter === c.id} onClick={() => setFilter(c.id)}>
             {c.label}
@@ -100,36 +126,57 @@ export function RecipeBrowser({ recipes }: { recipes: readonly Recipe[] }) {
         ))}
       </div>
 
-      {visible.length > 0 ? (
-        <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-6 desk:grid-cols-[repeat(auto-fill,minmax(var(--grid-card-min),1fr))] desk:gap-x-5 desk:gap-y-8">
-          {visible.map((recipe) => {
-            const isSaved = saved.includes(recipe.slug);
-            return (
-              <li key={recipe.slug} className="min-w-0">
-                <DishCard
-                  recipe={recipe}
-                  subtitle="en"
-                  sizes="(min-width: 900px) 240px, 50vw"
-                  action={
-                    <SaveButton
-                      recipeName={recipe.name}
-                      saved={isSaved}
-                      onToggle={() => toggle(recipe.slug)}
-                    />
-                  }
-                />
-              </li>
-            );
-          })}
-        </ul>
-      ) : (
-        <EmptyState
-          saved={filter === "saved" && !deferredQuery.trim()}
-          onReset={() => {
-            setQuery("");
-            setFilter("all");
-          }}
+      {scannedView || showPreview ? (
+        <ScannedDishes
+          records={scannedView ? visibleScans : scans.records}
+          total={scans.records?.length ?? 0}
+          now={scans.loadedAt}
+          mode={scannedView ? "all" : "preview"}
+          onSeeAll={() => setFilter("scanned")}
+          onRemove={(id) => void scans.remove(id)}
+          query={deferredQuery.trim()}
         />
+      ) : null}
+
+      {scannedView ? null : (
+        <section aria-labelledby={showPreview ? "all-recipes-title" : undefined}>
+          {showPreview ? (
+            <h2 id="all-recipes-title" className="mt-8 text-h2 text-ink desk:mt-10">
+              All recipes
+            </h2>
+          ) : null}
+          {visible.length > 0 ? (
+            <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-6 desk:grid-cols-[repeat(auto-fill,minmax(var(--grid-card-min),1fr))] desk:gap-x-4 desk:gap-y-8">
+              {visible.map((recipe) => {
+                const isSaved = saved.includes(recipe.slug);
+                return (
+                  <li key={recipe.slug} className="min-w-0">
+                    <DishCard
+                      recipe={recipe}
+                      subtitle="en"
+                      sizes="(min-width: 900px) 240px, 50vw"
+                      action={
+                        <SaveButton
+                          recipeName={recipe.name}
+                          saved={isSaved}
+                          onToggle={() => toggle(recipe.slug)}
+                        />
+                      }
+                    />
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <EmptyState
+              saved={filter === "saved" && !deferredQuery.trim()}
+              onReset={() => {
+                setQuery("");
+                setFilter("all");
+              }}
+            />
+          )}
+        </section>
       )}
     </>
   );
