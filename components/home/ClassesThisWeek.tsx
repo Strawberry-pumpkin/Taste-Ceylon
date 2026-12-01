@@ -9,7 +9,10 @@ export function ClassesThisWeek() {
   const classes = getThisWeeksClasses();
 
   return (
-    <section aria-labelledby="classes-week-title" className="mt-10 desk:mt-14 desk:px-4">
+    <section
+      aria-labelledby="classes-week-title"
+      className="mt-10 desk:mt-14 desk:px-4"
+    >
       <div className="mx-auto max-w-content">
         <SectionHeader
           id="classes-week-title"

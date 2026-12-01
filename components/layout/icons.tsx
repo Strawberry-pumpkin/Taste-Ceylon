@@ -74,6 +74,48 @@ export function ClockIcon(props: IconProps) {
   );
 }
 
+export function CloseIcon(props: IconProps) {
+  return (
+    <Line {...props}>
+      <path d="m6.5 6.5 11 11M17.5 6.5l-11 11" />
+    </Line>
+  );
+}
+
+export function ChevronLeftIcon(props: IconProps) {
+  return (
+    <Line {...props}>
+      <path d="m14.5 5.5-6.5 6.5 6.5 6.5" />
+    </Line>
+  );
+}
+
+export function MinusIcon(props: IconProps) {
+  return (
+    <Line {...props}>
+      <path d="M5.5 12h13" />
+    </Line>
+  );
+}
+
+export function PlusIcon(props: IconProps) {
+  return (
+    <Line {...props}>
+      <path d="M12 5.5v13M5.5 12h13" />
+    </Line>
+  );
+}
+
+export function UsersIcon(props: IconProps) {
+  return (
+    <Line {...props}>
+      <circle cx="9" cy="8.5" r="3.5" />
+      <path d="M3 19.5c.6-3.2 3-5 6-5s5.4 1.8 6 5" />
+      <path d="M15.5 5.3a3.5 3.5 0 0 1 0 6.4M17.5 14.8c1.8.7 3.1 2.3 3.5 4.7" />
+    </Line>
+  );
+}
+
 /** Save / saved. Pass `fill="currentColor"` for the saved state. */
 export function HeartIcon(props: IconProps) {
   return (
@@ -165,6 +207,49 @@ export function UserIcon(props: IconProps) {
     <Line {...props}>
       <circle cx="12" cy="8.5" r="4" />
       <path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5" />
+    </Line>
+  );
+}
+
+export function MenuIcon(props: IconProps) {
+  return (
+    <Line {...props}>
+      <path d="M5 7.5h14M5 12h14M5 16.5h14" />
+    </Line>
+  );
+}
+
+export function LockIcon(props: IconProps) {
+  return (
+    <Line {...props}>
+      <rect x="5.5" y="10.5" width="13" height="9.5" rx="1.5" />
+      <path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" />
+    </Line>
+  );
+}
+
+/** Paper plane: help and contact. */
+export function SendIcon(props: IconProps) {
+  return (
+    <Line {...props}>
+      <path d="M20 4 4 10.5l6.5 3 3 6.5Z" />
+    </Line>
+  );
+}
+
+export function DownloadIcon(props: IconProps) {
+  return (
+    <Line {...props}>
+      <path d="M12 4.5V15M7.5 10.5 12 15l4.5-4.5M5 14.5V18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3.5" />
+    </Line>
+  );
+}
+
+/** iOS-style share: box with an arrow up out of it. */
+export function ShareIcon(props: IconProps) {
+  return (
+    <Line {...props}>
+      <path d="M12 3.5V14M8 7.5l4-4 4 4M8.5 10H7a2 2 0 0 0-2 2v6.5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V12a2 2 0 0 0-2-2h-1.5" />
     </Line>
   );
 }

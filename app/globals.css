@@ -19,6 +19,7 @@
   --mute: #5c6864; /* secondary text, inactive nav */
   --line: #e6dfd3; /* hairlines, card and input borders */
   --chip: #efe9df; /* tags, segmented track, quiet fills */
+  --allergen: #ebd5c6; /* allergen tags ("Contains egg"); --ink on it is 12:1 */
   --avatar: #e7ddcd; /* initials avatars */
   --alert: #c8402a; /* LIVE badge, leave call, errors */
   --footer: #142b19; /* footer band */
@@ -59,15 +60,31 @@
   --content-max: 1200px;
 
   /* Navigation */
-  --tabbar-row: 52px; /* phone TabBar item row */
-  --tabbar-pad: 10px; /* TabBar padding-bottom, added to the safe-area inset */
+  /* Phone TabBar: floating glass pill (iOS 26 style) with a raised cinnamon Scan button. */
+  --tabbar-h: 62px; /* pill height */
+  --tabbar-inset: 16px; /* pill distance from the screen sides */
+  /* Pill distance from the bottom: just above the home indicator, 8 px without one. */
+  --tabbar-gap: max(8px, calc(env(safe-area-inset-bottom) - 12px));
+  /* Room content and sticky bottom actions leave for the pill. */
+  --tabbar-space: calc(var(--tabbar-h) + var(--tabbar-gap));
+  --tab-scan: 56px; /* raised Scan circle */
+  --tab-active-bg: rgb(23 38 27 / 0.08); /* capsule behind the active tab (ink 8%) */
   --menu-max-h: 420px; /* dropdown menus (language) */
+  --sheet-w: 480px; /* Sheet as a centred dialog on desk */
 
   /* Cards and lists */
   --row-card-w: 200px; /* phone side-scroll cards (next one peeks) */
   --grid-card-min: 220px; /* desktop auto-fill grids */
   --spice-dot: 6px; /* SpiceMeter dot */
   --chip-h: 38px; /* Chip pill height */
+  --tag-h: 26px; /* Tag height */
+  --scan-card-w: 160px; /* Recipes > Scanned dishes card */
+
+  /* Recipe screen */
+  --check: 22px; /* IngredientRow checkbox */
+  --step-num: 32px; /* StepRow number circle */
+  --amount-col: 88px; /* IngredientRow amount column ("2 sprigs", "1 bunch") */
+  --cta-fade: linear-gradient(0deg, var(--sand) 65%, transparent); /* sticky bottom action */
 
   /* Legal */
   --legal-nav-w: 240px; /* desktop policy sidebar */
@@ -75,6 +92,9 @@
 
   /* Home hero */
   --hero-min-h: 560px;
+  /* Phones: Home and About heroes start this far above the page top (and pad it back), so
+     the photo fills Safari's status-bar strip at scroll 0 and the pull-down bounce area. */
+  --hero-bleed: 120px;
   --hero-copy-max: 600px; /* title, intro and search column */
   --hero-card-w: 400px; /* desktop "Identify a dish" card */
   --hero-parallax: 0.35;
@@ -150,8 +170,12 @@
   /* Glass */
   --glass-nav-bg: rgb(255 255 255 / 0.82);
   --glass-nav-filter: blur(18px) saturate(1.4);
-  --glass-tab-bg: rgb(255 255 255 / 0.96);
-  --glass-tab-filter: blur(12px);
+  /* Tab bar "liquid glass": see-through enough to show what scrolls under it, opaque enough
+     that ink and leaf labels stay >= 4.5:1 even over a black photo. */
+  --glass-tab-bg: rgb(255 255 255 / 0.72);
+  --glass-tab-filter: blur(20px) saturate(1.8);
+  --glass-tab-solid: rgb(255 255 255 / 0.96); /* reduced transparency / no backdrop-filter */
+  --glass-tab-edge: rgb(255 255 255 / 0.7); /* bright rim, like light catching glass */
   --glass-header-bg: color-mix(in srgb, var(--sand) 88%, transparent);
   --glass-header-filter: blur(14px);
 
@@ -163,6 +187,9 @@
   --dur-hero: 440ms; /* shared `hero` photo morph */
   --push-shift: 26%; /* how far the old page shifts left on push */
   --rise-distance: 10px;
+  --dur-sheet: 320ms; /* Sheet slides up (phones) / rises in (desk), and back */
+  --sheet-scrim: rgb(13 21 15 / 0.5); /* page dimmed behind an open Sheet */
+  --status-band-fade: 320px; /* photo-hero pages: scroll distance over which the band fades in */
 }
 
 /* Squircle corners where supported (Chromium 139+). Pills and circles stay round. */
@@ -203,6 +230,7 @@
   --color-mute: var(--mute);
   --color-line: var(--line);
   --color-chip: var(--chip);
+  --color-allergen: var(--allergen);
   --color-avatar: var(--avatar);
   --color-alert: var(--alert);
   --color-footer: var(--footer);
@@ -310,6 +338,12 @@
   --shadow-*: initial;
   --shadow-card: 0 1px 2px rgb(20 40 24 / 0.04);
   --shadow-nav: 0 10px 30px -12px rgb(20 40 24 / 0.25), 0 2px 6px rgb(20 40 24 / 0.05);
+  /* Floating tab bar: lift plus inner highlights (top rim bright, bottom rim faint). */
+  --shadow-tab:
+    0 12px 32px -10px rgb(20 40 24 / 0.3), 0 2px 8px rgb(20 40 24 / 0.08),
+    inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 -1px 0 rgb(255 255 255 / 0.3);
+  /* Raised Scan button: a cinnamon-tinted glow under it. */
+  --shadow-scan: 0 8px 20px -6px rgb(162 77 28 / 0.55), 0 2px 4px rgb(20 40 24 / 0.12);
 }
 
 /* Glass surfaces */
@@ -320,9 +354,20 @@
 }
 
 @utility glass-tab {
-  background-color: var(--glass-tab-bg);
-  -webkit-backdrop-filter: var(--glass-tab-filter);
-  backdrop-filter: var(--glass-tab-filter);
+  background-color: var(--glass-tab-solid);
+  border: 1px solid var(--glass-tab-edge);
+
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    background-color: var(--glass-tab-bg);
+    -webkit-backdrop-filter: var(--glass-tab-filter);
+    backdrop-filter: var(--glass-tab-filter);
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--glass-tab-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 
 @utility glass-header {
@@ -377,6 +422,113 @@
   :focus-visible {
     outline: 3px solid var(--cinnamon);
     outline-offset: 2px;
+  }
+}
+
+/* ==========================================================================
+   Sheet (components/ui/Sheet.tsx): a modal <dialog>.
+   Phones: slides up from the bottom. Desk: fades in and rises 10 px.
+   Transform and opacity only. `display` and `overlay` transition as discrete values so
+   closing animates too (any close: button, Esc, backdrop); where `overlay` is unsupported
+   (Safari, Firefox) the close is instant and the open still animates.
+   ========================================================================== */
+
+@layer components {
+  .sheet {
+    transform: translateY(100%);
+    transition:
+      transform var(--dur-sheet) var(--ease),
+      opacity var(--dur-sheet) var(--ease),
+      overlay var(--dur-sheet) allow-discrete,
+      display var(--dur-sheet) allow-discrete;
+
+    @variant desk {
+      transform: translateY(var(--rise-distance));
+      opacity: 0;
+    }
+  }
+
+  .sheet[open] {
+    transform: none;
+    opacity: 1;
+  }
+
+  @starting-style {
+    .sheet[open] {
+      transform: translateY(100%);
+
+      @variant desk {
+        transform: translateY(var(--rise-distance));
+        opacity: 0;
+      }
+    }
+  }
+
+  .sheet::backdrop {
+    background-color: var(--sheet-scrim);
+    opacity: 0;
+    transition:
+      opacity var(--dur-sheet) var(--ease),
+      overlay var(--dur-sheet) allow-discrete,
+      display var(--dur-sheet) allow-discrete;
+  }
+
+  .sheet[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .sheet[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  /* Scroll lock: the page behind an open sheet stays put (iOS 16+ honours overflow on html).
+     The stable gutter stops desktop content shifting when the scrollbar goes away. */
+  html:has(.sheet[open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+}
+
+/* ==========================================================================
+   Status band (app/layout.tsx): the home-screen app uses iOS's black-translucent status
+   bar: content runs under it and its text is always white. This dark strip, the height of
+   the status bar, keeps that text readable over sand pages. In a browser tab the inset is
+   0, so it has no height. Photo-hero pages (marked `data-photo-hero`) start without it so
+   the photo shows under the clock, and it fades in as the photo scrolls away.
+   ========================================================================== */
+
+@layer components {
+  .status-band {
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    z-index: 50;
+    height: env(safe-area-inset-top);
+    background-color: var(--live-bg);
+    pointer-events: none;
+  }
+
+  html:has([data-photo-hero]) .status-band {
+    opacity: 0;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    html:has([data-photo-hero]) .status-band {
+      animation: status-band-in linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 var(--status-band-fade);
+      /* Tied to scrolling, not time: keep it under the reduced-motion reset (layered
+         !important beats the unlayered one). */
+      animation-duration: auto !important;
+    }
+  }
+
+  @keyframes status-band-in {
+    to {
+      opacity: 1;
+    }
   }
 }
 

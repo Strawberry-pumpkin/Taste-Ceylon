@@ -147,6 +147,22 @@ export const RECIPES: readonly Recipe[] = [
   },
 ];
 
+/**
+ * Scanner dishIds (lib/services/dish-prompt.ts KNOWN_DISHES) that differ from recipe slugs.
+ * TODO: drop once KNOWN_DISHES is built from RECIPES.
+ */
+const SCAN_ID_TO_SLUG: Record<string, string> = {
+  "dhal-curry": "parippu",
+  "milk-rice": "kiribath",
+  "fish-ambul-thiyal": "ambul-thiyal",
+};
+
+/** The recipe for a dish the scanner recognised, or undefined when we have no recipe for it. */
+export function getRecipeForDish(dishId: string): Recipe | undefined {
+  const slug = SCAN_ID_TO_SLUG[dishId] ?? dishId;
+  return RECIPES.find((r) => r.slug === slug);
+}
+
 /** Home "Popular dishes". TODO: replace with a popularity ranking from the API. */
 export function getPopularRecipes(): readonly Recipe[] {
   return RECIPES.filter((r) =>

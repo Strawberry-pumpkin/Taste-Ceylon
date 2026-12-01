@@ -80,7 +80,7 @@ Never hard-code a hex value or pixel size in a component; add a token instead.
 | `--alert` | #C8402A | LIVE badge, leave call, errors |
 | `--footer` | #142B19 | Footer band |
 | `--live-bg` | #0D150F | Live class screen |
-| `--tab-idle` | #66706B | Inactive tab-bar items (5.1:1 on white) |
+| `--tab-idle` | #66706B | Not used by the glass TabBar (idle items are `--ink` so they stay ≥ 4.5:1 over photos) |
 
 Text on `--leaf`, `--cinnamon`, `--footer`: #FFFFFF; secondary #D3E6D1. Tints (`--amber` #C47417/#FCF1E2, `--blue` #2D4677/#E8EDF7, `--plum` #7A2F57/#F6E9F0, `--red-tint` #FCEDE9, `--turmeric` #DDAE45) are for admin priority and About accents only; always pair a colour with an icon and a word.
 
@@ -119,8 +119,10 @@ ignore it and get plain round corners at the base sizes. Pills and circles alway
 }
 ```
 **Elevation:** card `0 1px 2px rgb(20 40 24 / .04)`; floating nav
-`0 10px 30px -12px rgb(20 40 24 / .25), 0 2px 6px rgb(20 40 24 / .05)`; no other shadows.
-**Glass:** nav white/.82 + blur 18 saturate 1.4; tab bar white/.96 + blur 12. **Icons:** 1.6-stroke line, no emoji.
+`0 10px 30px -12px rgb(20 40 24 / .25), 0 2px 6px rgb(20 40 24 / .05)`; tab bar `shadow-tab`
+(lift + inner glass highlights); raised Scan button `shadow-scan`; no other shadows.
+**Glass:** nav white/.82 + blur 18 saturate 1.4; tab bar white/.72 + blur 20 saturate 1.8 with a
+1 px white/.7 rim (solid white/.96 under reduced transparency or without backdrop-filter). **Icons:** 1.6-stroke line, no emoji.
 **Motion.** Use the View Transitions API (`document.startViewTransition`; in Next.js wrap
 `router.push`), with an instant swap where unsupported. Animate transform and opacity only;
 turn it all off under prefers-reduced-motion. Ease `cubic-bezier(.32,.72,0,1)`.
@@ -147,21 +149,25 @@ Classes: colours `bg-leaf` `bg-leaf-deep` `text-leaf-done` `bg-cinnamon` `bg-san
 Type `text-tab` `text-cap` `text-sm` `text-base` `text-h2` `text-h1 desk:text-h1-desk`
 `text-display desk:text-display-desk`. Radius `rounded-tag` `rounded-badge` (= `--r-s`; Tailwind v4's
 `rounded-s` is a logical start-side utility) `rounded-r1` `rounded-btn` `rounded-r2` `rounded-r3`
-`rounded-full`. Elevation `shadow-card` `shadow-nav` (default Tailwind shadows are removed). Glass
+`rounded-full`. Elevation `shadow-card` `shadow-nav` `shadow-tab` `shadow-scan` (default Tailwind shadows are removed). Glass
 `glass-nav` `glass-tab` `glass-header`. Motion `ease-standard`; durations in `--dur-*` variables.
 Layout `max-w-content` `px-gutter`; spacing uses Tailwind's default 4-px scale (`p-4` = 16 px).
 
 ## Mobile layout rules (must match the prototype)
 - Base styles are the phone design. Desktop changes go behind `desk:`; never the other way round.
-- App shell: header (optional) / scrolling content / bottom **TabBar**. TabBar: 5 equal items
-  Home, Recipes, Scan, Classes, Profile; 24 px icon over 11 px label; 52 px rows; active item
-  `--leaf`; padding-bottom `calc(10px + env(safe-area-inset-bottom))`. No raised centre button.
+- App shell: header (optional) / scrolling content / bottom **TabBar**. TabBar: a floating
+  "liquid glass" pill (iOS 26 style), 62 px tall, 16 px from the screen sides and just above the
+  home indicator (`--tabbar-gap`); 5 equal items Home, Recipes, Scan, Classes, Profile; 24 px
+  icon over 11 px label in `--ink`. Active item: `--leaf` icon and label on a soft capsule
+  (`--tab-active-bg`). Scan is the raised centre button: a 56 px `--cinnamon` circle with a white
+  icon and white rim, rising out of the pill (`shadow-scan`); its label lines up with the others.
+  Leave `--tabbar-space` clear below content and sticky bottom actions.
 - Hide the TabBar on Live class, Checkout, Booking confirmed and all cook screens.
 - Use `viewport-fit=cover` and safe-area insets. Photo heroes (Home, Recipe, Live) run under the
   status bar; overlay controls sit `env(safe-area-inset-top) + 8px` from the top.
 - Sticky page header: 44 px round back button (outlined) + 19 px title, sand at 88% + blur 12.
 - Bottom actions (Recipe "Learn it live", Class "Book & pay", Checkout "Pay") are sticky above the
-  TabBar/safe area, full width, 52 px, on a sand fade.
+  TabBar/safe area (`bottom: var(--tabbar-space)`), full width, 52 px, on a sand fade.
 - Horizontal lists (popular dishes, chips, policy switcher) scroll with scroll-snap and no
   visible scrollbar; cards 200 px wide so the next one peeks.
 - Grids: Recipes 2 columns on phones, `auto-fill minmax(220px,1fr)` on desktop.

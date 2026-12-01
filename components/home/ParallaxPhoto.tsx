@@ -16,7 +16,12 @@ type ParallaxPhotoProps = {
  * Transform only; off under prefers-reduced-motion. The photo is taller than the section
  * so the downward shift never reveals an edge while the section is on screen.
  */
-export function ParallaxPhoto({ src, alt, sizes, className }: ParallaxPhotoProps) {
+export function ParallaxPhoto({
+  src,
+  alt,
+  sizes,
+  className,
+}: ParallaxPhotoProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -26,7 +31,9 @@ export function ParallaxPhoto({ src, alt, sizes, className }: ParallaxPhotoProps
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     const factor =
-      Number.parseFloat(getComputedStyle(el).getPropertyValue("--hero-parallax")) || 0;
+      Number.parseFloat(
+        getComputedStyle(el).getPropertyValue("--hero-parallax"),
+      ) || 0;
     let frame = 0;
 
     const update = () => {

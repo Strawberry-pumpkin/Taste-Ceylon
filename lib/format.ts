@@ -33,3 +33,19 @@ export function formatSessionTime(iso: string, timeZone?: string) {
   }).format(date);
   return `${weekday} ${time}`;
 }
+
+/**
+ * How long ago, from `now` (ms): "Just now", "5 min ago", "3 hours ago", "Yesterday",
+ * "2 days ago". Pass `now` in (don't read the clock during render). TODO(i18n): UI locale.
+ */
+export function formatTimeAgo(iso: string, now: number) {
+  const seconds = Math.max(0, (now - Date.parse(iso)) / 1000);
+  if (seconds < 60) return "Just now";
+  if (seconds < 3600) return `${Math.floor(seconds / 60)} min ago`;
+  const rtf = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
+  const label =
+    seconds < 86_400
+      ? rtf.format(-Math.floor(seconds / 3600), "hour")
+      : rtf.format(-Math.floor(seconds / 86_400), "day");
+  return label.charAt(0).toUpperCase() + label.slice(1);
+}
