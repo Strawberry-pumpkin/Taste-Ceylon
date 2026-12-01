@@ -125,7 +125,7 @@ async function RecipeContent({ params }: { params: PageProps<"/recipes/[slug]">[
         </div>
 
         {/* Right: Ingredients · Method · Classes */}
-        <div className="mt-8 min-w-0 px-gutter desk:mt-0 desk:px-0">
+        <div data-reveal className="mt-8 min-w-0 px-gutter desk:mt-0 desk:px-0">
           <RecipeTabs
             detail={detail}
             classCount={classes.length}
@@ -182,7 +182,7 @@ function ClassesPanel({ dishName, classes }: { dishName: string; classes: readon
       <p className="text-sm text-mute">
         Cook {dishName} with a Sri Lankan cook, with live captions in your language.
       </p>
-      <ul className="mt-3 grid gap-3">
+      <ul data-reveal-group className="mt-3 grid gap-3">
         {classes.map((c) => (
           <li key={c.id} className="min-w-0">
             <ClassRowCard liveClass={c} />

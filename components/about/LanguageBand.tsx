@@ -12,7 +12,7 @@ const ACCENT_CODES = new Set(["en", "it", "ta"]);
 export function LanguageBand() {
   return (
     <section aria-labelledby="languages-title" className="mx-auto w-full max-w-content px-gutter py-12 desk:py-20">
-      <div className="grid items-center gap-6 rounded-r3 bg-leaf p-6 desk:grid-cols-[9fr_11fr] desk:gap-10 desk:p-10">
+      <div data-reveal className="grid items-center gap-6 rounded-r3 bg-leaf p-6 desk:grid-cols-[9fr_11fr] desk:gap-10 desk:p-10">
         <div className="min-w-0">
           <h2 id="languages-title" className="text-h1 text-on-dark desk:text-h1-desk">
             Captions in {CAPTION_LANGUAGES.length} languages

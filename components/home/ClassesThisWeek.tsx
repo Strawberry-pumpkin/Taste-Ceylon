@@ -20,7 +20,7 @@ export function ClassesThisWeek() {
           seeAllHref="/classes"
           seeAllLabel="live classes"
         />
-        <ul className="mt-3 grid gap-3 px-gutter desk:mt-4 desk:grid-cols-3 desk:gap-4 desk:px-0">
+        <ul data-reveal-group className="mt-3 grid gap-3 px-gutter desk:mt-4 desk:grid-cols-3 desk:gap-4 desk:px-0">
           {classes.map((c) => (
             <li key={c.id} className="min-w-0">
               <ClassRowCard liveClass={c} />

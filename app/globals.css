@@ -190,6 +190,15 @@
   --dur-sheet: 320ms; /* Sheet slides up (phones) / rises in (desk), and back */
   --sheet-scrim: rgb(13 21 15 / 0.5); /* page dimmed behind an open Sheet */
   --status-band-fade: 320px; /* photo-hero pages: scroll distance over which the band fades in */
+  /* Text entrance (About hero, first paint): each piece slides up and fades in, in turn.
+     Element n starts at n x --enter-stagger. */
+  --dur-enter: 800ms;
+  --enter-stagger: 55ms;
+  --enter-distance: 0.6em; /* relative to the text, so big and small text travel alike */
+  /* Scroll reveal (components/layout/ScrollReveal.tsx): rise + fade, once, as content enters */
+  --dur-reveal: 700ms;
+  --reveal-distance: 24px;
+  --reveal-stagger: 70ms;
 }
 
 /* Squircle corners where supported (Chromium 139+). Pills and circles stay round. */
@@ -278,6 +287,24 @@
 }
 
 @theme {
+  /* Entrance animations: motion-safe:animate-rise-in, motion-safe:animate-draw-line.
+     Set `--i` on the element for its place in the sequence (see .enter-step). */
+  --animate-rise-in: rise-in var(--dur-enter) var(--ease) both;
+  --animate-draw-line: draw-line var(--dur-enter) var(--ease) both;
+
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(var(--enter-distance));
+    }
+  }
+
+  @keyframes draw-line {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
   /* Breakpoints: desk: (phone -> web layout) and wide: */
   --breakpoint-desk: 900px;
   --breakpoint-wide: 1250px;
@@ -548,3 +575,4 @@
     animation: none !important;
   }
 }
+

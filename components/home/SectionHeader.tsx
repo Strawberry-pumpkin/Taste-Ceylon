@@ -16,7 +16,7 @@ export function SectionHeader({
   seeAllLabel,
 }: SectionHeaderProps) {
   return (
-    <div className="flex items-baseline justify-between gap-4 px-gutter desk:px-0">
+    <div data-reveal className="flex items-baseline justify-between gap-4 px-gutter desk:px-0">
       <h2 id={id} className="text-h2 text-ink">
         {title}
       </h2>

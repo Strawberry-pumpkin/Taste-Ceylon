@@ -146,7 +146,7 @@ export function RecipeBrowser({ recipes }: { recipes: readonly Recipe[] }) {
             </h2>
           ) : null}
           {visible.length > 0 ? (
-            <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-6 desk:grid-cols-[repeat(auto-fill,minmax(var(--grid-card-min),1fr))] desk:gap-x-4 desk:gap-y-8">
+            <ul data-reveal-group className="mt-5 grid grid-cols-2 gap-x-4 gap-y-6 desk:grid-cols-[repeat(auto-fill,minmax(var(--grid-card-min),1fr))] desk:gap-x-4 desk:gap-y-8">
               {visible.map((recipe) => {
                 const isSaved = saved.includes(recipe.slug);
                 return (

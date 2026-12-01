@@ -21,7 +21,7 @@ export function PopularDishes() {
           seeAllLabel="recipes"
         />
 
-        <ul className="scrollbar-none mt-3 flex snap-x snap-mandatory scroll-px-gutter gap-4 overflow-x-auto px-gutter pb-2 desk:mt-4 desk:grid desk:grid-cols-[repeat(auto-fill,minmax(var(--grid-card-min),1fr))] desk:gap-x-6 desk:gap-y-8 desk:overflow-visible desk:px-0 desk:pb-0">
+        <ul data-reveal-group className="scrollbar-none mt-3 flex snap-x snap-mandatory scroll-px-gutter gap-4 overflow-x-auto px-gutter pb-2 desk:mt-4 desk:grid desk:grid-cols-[repeat(auto-fill,minmax(var(--grid-card-min),1fr))] desk:gap-x-6 desk:gap-y-8 desk:overflow-visible desk:px-0 desk:pb-0">
           {recipes.map((recipe) => (
             <li
               key={recipe.slug}

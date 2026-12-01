@@ -123,6 +123,11 @@ turn it all off under prefers-reduced-motion. Ease `cubic-bezier(.32,.72,0,1)`.
 - Scroll: sticky headers turn sand 88% + blur 14 + hairline after 6 px; phone titles shrink
   30 → 21 px; Recipe shows a compact header (back, name, save) once its photo scrolls away; the
   desktop nav pill shrinks 64 → 56 px; the Home hero photo has 0.35× parallax.
+- Scroll reveal (`components/layout/ScrollReveal.tsx`, mounted once in the root layout): mark a
+  block `data-reveal`, or a list `data-reveal-group` (children stagger 70 ms). Content rises 24 px
+  and fades in (700 ms) once, as it enters; anything on screen at load never hides. Mark wrappers,
+  never elements with their own transform or anything `fixed`. Not on Live, Checkout, auth, admin
+  or the scanner. Web Animations API only: no attributes or classes (hydration-safe).
 
 **Breakpoints.** Mobile first. `desk` = min-width 900 px (phone → web layout); `wide` = 1250 px.
 Design and test the phone layout at **393 × 852** (iPhone 15/16) and check 360 px wide.

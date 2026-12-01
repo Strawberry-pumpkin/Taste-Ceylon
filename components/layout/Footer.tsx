@@ -46,7 +46,7 @@ export function Footer() {
   return (
     <footer className="bg-footer text-on-dark">
       <div className="mx-auto max-w-content px-gutter pb-8 pt-12 desk:px-4 desk:pt-14">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 desk:grid-cols-[1fr_1fr_1.2fr_1.3fr] desk:gap-x-8 wide:grid-cols-[1.5fr_1fr_1fr_1.2fr_1.4fr]">
+        <div data-reveal-group className="grid grid-cols-2 gap-x-6 gap-y-10 desk:grid-cols-[1fr_1fr_1.2fr_1.3fr] desk:gap-x-8 wide:grid-cols-[1.5fr_1fr_1fr_1.2fr_1.4fr]">
           <div className="col-span-2 desk:col-span-4 wide:col-span-1 wide:pr-8">
             <Link href="/" aria-label="Rasa, home" className="inline-flex items-center gap-3 rounded-full">
               <RasaMark className="size-9" />

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Noto_Sans_Sinhala, Noto_Sans_Tamil, Nunito } from "next/font/google";
+import { ScrollReveal } from "@/components/layout/ScrollReveal";
 import { PwaSetup } from "@/components/pwa/PwaSetup";
 import "./globals.css";
 
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Dark strip behind the white home-screen-app status bar; 0 px tall in a browser tab. */}
         <div aria-hidden="true" className="status-band" />
         <PwaSetup />
+        <ScrollReveal />
         {children}
       </body>
     </html>

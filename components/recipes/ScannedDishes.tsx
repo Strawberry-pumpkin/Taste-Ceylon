@@ -84,6 +84,7 @@ export function ScannedDishes({
       ) : null}
 
       <ul
+        data-reveal-group
         className={
           wrap
             ? "mt-3 grid grid-cols-2 gap-3 desk:grid-cols-[repeat(auto-fill,var(--scan-card-w))] desk:gap-4"

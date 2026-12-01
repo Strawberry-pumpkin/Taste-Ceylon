@@ -106,7 +106,7 @@ export function WaysIn() {
         intro="Start with a recipe, a photo of something you ate, or a class with a cook."
       />
 
-      <ul className="mt-8 grid gap-5 px-gutter desk:grid-cols-3 desk:gap-6">
+      <ul data-reveal-group className="mt-8 grid gap-5 px-gutter desk:grid-cols-3 desk:gap-6">
         {WAYS.map((way) => (
           <li key={way.id} className="min-w-0">
             <article className="relative flex h-full flex-col overflow-hidden rounded-r2 border border-line bg-card shadow-card transition-transform duration-(--dur-rise) ease-standard hover:-translate-y-1 has-focus-visible:-translate-y-1">
