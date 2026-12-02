@@ -254,6 +254,32 @@ export function ShareIcon(props: IconProps) {
   );
 }
 
+export function MicIcon(props: IconProps) {
+  return (
+    <Line {...props}>
+      <rect x="9" y="3.5" width="6" height="11" rx="3" />
+      <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" />
+    </Line>
+  );
+}
+
+export function HandIcon(props: IconProps) {
+  return (
+    <Line {...props}>
+      <path d="M8 12.5V6a1.5 1.5 0 0 1 3 0v5-6.5a1.5 1.5 0 0 1 3 0V11 6a1.5 1.5 0 0 1 3 0v8.5a6.5 6.5 0 0 1-6.5 6.5c-2.4 0-3.8-1.1-5-3l-2.2-3.6a1.5 1.5 0 0 1 2.5-1.6Z" />
+    </Line>
+  );
+}
+
+/** Handset: leave or end the call. */
+export function PhoneIcon(props: IconProps) {
+  return (
+    <Line {...props}>
+      <path d="M6.5 4h3L11 8.5 9 10a11 11 0 0 0 5 5l1.5-2 4.5 1.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4Z" />
+    </Line>
+  );
+}
+
 /** Rasa mark: a white serving cloche on a leaf disc. */
 export function RasaMark(props: IconProps) {
   return (
