@@ -12,10 +12,27 @@ type SegmentedProps<T extends string> = {
   label: string;
   /** Prefix for tab/panel ids: tab `${idPrefix}-tab-${value}`, panel `${idPrefix}-panel-${value}`. */
   idPrefix: string;
+  /** "dark" = separate tabs for the Live screen. */
+  tone?: keyof typeof TONES;
 };
 
+const TONES = {
+  light: {
+    list: "grid auto-cols-fr grid-flow-col gap-1 rounded-btn bg-chip p-1",
+    tab: "rounded-badge px-2 text-base",
+    selected: "bg-card text-ink shadow-card",
+    idle: "text-mute hover:text-ink",
+  },
+  dark: {
+    list: "flex min-w-0 gap-2",
+    tab: "rounded-r1 px-3.5 text-sm",
+    selected: "bg-on-dark text-ink",
+    idle: "bg-live-surface text-on-dark",
+  },
+} as const;
+
 /**
- * Segmented control acting as tabs: chip-fill track (r-btn), white thumb (r-s).
+ * Segmented control acting as tabs. Light: chip-fill track (r-btn), white thumb (r-s).
  * Arrow keys, Home and End move between tabs (WAI-ARIA tabs pattern, automatic activation).
  */
 export function Segmented<T extends string>({
@@ -24,7 +41,9 @@ export function Segmented<T extends string>({
   onChange,
   label,
   idPrefix,
+  tone = "light",
 }: SegmentedProps<T>) {
+  const style = TONES[tone];
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
 
   function onKeyDown(e: KeyboardEvent, index: number) {
@@ -42,11 +61,7 @@ export function Segmented<T extends string>({
   }
 
   return (
-    <div
-      role="tablist"
-      aria-label={label}
-      className="grid auto-cols-fr grid-flow-col gap-1 rounded-btn bg-chip p-1"
-    >
+    <div role="tablist" aria-label={label} className={style.list}>
       {options.map((o, i) => {
         const selected = o.value === value;
         return (
@@ -63,8 +78,8 @@ export function Segmented<T extends string>({
             tabIndex={selected ? 0 : -1}
             onClick={() => onChange(o.value)}
             onKeyDown={(e) => onKeyDown(e, i)}
-            className={`inline-flex h-11 min-w-0 items-center justify-center gap-1.5 truncate rounded-badge px-2 text-base font-semibold transition-colors duration-150 ease-standard ${
-              selected ? "bg-card text-ink shadow-card" : "text-mute hover:text-ink"
+            className={`inline-flex h-11 min-w-0 items-center justify-center gap-1.5 truncate font-semibold transition-colors duration-150 ease-standard ${style.tab} ${
+              selected ? style.selected : style.idle
             }`}
           >
             {o.label}

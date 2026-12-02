@@ -146,6 +146,23 @@
 
   /* CaptionBar: black 66% + blur, over video or a photo */
   --caption-bg: rgb(0 0 0 / 0.66);
+  --caption-filter: blur(14px);
+
+  /* Live class (dark screen), learner and cook */
+  --live-bar: rgb(0 0 0 / 0.35); /* desktop control bar */
+  --live-surface: rgb(255 255 255 / 0.07); /* panel cards, idle tabs */
+  --live-control: rgb(255 255 255 / 0.11); /* round control that is off */
+  --live-line: rgb(255 255 255 / 0.28); /* input and checkbox borders */
+  --live-mute: #a9bfaa; /* secondary text; 8.9:1 on --live-bg */
+  --live-voice: #9fd49f; /* speaking bars */
+  --live-video-ratio: 393 / 500; /* phone video */
+  --live-panel-w: 420px; /* desktop side panel */
+  --live-bar-h: 84px;
+  --live-caption-max: 760px;
+  --live-tile-max: 220px; /* cook tile */
+  --control: 52px; /* round call control */
+  --control-wide: 72px; /* leave / end call */
+  --sheet-max-h: 80dvh; /* a `tall` Sheet */
   --about-scrim: linear-gradient(
     180deg,
     rgb(13 21 15 / 0.55) 0%,
@@ -244,6 +261,12 @@
   --color-alert: var(--alert);
   --color-footer: var(--footer);
   --color-live-bg: var(--live-bg);
+  --color-live-bar: var(--live-bar);
+  --color-live-surface: var(--live-surface);
+  --color-live-control: var(--live-control);
+  --color-live-line: var(--live-line);
+  --color-live-mute: var(--live-mute);
+  --color-live-voice: var(--live-voice);
   --color-viewfinder: var(--viewfinder);
   --color-tab-idle: var(--tab-idle);
   --color-on-dark: var(--on-dark);
@@ -358,6 +381,24 @@
   --text-stat-desk--letter-spacing: -0.03em;
   --text-stat-desk--font-weight: 700;
 
+  /* Live caption translation: text-caption desk:text-caption-desk */
+  --text-caption: 18px;
+  --text-caption--line-height: 1.45;
+  --text-caption-desk: 24px;
+  --text-caption-desk--line-height: 1.35;
+
+  /* Cook's speaking bars (transform only) */
+  --animate-voice: voice 900ms ease-in-out infinite;
+  @keyframes voice {
+    0%,
+    100% {
+      transform: scaleY(0.4);
+    }
+    50% {
+      transform: scaleY(1);
+    }
+  }
+
   /* Long-form reading (policies): leading-prose */
   --leading-prose: 1.65;
 
@@ -415,6 +456,13 @@
   background-color: var(--glass-card-bg);
   -webkit-backdrop-filter: var(--glass-card-filter);
   backdrop-filter: var(--glass-card-filter);
+}
+
+/* Captions and the pills over live video. */
+@utility glass-caption {
+  background-color: var(--caption-bg);
+  -webkit-backdrop-filter: var(--caption-filter);
+  backdrop-filter: var(--caption-filter);
 }
 
 /* Side-scrolling rows: no visible scrollbar (still scrolls by touch, wheel and keyboard). */
