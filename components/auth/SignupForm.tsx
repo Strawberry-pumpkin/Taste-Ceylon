@@ -126,7 +126,7 @@ export function SignupForm({
     }
 
     setBusy(true);
-    const { error: signUpErr } = await supabase.auth.signUp({
+    const { data: signUpData, error: signUpErr } = await supabase.auth.signUp({
       email: email.trim(),
       password,
       options: {
@@ -142,6 +142,12 @@ export function SignupForm({
     if (signUpErr) {
       setError(friendlyAuthError(signUpErr.message));
       setBusy(false);
+      return;
+    }
+
+    if (signUpData.session) {
+      router.push(safeNext);
+      router.refresh();
       return;
     }
 
