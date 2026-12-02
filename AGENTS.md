@@ -228,6 +228,9 @@ Layout `max-w-content` `px-gutter`; spacing uses Tailwind's default 4-px scale (
 - All UI strings through the i18n layer; captions support at least en, fr, de, es, it, ja, zh,
   ko, ta, hi, ru, ar.
 - Cooks are paid 85%; learners pay class price + 5% service fee; free cancellation ≥ 24 h before.
+- Plans: Free (30 scans a month) and Plus ($20 a month: 500 scans a month, 20% off live
+  classes). Guests get 3 scans a day. All numbers live in `lib/pricing.ts` (and `plan_scan_limit`
+  in migration 8).
 - Allergen tags on every recipe and scan result; AI results always say they can be wrong.
 
 ## Services (vendors not chosen yet)

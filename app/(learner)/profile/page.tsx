@@ -2,6 +2,8 @@ import { Suspense } from "react";
 import { RequireSession, loginHref } from "@/components/auth/RequireSession";
 import { ProfileView } from "@/components/profile/ProfileView";
 import { auth } from "@/lib/services";
+import type { ScanQuota } from "@/lib/services/dish-recognizer";
+import { userScansLeft } from "@/lib/services/scan-quota";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
@@ -68,9 +70,18 @@ async function ProfileContent() {
     savedSlugs = ["kiribath", "ambul-thiyal"];
   }
 
+  let scanQuota: ScanQuota | null = null;
+  try {
+    scanQuota = await userScansLeft(session);
+  } catch (error) {
+    // The plan card still shows; only the "scans used" line is missing.
+    console.error("[profile] could not read the scan allowance", error);
+  }
+
   return (
     <ProfileView
       session={session}
+      scanQuota={scanQuota}
       bookings={bookings}
       savedSlugs={savedSlugs}
       supabaseReady={isSupabaseConfigured()}

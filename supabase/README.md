@@ -9,7 +9,10 @@ If using the **Supabase Dashboard -> SQL Editor**, copy and run each file in `su
 3. `supabase/migrations/20261201000003_reports_refunds_actions.sql`
 4. `supabase/migrations/20261201000004_rls_hooks_and_functions.sql`
 5. `supabase/migrations/20261201000005_storage.sql`
-6. `supabase/seed.sql` (optional sample cooks, classes, cases, refunds, and staff)
+6. `supabase/migrations/20261201000006_scans.sql` (Scanned dishes: `scans` table, private `scan-photos` bucket, 30-day cleanup job)
+7. `supabase/migrations/20261201000007_guest_scan_quota.sql` (3 free scans a day for guests; also set `GUEST_SCAN_SALT` in `.env.local`)
+8. `supabase/migrations/20261201000008_plans.sql` (Free and Plus plans: `profiles.plan`, monthly scan allowance 30 / 500, booking discount columns)
+9. `supabase/seed.sql` (optional sample cooks, classes, cases, refunds, and staff)
 
 If using the **Supabase CLI**:
 ```bash

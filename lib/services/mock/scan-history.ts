@@ -1,13 +1,12 @@
 import type { DishRecognition } from "../dish-recognizer";
 import { SCAN_RETENTION_DAYS, type ScanHistory, type ScanRecord } from "../scan-history";
+import { toThumbnail } from "../scan-thumbnail";
 
-// In-browser stand-in until scans are stored in Supabase. Starts empty: only real scans
-// made on this device appear. Photos are kept as small JPEG thumbnails (about 15-30 KB).
+// Scans kept on this device: used when Supabase is not configured, and for people who are
+// not signed in. Starts empty: only real scans made on this device appear.
 
 const KEY = "rasa:scan-history";
 const MAX_ENTRIES = 60; // keeps localStorage well under its ~5 MB quota
-const THUMB_SIDE = 360;
-const THUMB_QUALITY = 0.72;
 const RETENTION_MS = SCAN_RETENTION_DAYS * 24 * 60 * 60 * 1000;
 
 const listeners = new Set<() => void>();
@@ -53,18 +52,15 @@ function writeAll(records: ScanRecord[]) {
   listeners.forEach((l) => l());
 }
 
-/** Downscale to a square-ish thumbnail and encode as a JPEG data URL. */
-async function toThumbnail(photo: Blob): Promise<string> {
-  const bitmap = await createImageBitmap(photo, { imageOrientation: "from-image" });
-  const scale = Math.min(1, THUMB_SIDE / Math.min(bitmap.width, bitmap.height));
-  const canvas = document.createElement("canvas");
-  canvas.width = Math.round(bitmap.width * scale);
-  canvas.height = Math.round(bitmap.height * scale);
-  const ctx = canvas.getContext("2d");
-  if (!ctx) throw new Error("Canvas is not available");
-  ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  bitmap.close();
-  return canvas.toDataURL("image/jpeg", THUMB_QUALITY);
+/** Thumbnail as a JPEG data URL, so it fits in localStorage. */
+async function toThumbnailDataUrl(photo: Blob): Promise<string> {
+  const thumb = await toThumbnail(photo);
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result as string);
+    reader.onerror = () => reject(reader.error ?? new Error("Could not read the photo"));
+    reader.readAsDataURL(thumb);
+  });
 }
 
 export const mockScanHistory: ScanHistory = {
@@ -76,7 +72,7 @@ export const mockScanHistory: ScanHistory = {
     const record: ScanRecord = {
       id: crypto.randomUUID(),
       scannedAt: new Date().toISOString(),
-      photoUrl: await toThumbnail(photo),
+      photoUrl: await toThumbnailDataUrl(photo),
       result,
     };
     writeAll([record, ...readAll()]);
