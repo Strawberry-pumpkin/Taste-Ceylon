@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { PlanCards } from "@/components/plans/PlanCards";
-import { GUEST_SCANS_PER_DAY } from "@/lib/pricing";
 import { SectionIntro } from "./SectionIntro";
 
 // TODO(i18n): strings go through the i18n layer once it exists.
@@ -12,7 +11,7 @@ export function PlansBand() {
       <SectionIntro
         id="plans-title"
         title="Free to start, Plus when you cook a lot"
-        intro={`Try the scanner without an account (${GUEST_SCANS_PER_DAY} scans a day), then sign up for free.`}
+        intro="Sign up for free to start scanning dishes."
       />
       <div data-reveal className="mt-8 px-gutter">
         <PlanCards idPrefix="about-plan" />

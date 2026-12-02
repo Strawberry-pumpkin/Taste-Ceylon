@@ -45,11 +45,10 @@ type DishScannerProps = {
   title: string;
   /** The scan server action. Until it is passed in, scans end with a "not connected" message. */
   scan?: (photo: FormData) => Promise<ScanResponse>;
-  /** Scans left: today for guests, this month for accounts. null/undefined when unknown. */
+  /** Scans left this month. null/undefined when unknown. */
   quota?: ScanQuota | null;
 };
 
-const SIGN_IN_HREF = "/login?next=%2Fscan";
 const PLANS_HREF = "/plans";
 const LINK = "font-semibold text-leaf underline-offset-2 hover:underline";
 
@@ -72,7 +71,7 @@ export function DishScanner({ title, scan, quota: initialQuota }: DishScannerPro
 
   const busy = state.status === "scanning";
   const done = state.status === "done";
-  /** No scans left (today for guests, this month for accounts): capture is turned off. */
+  /** No scans left this month: capture is turned off. */
   const outOfScans = quota !== null && quota.remaining <= 0;
   const disabled = busy || outOfScans;
   const preview = state.status === "idle" ? null : state.preview;
@@ -112,7 +111,7 @@ export function DishScanner({ title, scan, quota: initialQuota }: DishScannerPro
           scanHistory.add({ photo, result: response.result }).catch((error: unknown) => {
             console.error("[DishScanner] could not save scan", error);
           });
-        } else if (response.code === "guest-limit" || response.code === "plan-limit") {
+        } else if (response.code === "plan-limit") {
           // The card below explains it; no "Try again" for a scan that can't run.
           next = { status: "idle" };
         } else {
@@ -318,7 +317,7 @@ export function DishScanner({ title, scan, quota: initialQuota }: DishScannerPro
   );
 }
 
-/** "2 of 30 scans left this month", with the next step for each plan. */
+/** "2 of 10 scans left this month", with the next step for each plan. */
 function QuotaLine({ quota }: { quota: ScanQuota }) {
   const count = (
     <span className="tabular-nums">
@@ -328,15 +327,7 @@ function QuotaLine({ quota }: { quota: ScanQuota }) {
   const scans = quota.remaining === 1 ? "scan" : "scans";
   return (
     <p className="mt-3 text-sm text-mute">
-      {quota.tier === "guest" ? (
-        <>
-          {count} free {scans} left today.{" "}
-          <Link href={SIGN_IN_HREF} className={LINK}>
-            Sign in
-          </Link>{" "}
-          for {SCANS_PER_MONTH.free} free scans a month.
-        </>
-      ) : quota.tier === "free" ? (
+      {quota.tier === "free" ? (
         <>
           {count} free {scans} left this month.{" "}
           <Link href={PLANS_HREF} className={LINK}>
@@ -356,26 +347,19 @@ function QuotaLine({ quota }: { quota: ScanQuota }) {
 /** Shown instead of the hint card once the allowance is used up. */
 function OutOfScans({ quota }: { quota: ScanQuota }) {
   const copy =
-    quota.tier === "guest"
+    quota.tier === "free"
       ? {
-          title: `You\u2019ve used today\u2019s ${quota.limit} free scans`,
-          body: `Sign in for ${SCANS_PER_MONTH.free} free scans a month. Guest scans come back tomorrow.`,
-          href: SIGN_IN_HREF,
-          action: "Sign in",
+          title: `You\u2019ve used this month\u2019s ${quota.limit} free scans`,
+          body: `Plus gives you ${SCANS_PER_MONTH.plus} scans a month and money off live classes. Free scans come back on the 1st.`,
+          href: PLANS_HREF,
+          action: "See Plus",
         }
-      : quota.tier === "free"
-        ? {
-            title: `You\u2019ve used this month\u2019s ${quota.limit} free scans`,
-            body: `Plus gives you ${SCANS_PER_MONTH.plus} scans a month and money off live classes. Free scans come back on the 1st.`,
-            href: PLANS_HREF,
-            action: "See Plus",
-          }
-        : {
-            title: `You\u2019ve used this month\u2019s ${quota.limit} Plus scans`,
-            body: "Your scans come back on the 1st of next month.",
-            href: null,
-            action: null,
-          };
+      : {
+          title: `You\u2019ve used this month\u2019s ${quota.limit} Plus scans`,
+          body: "Your scans come back on the 1st of next month.",
+          href: null,
+          action: null,
+        };
   return (
     <div role="status" className="rounded-r2 border border-line bg-card p-5 shadow-card">
       <p className="text-base font-semibold text-ink">{copy.title}</p>
