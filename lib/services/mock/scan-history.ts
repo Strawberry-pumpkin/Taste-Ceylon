@@ -2,8 +2,8 @@ import type { DishRecognition } from "../dish-recognizer";
 import { SCAN_RETENTION_DAYS, type ScanHistory, type ScanRecord } from "../scan-history";
 import { toThumbnail } from "../scan-thumbnail";
 
-// Scans kept on this device: used when Supabase is not configured, and for people who are
-// not signed in. Starts empty: only real scans made on this device appear.
+// Scans kept on this device: used when Supabase is not configured (local preview).
+// Starts empty: only real scans made on this device appear.
 
 const KEY = "rasa:scan-history";
 const MAX_ENTRIES = 60; // keeps localStorage well under its ~5 MB quota

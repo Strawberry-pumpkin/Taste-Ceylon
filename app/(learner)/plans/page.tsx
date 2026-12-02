@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { loginHref } from "@/components/auth/RequireSession";
 import { PlanCards } from "@/components/plans/PlanCards";
-import { GUEST_SCANS_PER_DAY, type Plan } from "@/lib/pricing";
+import { type Plan } from "@/lib/pricing";
 import { auth } from "@/lib/services";
 
 // TODO(i18n): strings go through the i18n layer once it exists.
@@ -14,9 +14,7 @@ export default function PlansPage() {
   return (
     <main className="mx-auto w-full max-w-content min-w-0 flex-1 px-gutter py-6">
       <h1 className="text-h1 desk:text-h1-desk">Plans</h1>
-      <p className="mt-2 text-base text-mute">
-        Not signed in? You get {GUEST_SCANS_PER_DAY} free scans a day.
-      </p>
+      <p className="mt-2 text-base text-mute">Scanning needs a free account.</p>
       <div className="mt-6">
         <Suspense fallback={<Cards current={null} signedIn={false} />}>
           <CurrentPlan />

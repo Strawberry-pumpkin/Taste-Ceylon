@@ -1,14 +1,13 @@
 import type { AuthChangeEvent, RealtimeChannel } from "@supabase/supabase-js";
 import type { DishRecognition } from "../dish-recognizer";
-import { mockScanHistory } from "../mock/scan-history";
 import { SCAN_RETENTION_DAYS, type ScanHistory, type ScanRecord } from "../scan-history";
 import { toThumbnail } from "../scan-thumbnail";
 import { currentUserId, supabase } from "./session";
 
 // Scan history in Supabase (table public.scans + private bucket scan-photos; see
 // supabase/migrations/20261201000006_scans.sql). Browser only.
-// Signed in: scans are saved to the person's account and follow them across devices.
-// Signed out: scans are kept on this device (the localStorage version), so scanning still works.
+// Scans are saved to the person's account and follow them across devices. Scanning needs an
+// account, so signed out there are no scans.
 
 const TABLE = "scans";
 const BUCKET = "scan-photos";
@@ -80,7 +79,7 @@ function toRecord(row: ScanRow, photoUrl: string): ScanRecord {
 export const supabaseScanHistory: ScanHistory = {
   async list() {
     const userId = await currentUserId();
-    if (!userId) return mockScanHistory.list();
+    if (!userId) return [];
 
     const cutoff = new Date(Date.now() - RETENTION_MS).toISOString();
     purgeExpired(cutoff).catch((error: unknown) => {
@@ -105,7 +104,7 @@ export const supabaseScanHistory: ScanHistory = {
 
   async add({ photo, result }: { photo: Blob; result: DishRecognition }) {
     const userId = await currentUserId();
-    if (!userId) return mockScanHistory.add({ photo, result });
+    if (!userId) throw new Error("Sign in to save scans.");
 
     const db = supabase();
     const id = crypto.randomUUID();
@@ -135,7 +134,7 @@ export const supabaseScanHistory: ScanHistory = {
 
   async remove(id: string) {
     const userId = await currentUserId();
-    if (!userId) return mockScanHistory.remove(id);
+    if (!userId) return;
 
     const db = supabase();
     // Row first: if the photo delete then fails, the card is already gone for the person.
@@ -153,8 +152,6 @@ export const supabaseScanHistory: ScanHistory = {
   subscribe(onChange: () => void) {
     const db = supabase();
     listeners.add(onChange);
-    // Signed-out scans live on this device; hear those changes too.
-    const unsubscribeLocal = mockScanHistory.subscribe(onChange);
 
     // New scans from the person's other tabs and devices.
     let channel: RealtimeChannel | null = null;
@@ -179,7 +176,7 @@ export const supabaseScanHistory: ScanHistory = {
     };
     void watchUser();
 
-    // Signing in or out switches between account scans and device scans.
+    // Signing in or out shows or clears the person's scans.
     const {
       data: { subscription },
     } = db.auth.onAuthStateChange((event: AuthChangeEvent) => {
@@ -196,7 +193,6 @@ export const supabaseScanHistory: ScanHistory = {
       stopped = true;
       generation++;
       listeners.delete(onChange);
-      unsubscribeLocal();
       subscription.unsubscribe();
       if (channel) void db.removeChannel(channel);
     };

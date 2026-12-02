@@ -3,11 +3,7 @@
 import { SCANS_PER_MONTH } from "@/lib/pricing";
 import { auth, dishRecognizer } from "@/lib/services";
 import type { ScanQuota, ScanResponse } from "@/lib/services/dish-recognizer";
-import {
-  claimGuestScan,
-  claimUserScan,
-  GUEST_SCANS_PER_DAY,
-} from "@/lib/services/scan-quota";
+import { claimUserScan } from "@/lib/services/scan-quota";
 
 // TODO(i18n): error messages go through the i18n layer once it exists.
 
@@ -30,28 +26,24 @@ export async function scanDish(formData: FormData): Promise<ScanResponse> {
     return { error: "That photo is too large. Try a smaller one." };
   }
 
-  // Scanning calls a paid AI API: guests get a few a day, accounts a monthly allowance by plan.
+  // Scanning calls a paid AI API: it needs an account, with a monthly allowance by plan.
   const session = await auth.getSession();
-  if (session?.status === "suspended") {
+  if (!session) {
+    return { error: "Please sign in to scan a dish." };
+  }
+  if (session.status === "suspended") {
     return { error: "Your account is suspended, so scanning is turned off." };
   }
 
   let quota: ScanQuota | null;
   try {
-    quota = session ? await claimUserScan(session) : await claimGuestScan();
+    quota = await claimUserScan(session);
   } catch (error) {
     console.error("[scanDish] could not check the scan allowance", error);
     return { error: "Scanning isn't working right now. Please try again in a moment." };
   }
 
   if (!quota) {
-    if (!session) {
-      return {
-        error: `You've used your ${GUEST_SCANS_PER_DAY} free scans for today. Sign in to keep scanning.`,
-        code: "guest-limit",
-        quota: { remaining: 0, limit: GUEST_SCANS_PER_DAY, tier: "guest" },
-      };
-    }
     const plan = session.plan === "plus" ? "plus" : "free";
     return {
       error:

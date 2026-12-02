@@ -1,6 +1,6 @@
 // Money rules from CLAUDE.md > Content and language. Change them here, nowhere else.
-// The plan numbers are repeated in supabase/migrations/20261201000008_plans.sql
-// (plan_scan_limit): change both together.
+// The plan scan limits are repeated in SQL (plan_scan_limit, last set in
+// supabase/migrations/20261201000010_scan_limits.sql): change both together, in a new migration.
 
 /** Share of the class price paid to the cook. */
 export const COOK_SHARE = 0.85;
@@ -18,11 +18,8 @@ export const PLUS_PRICE_USD = 20;
 // TODO(product): yearly price, free trial, and whether Plus benefits last until the end of the
 // paid month after cancelling are not decided yet.
 
-/** Scans someone who is not signed in gets each day (counted per network address). */
-export const GUEST_SCANS_PER_DAY = 3;
-
 /** Scans a signed-in account gets each calendar month, by plan. */
-export const SCANS_PER_MONTH: Record<Plan, number> = { free: 30, plus: 500 };
+export const SCANS_PER_MONTH: Record<Plan, number> = { free: 10, plus: 50 };
 
 /** Plus members get this much off the class price. */
 export const PLUS_CLASS_DISCOUNT = 0.2;

@@ -1,6 +1,7 @@
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import { getSupabaseConfig } from "./config";
 
 /**
@@ -8,6 +9,11 @@ import { getSupabaseConfig } from "./config";
  * Safe inside Server Components (inside <Suspense>), Server Actions, and Route Handlers.
  */
 export async function createServerSupabaseClient() {
+  // Supabase auth reads the current time (Date.now) to check token expiry, and callers such as
+  // the scan allowance read it too. Cookies alone still let Next.js prerender with them, so mark
+  // this as request-time work first, even in mock mode (no config).
+  await connection();
+
   const config = getSupabaseConfig();
   if (!config) return null;
 
