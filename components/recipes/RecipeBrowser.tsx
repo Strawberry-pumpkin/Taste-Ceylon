@@ -36,11 +36,18 @@ function matches(fields: readonly string[], query: string) {
  * - Scanned: every scan (search filters scans too)
  * - anything else: the filtered recipe grid
  */
-export function RecipeBrowser({ recipes }: { recipes: readonly Recipe[] }) {
+export function RecipeBrowser({
+  recipes,
+  signedIn,
+}: {
+  recipes: readonly Recipe[];
+  /** Scanned dishes (chip, preview row, list) are only shown to signed-in people. */
+  signedIn: boolean;
+}) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
   const { saved, toggle } = useSavedRecipes();
-  const scans = useScanHistory();
+  const scans = useScanHistory(signedIn);
   const deferredQuery = useDeferredValue(query);
   const searchId = useId();
 
@@ -63,8 +70,8 @@ export function RecipeBrowser({ recipes }: { recipes: readonly Recipe[] }) {
     );
   }, [scans.records, deferredQuery]);
 
-  const scannedView = filter === "scanned";
-  const showPreview = filter === "all" && !deferredQuery.trim();
+  const scannedView = signedIn && filter === "scanned";
+  const showPreview = signedIn && filter === "all" && !deferredQuery.trim();
   const n = scannedView ? (visibleScans?.length ?? 0) : visible.length;
   const count = `${n} ${n === 1 ? "dish" : "dishes"}`;
 
@@ -112,13 +119,15 @@ export function RecipeBrowser({ recipes }: { recipes: readonly Recipe[] }) {
         >
           Saved
         </Chip>
-        <Chip
-          selected={scannedView}
-          onClick={() => setFilter("scanned")}
-          icon={<CameraIcon className="size-4" />}
-        >
-          Scanned
-        </Chip>
+        {signedIn ? (
+          <Chip
+            selected={scannedView}
+            onClick={() => setFilter("scanned")}
+            icon={<CameraIcon className="size-4" />}
+          >
+            Scanned
+          </Chip>
+        ) : null}
         {RECIPE_CATEGORIES.map((c) => (
           <Chip key={c.id} selected={filter === c.id} onClick={() => setFilter(c.id)}>
             {c.label}

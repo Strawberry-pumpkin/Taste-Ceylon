@@ -1,3 +1,5 @@
+import type { Plan } from "@/lib/pricing";
+
 export interface DishMatch {
   dishId: string;
   name: string;
@@ -17,5 +19,18 @@ export interface DishRecognizer {
   identify(image: { data: Uint8Array; mimeType: string }): Promise<DishRecognition | null>;
 }
 
-/** What the scan server action returns to the page. */
-export type ScanResponse = { result: DishRecognition } | { error: string };
+/** Scans an account has left this calendar month, with the limit set by its plan. */
+export interface ScanQuota {
+  remaining: number;
+  limit: number;
+  tier: Plan;
+}
+
+/**
+ * What the scan server action returns to the page.
+ * `code: "plan-limit"`: the account used this month's scans; no AI call was made.
+ */
+export type ScanResponse = (
+  | { result: DishRecognition }
+  | { error: string; code?: "plan-limit" }
+) & { quota?: ScanQuota };
