@@ -8,6 +8,10 @@ type SheetProps = {
   /** Called when the person closes it (close button, Esc, tap outside). */
   onClose: () => void;
   title: string;
+  /** Short line under the title. */
+  description?: string;
+  /** Always the full sheet height, so a list that filters does not make the sheet jump. */
+  tall?: boolean;
   children: ReactNode;
 };
 
@@ -15,10 +19,11 @@ type SheetProps = {
  * Phones: bottom sheet with a grab handle, max 80% of the screen. Desk: centred 480 px dialog.
  * Built on a modal <dialog>, which traps focus, closes on Esc and makes the page inert.
  */
-export function Sheet({ open, onClose, title, children }: SheetProps) {
+export function Sheet({ open, onClose, title, description, tall, children }: SheetProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const openRef = useRef(open);
   const titleId = useId();
+  const descriptionId = useId();
 
   useEffect(() => {
     openRef.current = open;
@@ -32,6 +37,7 @@ export function Sheet({ open, onClose, title, children }: SheetProps) {
     <dialog
       ref={ref}
       aria-labelledby={titleId}
+      aria-describedby={description ? descriptionId : undefined}
       // Only report closes the person made; closing because `open` went false is ours.
       onClose={() => openRef.current && onClose()}
       // A click whose target is the <dialog> itself landed on the backdrop.
@@ -39,7 +45,7 @@ export function Sheet({ open, onClose, title, children }: SheetProps) {
       // `sheet` (globals.css): slide-up / rise animation, backdrop scrim and page scroll lock.
       className="sheet m-0 mt-auto max-h-[80dvh] w-full max-w-none rounded-t-r3 border-0 bg-sand p-0 text-ink shadow-nav desk:m-auto desk:max-w-(--sheet-w) desk:rounded-r3"
     >
-      <div className="flex max-h-[80dvh] flex-col">
+      <div className={`flex max-h-[80dvh] flex-col ${tall ? "h-(--sheet-max-h)" : ""}`}>
         <span
           aria-hidden="true"
           className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-line desk:hidden"
@@ -57,6 +63,11 @@ export function Sheet({ open, onClose, title, children }: SheetProps) {
             <CloseIcon className="size-6" />
           </button>
         </div>
+        {description ? (
+          <p id={descriptionId} className="-mt-2 shrink-0 px-gutter pb-3 text-sm text-mute">
+            {description}
+          </p>
+        ) : null}
         <div className="min-h-0 overflow-y-auto overscroll-contain px-gutter pb-[calc(env(safe-area-inset-bottom)+var(--s5))]">
           {children}
         </div>

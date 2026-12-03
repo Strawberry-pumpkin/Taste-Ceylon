@@ -1,19 +1,39 @@
 import { Suspense } from "react";
-import { PageShell } from "@/components/layout/PageShell";
+import { notFound, redirect } from "next/navigation";
+import { StudioNav } from "@/components/layout/StudioNav";
+import { CookLive } from "@/components/live/CookLive";
+import { getLiveClass } from "@/lib/live-class";
+import { auth } from "@/lib/services";
 
 type Params = PageProps<"/studio/live/[id]">["params"];
 
+const LOADING = <div className="min-h-dvh flex-1 bg-live-bg" />;
+
 export default function HostLiveClassPage(props: PageProps<"/studio/live/[id]">) {
+  // The (cook) layout has already checked for a signed-in cook.
   return (
-    <PageShell title="Host live class">
-      <Suspense fallback={null}>
-        <HostLiveClassDetail params={props.params} />
-      </Suspense>
-    </PageShell>
+    <Suspense fallback={LOADING}>
+      <HostLiveClass params={props.params} />
+    </Suspense>
   );
 }
 
-async function HostLiveClassDetail({ params }: { params: Params }) {
+async function HostLiveClass({ params }: { params: Params }) {
   const { id } = await params;
-  return <>{id}</>;
+  const liveClass = await getLiveClass(id);
+  if (!liveClass) notFound();
+
+  // A cook can only host their own class.
+  const session = await auth.getSession();
+  if (session?.userId !== liveClass.cookUserId) redirect("/studio");
+
+  // The floating nav is only on this screen: the other studio pages have their own header.
+  return (
+    <>
+      <StudioNav />
+      <div className="flex min-w-0 flex-1 flex-col desk:pt-24">
+        <CookLive liveClass={liveClass} />
+      </div>
+    </>
+  );
 }

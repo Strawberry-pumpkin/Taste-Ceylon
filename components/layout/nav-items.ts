@@ -23,6 +23,12 @@ export const TOP_NAV_ITEMS: readonly NavItem[] = [
   { href: "/about", label: "About" },
 ];
 
+/** Desktop nav on cook screens, general first. */
+export const STUDIO_NAV_ITEMS: readonly NavItem[] = [
+  { href: "/studio", label: "Chef studio" },
+  { href: "/studio/new", label: "New class" },
+];
+
 /** Phone TabBar: 5 equal items. */
 export const TAB_ITEMS: readonly TabItem[] = [
   { href: "/", label: "Home", Icon: HomeIcon },
