@@ -1,6 +1,7 @@
 // Browser-safe services (lib/services/index.ts is server only: it reads cookies).
 // Swap mock implementations for real ones here (e.g. Supabase) once they exist.
 
+import { livekitLiveTranslation } from "./livekit/live-translation";
 import { livekitVideoRoom } from "./livekit/video-room";
 import type { LiveQuestions } from "./live-questions";
 import type { LiveTranslation } from "./live-translation";
@@ -19,14 +20,9 @@ const realVideo = process.env.NEXT_PUBLIC_VIDEO_ROOM === "livekit";
 
 export const videoRoom: VideoRoom = realVideo ? livekitVideoRoom : mockVideoRoom;
 
-// Captions and questions are still simulated. Over real video they stay silent and empty
-// rather than show made-up lines, until the caption worker and question channel exist.
-const noCaptions: LiveTranslation = {
-  subscribe: () => () => {},
-  translateQuestion: async (text) => text,
-};
-
-export const liveTranslation: LiveTranslation = realVideo ? noCaptions : mockLiveTranslation;
+export const liveTranslation: LiveTranslation = realVideo
+  ? livekitLiveTranslation
+  : mockLiveTranslation;
 export const liveQuestions: LiveQuestions = realVideo
   ? createMockLiveQuestions({ sampleQuestions: false })
   : mockLiveQuestions;

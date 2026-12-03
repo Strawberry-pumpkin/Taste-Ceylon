@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import { getLanguage } from "@/content/languages";
 import type { Caption } from "@/lib/services/live-translation";
 
@@ -10,6 +13,7 @@ type CaptionBarProps = {
 /**
  * Captions over the video: the original line (small, muted) above the translation (large).
  * With no translation (same language), the original takes the large line.
+ * Each box auto-scrolls to its bottom so the most recent words stay in view.
  */
 export function CaptionBar({ original, translation }: CaptionBarProps) {
   const main = translation ?? original;
@@ -21,14 +25,32 @@ export function CaptionBar({ original, translation }: CaptionBarProps) {
       {main ? (
         <div className="glass-caption rounded-r1 px-3.5 py-3 text-on-dark">
           {secondary ? (
-            <CaptionText caption={secondary} className="line-clamp-2 text-cap text-live-mute" />
+            <ScrollingCaption
+              caption={secondary}
+              className="max-h-[2.85em] overflow-hidden text-cap text-live-mute"
+            />
           ) : null}
-          <CaptionText
+          <ScrollingCaption
             caption={main}
-            className="line-clamp-3 text-caption font-semibold desk:text-caption-desk"
+            className="max-h-[4.2em] overflow-hidden text-caption font-semibold desk:text-caption-desk"
           />
         </div>
       ) : null}
+    </div>
+  );
+}
+
+function ScrollingCaption({ caption, className }: { caption: Caption; className: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [caption.text]);
+
+  return (
+    <div ref={ref} className={className}>
+      <CaptionText caption={caption} className="" />
     </div>
   );
 }

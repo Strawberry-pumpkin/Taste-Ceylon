@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
 import { StudioNav } from "@/components/layout/StudioNav";
 import { CookLive } from "@/components/live/CookLive";
-import { getClass } from "@/content/classes";
+import { getLiveClass } from "@/lib/live-class";
 import { auth } from "@/lib/services";
 
 type Params = PageProps<"/studio/live/[id]">["params"];
@@ -20,7 +20,7 @@ export default function HostLiveClassPage(props: PageProps<"/studio/live/[id]">)
 
 async function HostLiveClass({ params }: { params: Params }) {
   const { id } = await params;
-  const liveClass = getClass(id);
+  const liveClass = await getLiveClass(id);
   if (!liveClass) notFound();
 
   // A cook can only host their own class.

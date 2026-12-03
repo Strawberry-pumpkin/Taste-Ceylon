@@ -2,10 +2,10 @@
 
 import { randomUUID } from "node:crypto";
 import { AccessToken } from "livekit-server-sdk";
-import { getClass } from "@/content/classes";
+import { getLiveClass } from "@/lib/live-class";
 import { buildGrant } from "@/lib/livekit/grants";
 import { getLivekitConfig, livekitApi } from "@/lib/livekit/server";
-import { auth, entitlements } from "@/lib/services";
+import { auth, entitlements, liveSessions } from "@/lib/services";
 import type { RoomRole } from "@/lib/services/video-room";
 
 export type JoinResult =
@@ -17,14 +17,15 @@ const TOKEN_TTL = "3h";
 
 /**
  * Checks who is asking and hands back a token for that class's room.
- * TODO: the class id is a content slug today; it becomes the Supabase class id.
+ * The class id is a sample slug or, with Supabase, a class UUID. A cook joining marks the
+ * class live.
  */
 export async function getJoinTokenAction(classId: string, role: RoomRole): Promise<JoinResult> {
   const session = await auth.getSession();
   if (!session) return { ok: false, error: "signed-out" };
   if (session.status === "suspended") return { ok: false, error: "not-allowed" };
 
-  const liveClass = getClass(classId);
+  const liveClass = await getLiveClass(classId);
   if (!liveClass) return { ok: false, error: "not-allowed" };
 
   const config = getLivekitConfig();
@@ -35,6 +36,7 @@ export async function getJoinTokenAction(classId: string, role: RoomRole): Promi
     if (session.role !== "cook" || session.userId !== liveClass.cookUserId) {
       return { ok: false, error: "not-allowed" };
     }
+    await markLive(classId, true);
   } else if (!(await entitlements.canJoin(session.userId, classId))) {
     return { ok: false, error: "not-allowed" };
   }
@@ -46,12 +48,24 @@ export async function getJoinTokenAction(classId: string, role: RoomRole): Promi
   return { ok: true, url: config.url, token: await token.toJwt() };
 }
 
+/**
+ * Saving the flag must never stop a class from running, so failures are logged and ignored.
+ * TODO: a cook who closes the tab leaves the flag on; clear it from a LiveKit webhook (step 4).
+ */
+async function markLive(classId: string, live: boolean) {
+  try {
+    await liveSessions.setLive(classId, live);
+  } catch (error) {
+    console.error("Could not update is_live for class", classId, error);
+  }
+}
+
 /** Ends the class for everyone: closes the room, which disconnects every learner. */
 export async function endLiveClassAction(
   classId: string,
 ): Promise<{ ok: true } | { ok: false; error: "not-allowed" | "unavailable" }> {
   const session = await auth.getSession();
-  const liveClass = getClass(classId);
+  const liveClass = await getLiveClass(classId);
   if (!session || session.role !== "cook" || !liveClass || session.userId !== liveClass.cookUserId) {
     return { ok: false, error: "not-allowed" };
   }
@@ -65,5 +79,6 @@ export async function endLiveClassAction(
     // A room nobody joined does not exist; that still counts as ended.
     if ((error as { status?: number }).status !== 404) return { ok: false, error: "unavailable" };
   }
+  await markLive(classId, false);
   return { ok: true };
 }

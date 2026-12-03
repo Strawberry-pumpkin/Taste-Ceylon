@@ -1,6 +1,8 @@
 import type { Room, VideoTrack } from "livekit-client";
 import { endLiveClassAction, getJoinTokenAction } from "@/lib/actions/live";
+import { CAPTION_TOPIC, decodeCaption } from "@/lib/livekit/captions";
 import type { RoomConnection, RoomState, VideoRoom } from "../video-room";
+import { clearRoomCaptions, publishRoomCaption } from "./caption-bus";
 
 // Real video through LiveKit. Browser only: it loads livekit-client when a class is joined,
 // so the mock mode and every other page never download it.
@@ -17,8 +19,10 @@ const MESSAGES = {
 } as const;
 
 export const livekitVideoRoom: VideoRoom = {
-  join(classId, role) {
+  join(classId, role, initialMedia) {
     const isCook = role === "cook";
+    const startMic = initialMedia?.microphoneOn ?? true;
+    const startCam = initialMedia?.cameraOn ?? true;
     let state: RoomState = {
       status: "connecting",
       viewers: 0,
@@ -132,6 +136,11 @@ export const livekitVideoRoom: VideoRoom = {
           update({ notice: null });
           syncPeople();
         })
+        .on(RoomEvent.DataReceived, (payload, _participant, _kind, topic) => {
+          if (topic !== CAPTION_TOPIC) return;
+          const caption = decodeCaption(payload);
+          if (caption) publishRoomCaption(classId, caption);
+        })
         .on(RoomEvent.Disconnected, (reason) => {
           if (closed || isFinal()) return;
           if (reason === DisconnectReason.ROOM_DELETED || reason === DisconnectReason.PARTICIPANT_REMOVED) {
@@ -217,8 +226,8 @@ export const livekitVideoRoom: VideoRoom = {
       if (isCook) {
         document.addEventListener("visibilitychange", onVisible);
         void holdScreenAwake();
-        await publish("microphone", true);
-        await publish("camera", true);
+        if (startMic) await publish("microphone", true);
+        if (startCam) await publish("camera", true);
       }
     }
 
@@ -264,6 +273,7 @@ export const livekitVideoRoom: VideoRoom = {
         videoElements.forEach((el) => videoTrack?.detach(el));
         audioHost?.remove();
         void room?.disconnect();
+        clearRoomCaptions(classId);
         listeners.clear();
       },
     };

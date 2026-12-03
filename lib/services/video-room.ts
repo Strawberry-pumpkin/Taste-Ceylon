@@ -47,10 +47,15 @@ export interface RoomConnection {
   leave(): void;
 }
 
+export type InitialMedia = {
+  microphoneOn?: boolean;
+  cameraOn?: boolean;
+};
+
 export interface VideoRoom {
   /**
    * Only the cook publishes video and audio. Learners watch: their access token must not
    * allow publishing, so the rule holds even if the screen is bypassed.
    */
-  join(classId: string, role: RoomRole): RoomConnection;
+  join(classId: string, role: RoomRole, initialMedia?: InitialMedia): RoomConnection;
 }

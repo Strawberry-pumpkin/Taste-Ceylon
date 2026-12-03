@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { StudioView } from "@/components/studio/StudioView";
+import { CLASSES } from "@/content/classes";
 import { auth } from "@/lib/services";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
@@ -38,6 +39,7 @@ async function StudioContent() {
     startsAt: string;
     reviewStatus: string;
     fixNote: string | null;
+    isLive: boolean;
   }> = [];
 
   if (isSupabaseConfigured()) {
@@ -53,7 +55,7 @@ async function StudioContent() {
           .maybeSingle(),
         supabase
           .from("classes")
-          .select("id, title, price_cents, starts_at, review_status, fix_note")
+          .select("id, title, price_cents, starts_at, review_status, fix_note, is_live")
           .eq("cook_id", session.userId)
           .order("starts_at", { ascending: true }),
       ]);
@@ -83,19 +85,19 @@ async function StudioContent() {
         startsAt: c.starts_at,
         reviewStatus: c.review_status,
         fixNote: c.fix_note,
+        isLive: Boolean(c.is_live),
       }));
     }
   } else {
-    classes = [
-      {
-        id: "sample-cook-class",
-        title: "Clay-pot fish ambul thiyal",
-        priceCents: 2800,
-        startsAt: "2026-12-08T12:00:00+05:30",
-        reviewStatus: "pending",
-        fixNote: null,
-      },
-    ];
+    classes = CLASSES.filter((c) => c.cookUserId === session.userId).map((c) => ({
+      id: c.id,
+      title: c.title,
+      priceCents: c.priceUsd * 100,
+      startsAt: c.nextSession,
+      reviewStatus: "approved",
+      fixNote: null,
+      isLive: false,
+    }));
   }
 
   return (

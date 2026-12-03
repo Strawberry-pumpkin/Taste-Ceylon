@@ -2,7 +2,8 @@ import { Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
 import { RequireSession, loginHref } from "@/components/auth/RequireSession";
 import { LearnerLive } from "@/components/live/LearnerLive";
-import { getClass, type LiveClass } from "@/content/classes";
+import type { LiveClass } from "@/content/classes";
+import { getLiveClass } from "@/lib/live-class";
 import { auth, entitlements } from "@/lib/services";
 
 type Params = PageProps<"/live/[id]">["params"];
@@ -19,7 +20,7 @@ export default function LiveClassPage(props: PageProps<"/live/[id]">) {
 
 async function LiveClassGate({ params }: { params: Params }) {
   const { id } = await params;
-  const liveClass = getClass(id);
+  const liveClass = await getLiveClass(id);
   if (!liveClass) notFound();
 
   return (

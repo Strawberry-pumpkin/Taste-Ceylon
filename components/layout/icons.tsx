@@ -202,6 +202,16 @@ export function VideoIcon(props: IconProps) {
   );
 }
 
+export function VideoOffIcon(props: IconProps) {
+  return (
+    <Line {...props}>
+      <path d="M10.5 6H14a2 2 0 0 1 2 2v2.5l5-3v9l-4.5-2.7" />
+      <path d="M16 16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h1" />
+      <path d="m3 3 18 18" />
+    </Line>
+  );
+}
+
 export function UserIcon(props: IconProps) {
   return (
     <Line {...props}>
@@ -259,6 +269,19 @@ export function MicIcon(props: IconProps) {
     <Line {...props}>
       <rect x="9" y="3.5" width="6" height="11" rx="3" />
       <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" />
+    </Line>
+  );
+}
+
+export function MicOffIcon(props: IconProps) {
+  return (
+    <Line {...props}>
+      <path d="M9 9v2.5a3 3 0 0 0 5.12 2.12" />
+      <path d="M15 9.34V6.5a3 3 0 0 0-5.94-.6" />
+      <path d="M5.5 11.5a6.5 6.5 0 0 0 11 4.65" />
+      <path d="M18.5 11.5c0 .9-.18 1.77-.52 2.56" />
+      <path d="M12 18v3" />
+      <path d="m3 3 18 18" />
     </Line>
   );
 }

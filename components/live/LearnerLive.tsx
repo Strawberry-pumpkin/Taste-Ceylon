@@ -44,7 +44,8 @@ export function LearnerLive({ liveClass }: { liveClass: LiveClass }) {
 
   const spoken = getLanguage(liveClass.spokenLanguage).english;
   const cookFirstName = liveClass.cook.name.split(" ")[0];
-  const latest = lines.at(-1);
+  const latestOriginal = lines.findLast((l) => l.original)?.original;
+  const latestTranslation = lines.findLast((l) => l.translation)?.translation;
   const panelProps = (value: Tab) => ({
     id: `live-panel-${value}`,
     role: "tabpanel",
@@ -85,8 +86,8 @@ export function LearnerLive({ liveClass }: { liveClass: LiveClass }) {
             }
             captions={
               <CaptionBar
-                original={showOriginal || !latest?.translation ? latest?.original : undefined}
-                translation={latest?.translation}
+                original={showOriginal || !latestTranslation ? latestOriginal : undefined}
+                translation={latestTranslation}
               />
             }
           />
