@@ -28,7 +28,7 @@ export async function validateStaffEmailAction(email: string): Promise<{ ok: boo
   if (!isStaffEmail(email)) {
     return {
       ok: false,
-      error: "Staff sign-in requires a @rasa.example work email.",
+      error: "Staff sign-in requires a @rasa.com or @rasa.example work email.",
     };
   }
   return { ok: true };

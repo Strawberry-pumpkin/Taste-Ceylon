@@ -82,40 +82,55 @@ export function PeopleSection({
           <p className="mt-1 text-sm text-mute">Try a shorter name or email prefix.</p>
         </div>
       ) : (
-        <ul className="space-y-3">
+        <ul className="shadow-card divide-y divide-line rounded-r2 border border-line bg-card">
           {people.map((person) => {
             const busy = busyId === person.id;
+            const initials = person.fullName
+              .split(/\s+/)
+              .filter(Boolean)
+              .slice(0, 2)
+              .map((p) => p[0])
+              .join("")
+              .toUpperCase();
             return (
               <li
                 key={person.id}
-                className="shadow-card flex flex-col gap-4 rounded-r2 border border-line bg-card p-4 desk:flex-row desk:items-center desk:justify-between desk:p-5"
+                className="flex flex-col gap-4 p-4 desk:flex-row desk:items-center desk:justify-between desk:p-5"
               >
-                <div className="min-w-0 space-y-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="text-base font-semibold text-ink">{person.fullName}</h2>
-                    <span className="inline-flex h-6 items-center rounded-tag bg-chip px-2 text-cap font-semibold capitalize text-ink">
-                      {person.role}
-                    </span>
-                    <span
-                      className={`inline-flex h-6 items-center rounded-tag px-2 text-cap font-semibold ${
-                        person.status === "suspended"
-                          ? "bg-red-tint text-alert"
-                          : "bg-sand text-leaf-done"
-                      }`}
-                    >
-                      {person.status === "suspended" ? "Suspended" : "Active"}
-                    </span>
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-avatar text-sm font-semibold text-ink"
+                  >
+                    {initials || "MB"}
+                  </span>
+                  <div className="min-w-0 space-y-0.5">
+                    <h2 className="truncate text-base font-semibold text-ink">{person.fullName}</h2>
+                    <p className="truncate text-sm text-mute">
+                      <span className="capitalize">{person.role}</span> · {person.maskedEmail}
+                      {person.city ? ` · ${person.city}` : ""}
+                    </p>
+                    {person.status === "suspended" && person.suspendedReason ? (
+                      <p className="text-cap text-alert">Reason: {person.suspendedReason}</p>
+                    ) : null}
                   </div>
-                  <p className="text-sm text-mute">
-                    {person.maskedEmail}
-                    {person.city ? ` · ${person.city}` : ""} ·{" "}
-                    <span className="tabular-nums">{person.reportCount}</span>{" "}
-                    {person.reportCount === 1 ? "report" : "reports"}
-                  </p>
-                  {person.status === "suspended" && person.suspendedReason ? (
-                    <p className="text-cap text-alert">Reason: {person.suspendedReason}</p>
-                  ) : null}
                 </div>
+
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  {person.reportCount > 0 ? (
+                    <span className="inline-flex h-7 items-center rounded-tag bg-amber-tint px-2.5 text-cap font-semibold text-amber tabular-nums">
+                      {person.reportCount} {person.reportCount === 1 ? "report" : "reports"}
+                    </span>
+                  ) : null}
+                  <span
+                    className={`inline-flex h-7 items-center rounded-tag px-2.5 text-cap font-semibold ${
+                      person.status === "suspended"
+                        ? "bg-red-tint text-alert"
+                        : "bg-sand text-leaf-done"
+                    }`}
+                  >
+                    {person.status === "suspended" ? "Suspended" : "Active"}
+                  </span>
 
                 {person.status === "suspended" ? (
                   <button
@@ -136,6 +151,7 @@ export function PeopleSection({
                     Suspend
                   </button>
                 )}
+                </div>
               </li>
             );
           })}

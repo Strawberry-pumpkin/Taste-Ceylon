@@ -7,10 +7,10 @@ export default function StaffSignInPage() {
     <AuthFrame
       badge="Staff only"
       title="Staff sign-in"
-      subtitle="Moderator, support, and admin access requires a @rasa.example email and two-step authenticator check."
+      subtitle="For Rasa moderators, support, and admins. Use your @rasa.com or @rasa.example work email."
       photoSrc="/fishambul.jpg"
       photoAlt="Sri Lankan sour fish ambul thiyal in a clay pot"
-      photoCaption="Rasa operations console · Two-factor verified access only."
+      photoCaption="Rasa operations console · Staff access only."
       backHref="/"
       backLabel="Back to Rasa"
     >
