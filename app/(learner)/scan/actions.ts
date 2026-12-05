@@ -61,7 +61,8 @@ export async function scanDish(formData: FormData): Promise<ScanResponse> {
     return result
       ? { result, quota }
       : {
-          error: "We couldn't recognise this dish. Try a closer photo in good light.",
+          // Also shown when the photo isn't food at all (the model answers isFood: false).
+          error: "Can't recognise dish. Try a photo of a plate of food in good light.",
           quota,
         };
   } catch {

@@ -14,11 +14,13 @@ export const UNKNOWN = "unknown";
 const RECIPE_HINTS = RECIPES.map((r) => `${r.slug} (${r.name})`).join(", ");
 
 export const DISH_PROMPT = `You identify dishes from photos for a Sri Lankan cooking app.
-Name the dish you see. It is most likely Sri Lankan, but it can be any dish from any cuisine.
+isFood: true only if the photo shows food or a dish. Set it to false for anything else: people, animals, objects, places, screenshots, text, or a blank or unreadable photo.
+If isFood is false, set dishId to "${UNKNOWN}", name to an empty string, confidence to 0, and leave every list empty. Never describe or identify people.
+If isFood is true, name the dish you see. It is most likely Sri Lankan, but it can be any dish from any cuisine.
 Be as specific as the photo allows, including regional versions (for example "egg hoppers" rather than "hoppers", "chicken kottu" rather than "kottu").
 dishId: a short lowercase English id with words joined by hyphens, for example "chicken-kottu".
 If the dish is one of our recipes, use that recipe's id exactly: ${RECIPE_HINTS}.
-If the photo shows no food, set dishId to "${UNKNOWN}". Do not guess a dish when there isn't one.
+If it is food but you can't tell which dish, set dishId to "${UNKNOWN}". Do not guess a dish when there isn't one.
 name: the dish's common English name.
 sinhalaName: its name in Sinhala script if it is a Sri Lankan dish or has a common Sinhala name, otherwise an empty string.
 confidence: 0 to 1, how sure you are.
@@ -41,21 +43,32 @@ const MATCH_SCHEMA = {
 export const DISH_SCHEMA = {
   type: "object",
   properties: {
+    // First, so the model decides "is this food?" before naming anything.
+    isFood: { type: "boolean" },
     ...MATCH_SCHEMA.properties,
     sinhalaName: { type: "string" },
     ingredients: { type: "array", items: { type: "string" } },
     allergens: { type: "array", items: { type: "string" } },
     alternatives: { type: "array", items: MATCH_SCHEMA, maxItems: MAX_ALTERNATIVES },
   },
-  required: [...MATCH_SCHEMA.required, "sinhalaName", "ingredients", "allergens", "alternatives"],
+  required: [
+    "isFood",
+    ...MATCH_SCHEMA.required,
+    "sinhalaName",
+    "ingredients",
+    "allergens",
+    "alternatives",
+  ],
 };
 
 /**
- * Turn the model's JSON text into a result the UI can trust: null for "unknown", ids made
- * URL-safe, confidences kept in 0..1, missing lists empty, at most MAX_ALTERNATIVES alternatives.
+ * Turn the model's JSON text into a result the UI can trust: null when the photo isn't food or
+ * the dish is "unknown", ids made URL-safe, confidences kept in 0..1, missing lists empty, at
+ * most MAX_ALTERNATIVES alternatives.
  */
 export function parseDishAnswer(text: string): DishRecognition | null {
-  const raw = JSON.parse(text) as Partial<DishRecognition>;
+  const raw = JSON.parse(text) as Partial<DishRecognition> & { isFood?: boolean };
+  if (raw.isFood === false) return null;
   const dishId = toDishId(raw.dishId, raw.name);
   if (!dishId) return null;
 
