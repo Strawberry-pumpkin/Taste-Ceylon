@@ -19,7 +19,9 @@ export const TOP_NAV_ITEMS: readonly NavItem[] = [
   { href: "/", label: "Home" },
   { href: "/recipes", label: "Recipes" },
   { href: "/classes", label: "Live classes", match: ["/classes", "/live"] },
-  { href: "/profile#my-classes", label: "My classes", match: ["/profile", "/bookings"] },
+  // Not active on /profile itself: that is the profile page (reached from the avatar), and the
+  // URL path can't tell the #my-classes section apart from the rest of it.
+  { href: "/profile#my-classes", label: "My classes", match: ["/bookings"] },
   { href: "/about", label: "About" },
 ];
 
