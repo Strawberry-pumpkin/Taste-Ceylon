@@ -71,9 +71,8 @@ export async function proxy(request: NextRequest) {
 
   if (matchesPrefix(pathname, ADMIN_PREFIX)) {
     const userRole = typeof claims?.user_role === "string" ? claims.user_role : undefined;
-    const aal = typeof claims?.aal === "string" ? claims.aal : undefined;
     const isStaffRole = userRole !== undefined && (STAFF_ROLES as readonly string[]).includes(userRole);
-    if (!claims || !isStaffRole || aal !== "aal2") {
+    if (!claims || !isStaffRole) {
       const url = new URL("/staff/login", request.url);
       return redirectWithCookies(response, url);
     }

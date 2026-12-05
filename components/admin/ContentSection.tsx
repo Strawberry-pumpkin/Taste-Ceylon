@@ -53,52 +53,58 @@ export function ContentSection({ classes }: { classes: AdminPendingClass[] }) {
           <p className="mt-1 text-sm text-mute">Submitted cook classes appear here until published.</p>
         </div>
       ) : (
-        <ul className="space-y-4">
+        <ul className="grid grid-cols-1 gap-4 desk:grid-cols-2">
           {classes.map((cls) => {
             const busy = busyId === cls.id;
             return (
               <li
                 key={cls.id}
-                className="shadow-card rounded-r3 border border-line bg-card p-5 desk:p-6"
+                className="shadow-card flex flex-col justify-between rounded-r3 border border-line bg-card p-5 desk:p-6"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex h-7 items-center rounded-tag bg-amber-tint px-2.5 text-cap font-semibold text-amber">
-                    Pending review
-                  </span>
-                  <span className="text-base font-bold tabular-nums text-ink">
-                    {formatPrice(Math.round(cls.priceCents / 100))}
-                  </span>
-                </div>
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-cap text-mute">New class by {cls.cookName}</p>
+                    <span className="text-sm font-bold tabular-nums text-ink">
+                      {formatPrice(Math.round(cls.priceCents / 100))}
+                    </span>
+                  </div>
 
-                <h2 className="mt-2 text-h2 text-ink">{cls.title}</h2>
-                <p className="mt-1 text-sm text-mute">
-                  By {cls.cookName} ({cls.cookCity}) · {formatDuration(cls.durationMinutes)} · Spoken{" "}
-                  {cls.spokenLang.toUpperCase()} · Starts{" "}
-                  {new Date(cls.startsAt).toLocaleString("en-US", {
-                    month: "short",
-                    day: "numeric",
-                    hour: "2-digit",
-                    minute: "2-digit",
-                  })}
-                </p>
-                <p className="mt-3 text-base text-ink">{cls.description || "No description provided."}</p>
+                  <h2 className="mt-1 text-h2 text-ink">{cls.title}</h2>
+                  <div className="mt-3">
+                    <span className="inline-flex h-7 items-center rounded-tag bg-sand px-2.5 text-cap font-semibold text-leaf-done">
+                      ✓ Ready for review
+                    </span>
+                  </div>
+
+                  <p className="mt-3 text-sm text-mute">
+                    {cls.cookCity} · {formatDuration(cls.durationMinutes)} · Spoken{" "}
+                    {cls.spokenLang.toUpperCase()} · Starts{" "}
+                    {new Date(cls.startsAt).toLocaleString("en-US", {
+                      month: "short",
+                      day: "numeric",
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    })}
+                  </p>
+                  <p className="mt-3 text-sm text-ink">{cls.description || "No description provided."}</p>
+                </div>
 
                 <div className="mt-5 flex flex-wrap gap-2.5">
                   <button
                     type="button"
                     disabled={busy}
                     onClick={() => publishClass(cls)}
-                    className="inline-flex h-12 items-center justify-center rounded-btn bg-leaf px-5 text-base font-semibold text-on-dark transition-colors hover:bg-leaf-deep disabled:opacity-60"
+                    className="inline-flex h-11 items-center justify-center rounded-btn bg-leaf px-4 text-sm font-semibold text-on-dark transition-colors hover:bg-leaf-deep disabled:opacity-60"
                   >
-                    {busy ? "Publishing…" : "Publish class"}
+                    {busy ? "Publishing…" : "Publish"}
                   </button>
                   <button
                     type="button"
                     disabled={busy}
                     onClick={() => setSendBackTarget(cls)}
-                    className="inline-flex h-12 items-center justify-center rounded-btn border border-line bg-card px-4 text-base font-semibold text-ink hover:bg-chip disabled:opacity-60"
+                    className="inline-flex h-11 items-center justify-center rounded-btn border border-line bg-card px-4 text-sm font-semibold text-ink hover:bg-chip disabled:opacity-60"
                   >
-                    Send back with fix note
+                    Send back with a note
                   </button>
                 </div>
               </li>

@@ -11,11 +11,13 @@ export function isSupabaseConfigured(): boolean {
   return getSupabaseConfig() !== null;
 }
 
-/** Allowed work-email domain for staff sign-in (matches PDF / CLAUDE.md). */
-export const STAFF_EMAIL_DOMAIN = "@rasa.example";
+/** Allowed work-email domains for staff sign-in (matches PDF / CLAUDE.md). */
+export const STAFF_EMAIL_DOMAINS = ["@rasa.com", "@rasa.example"] as const;
+export const STAFF_EMAIL_DOMAIN = "@rasa.com";
 
 export function isStaffEmail(email: string): boolean {
-  return email.trim().toLowerCase().endsWith(STAFF_EMAIL_DOMAIN);
+  const normalized = email.trim().toLowerCase();
+  return STAFF_EMAIL_DOMAINS.some((domain) => normalized.endsWith(domain));
 }
 
 /** Validates safe internal redirect paths to prevent open redirects. */
