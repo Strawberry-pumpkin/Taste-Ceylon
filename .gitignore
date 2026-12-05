@@ -36,6 +36,10 @@ yarn-error.log*
 # vercel
 .vercel
 
+# caption spike: voice recordings and their transcripts stay local
+/worker/captions/samples/
+/worker/captions/out/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

@@ -202,6 +202,16 @@ export function VideoIcon(props: IconProps) {
   );
 }
 
+export function VideoOffIcon(props: IconProps) {
+  return (
+    <Line {...props}>
+      <path d="M10.5 6H14a2 2 0 0 1 2 2v2.5l5-3v9l-4.5-2.7" />
+      <path d="M16 16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h1" />
+      <path d="m3 3 18 18" />
+    </Line>
+  );
+}
+
 export function UserIcon(props: IconProps) {
   return (
     <Line {...props}>
@@ -250,6 +260,45 @@ export function ShareIcon(props: IconProps) {
   return (
     <Line {...props}>
       <path d="M12 3.5V14M8 7.5l4-4 4 4M8.5 10H7a2 2 0 0 0-2 2v6.5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V12a2 2 0 0 0-2-2h-1.5" />
+    </Line>
+  );
+}
+
+export function MicIcon(props: IconProps) {
+  return (
+    <Line {...props}>
+      <rect x="9" y="3.5" width="6" height="11" rx="3" />
+      <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" />
+    </Line>
+  );
+}
+
+export function MicOffIcon(props: IconProps) {
+  return (
+    <Line {...props}>
+      <path d="M9 9v2.5a3 3 0 0 0 5.12 2.12" />
+      <path d="M15 9.34V6.5a3 3 0 0 0-5.94-.6" />
+      <path d="M5.5 11.5a6.5 6.5 0 0 0 11 4.65" />
+      <path d="M18.5 11.5c0 .9-.18 1.77-.52 2.56" />
+      <path d="M12 18v3" />
+      <path d="m3 3 18 18" />
+    </Line>
+  );
+}
+
+export function HandIcon(props: IconProps) {
+  return (
+    <Line {...props}>
+      <path d="M8 12.5V6a1.5 1.5 0 0 1 3 0v5-6.5a1.5 1.5 0 0 1 3 0V11 6a1.5 1.5 0 0 1 3 0v8.5a6.5 6.5 0 0 1-6.5 6.5c-2.4 0-3.8-1.1-5-3l-2.2-3.6a1.5 1.5 0 0 1 2.5-1.6Z" />
+    </Line>
+  );
+}
+
+/** Handset: leave or end the call. */
+export function PhoneIcon(props: IconProps) {
+  return (
+    <Line {...props}>
+      <path d="M6.5 4h3L11 8.5 9 10a11 11 0 0 0 5 5l1.5-2 4.5 1.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4Z" />
     </Line>
   );
 }

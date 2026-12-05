@@ -32,6 +32,7 @@ type StudioClass = {
   startsAt: string;
   reviewStatus: string;
   fixNote: string | null;
+  isLive?: boolean;
 };
 
 type StudioViewProps = {
@@ -412,32 +413,53 @@ export function StudioView({
               </p>
             ) : (
               <ul className="space-y-3">
-                {classes.map((cls) => (
-                  <li key={cls.id} className="rounded-r2 border border-line bg-sand p-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="inline-flex h-6 items-center rounded-tag bg-card px-2 text-cap font-semibold capitalize text-ink">
-                        {cls.reviewStatus.replace("_", " ")}
-                      </span>
-                      <span className="text-sm font-bold tabular-nums text-ink">
-                        {formatMoney(Math.round(cls.priceCents / 100))}
-                      </span>
-                    </div>
-                    <p className="mt-2 text-base font-semibold text-ink">{cls.title}</p>
-                    <p className="text-sm text-mute">
-                      {new Date(cls.startsAt).toLocaleString("en-US", {
-                        month: "short",
-                        day: "numeric",
-                        hour: "2-digit",
-                        minute: "2-digit",
-                      })}
-                    </p>
-                    {cls.fixNote ? (
-                      <p className="mt-2 rounded-r1 bg-note px-3 py-2 text-sm text-note-ink">
-                        Fix note: {cls.fixNote}
+                {classes.map((cls) => {
+                  const canGoLive = cls.reviewStatus === "approved" || cls.isLive;
+                  return (
+                    <li key={cls.id} className="rounded-r2 border border-line bg-sand p-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="inline-flex h-6 items-center rounded-tag bg-card px-2 text-cap font-semibold capitalize text-ink">
+                            {cls.reviewStatus.replace("_", " ")}
+                          </span>
+                          {cls.isLive ? (
+                            <span className="inline-flex h-6 items-center gap-1.5 rounded-badge bg-alert px-2 text-cap font-semibold text-on-dark">
+                              <span aria-hidden="true" className="size-1.5 rounded-full bg-on-dark" />
+                              LIVE
+                            </span>
+                          ) : null}
+                        </div>
+                        <span className="text-sm font-bold tabular-nums text-ink">
+                          {formatMoney(Math.round(cls.priceCents / 100))}
+                        </span>
+                      </div>
+                      <p className="mt-2 text-base font-semibold text-ink">{cls.title}</p>
+                      <p className="text-sm text-mute">
+                        {new Date(cls.startsAt).toLocaleString("en-US", {
+                          month: "short",
+                          day: "numeric",
+                          hour: "2-digit",
+                          minute: "2-digit",
+                        })}
                       </p>
-                    ) : null}
-                  </li>
-                ))}
+                      {cls.fixNote ? (
+                        <p className="mt-2 rounded-r1 bg-note px-3 py-2 text-sm text-note-ink">
+                          Fix note: {cls.fixNote}
+                        </p>
+                      ) : null}
+                      {canGoLive ? (
+                        <div className="mt-3">
+                          <Link
+                            href={`/studio/live/${cls.id}`}
+                            className="inline-flex h-11 items-center justify-center rounded-btn bg-leaf px-4 text-sm font-semibold text-on-dark hover:bg-leaf-deep"
+                          >
+                            {cls.isLive ? "Return to live class" : "Go live"}
+                          </Link>
+                        </div>
+                      ) : null}
+                    </li>
+                  );
+                })}
               </ul>
             )}
           </section>
