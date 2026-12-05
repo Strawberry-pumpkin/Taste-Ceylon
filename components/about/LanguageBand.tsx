@@ -1,6 +1,6 @@
 import { CAPTION_LANGUAGES } from "@/content/languages";
-
-// TODO(i18n): strings go through the i18n layer once it exists.
+import { fill } from "@/lib/i18n/format";
+import { getMessages } from "@/lib/i18n/server";
 
 /** Gold chips are decoration only (a visual rhythm); they mean nothing different. */
 const ACCENT_CODES = new Set(["en", "it", "ta"]);
@@ -9,16 +9,17 @@ const ACCENT_CODES = new Set(["en", "it", "ta"]);
  * About: language-chip band. Leaf panel with the title on the left and every caption
  * language as a chip, each written in its own script. Stacked on phones.
  */
-export function LanguageBand() {
+export async function LanguageBand() {
+  const t = (await getMessages()).about.languages;
   return (
     <section aria-labelledby="languages-title" className="mx-auto w-full max-w-content px-gutter py-12 desk:py-20">
       <div data-reveal className="grid items-center gap-6 rounded-r3 bg-leaf p-6 desk:grid-cols-[9fr_11fr] desk:gap-10 desk:p-10">
         <div className="min-w-0">
           <h2 id="languages-title" className="text-h1 text-on-dark desk:text-h1-desk">
-            Captions in {CAPTION_LANGUAGES.length} languages
+            {fill(t.title, { count: CAPTION_LANGUAGES.length })}
           </h2>
           <p className="mt-3 text-base text-on-dark-mute">
-            Choose yours when you book, or switch any time during a class.
+            {t.body}
           </p>
         </div>
 

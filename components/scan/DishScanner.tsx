@@ -2,33 +2,35 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, type ChangeEvent } from "react";
+import { useEffect, useEffectEvent, useRef, useState, type ChangeEvent } from "react";
 import { CameraIcon, SparkleIcon, UploadIcon } from "@/components/layout/icons";
 import { SpiceMeter } from "@/components/SpiceMeter";
 import { Tag } from "@/components/ui/Tag";
 import { getRecipeForDish } from "@/content/recipes";
+import { useLang, useMessages } from "@/lib/i18n/client";
+import { fill, plural } from "@/lib/i18n/format";
+import { rich } from "@/lib/i18n/rich";
+import { onPendingScan, takePendingScan } from "@/lib/pending-scan";
 import { scanHistory } from "@/lib/services/client";
 import { SCANS_PER_MONTH } from "@/lib/pricing";
 import type { DishRecognition, ScanQuota, ScanResponse } from "@/lib/services/dish-recognizer";
-
-// TODO(i18n): strings go through the i18n layer once it exists.
 
 /** Photos are shrunk before upload: phone photos are 3-8 MB, server actions accept 1 MB. */
 const MAX_SIDE = 1280;
 const JPEG_QUALITY = 0.85;
 
 const SAMPLES = [
-  { src: "/rice.jpg", label: "rice and curry" },
-  { src: "/fishambul.jpg", label: "fish ambul thiyal" },
-  { src: "/dhal.jpg", label: "dhal curry" },
-  { src: "/string.jpg", label: "string hoppers" },
-];
+  { src: "/rice.jpg", label: "rice" },
+  { src: "/fishambul.jpg", label: "fishAmbul" },
+  { src: "/dhal.jpg", label: "dhal" },
+  { src: "/string.jpg", label: "stringHoppers" },
+] as const;
 
 const CORNERS = [
-  "left-5 top-5 rounded-tl-r1 border-l-2 border-t-2",
-  "right-5 top-5 rounded-tr-r1 border-r-2 border-t-2",
-  "bottom-5 left-5 rounded-bl-r1 border-b-2 border-l-2",
-  "bottom-5 right-5 rounded-br-r1 border-b-2 border-r-2",
+  "start-5 top-5 rounded-ss-r1 border-s-2 border-t-2",
+  "end-5 top-5 rounded-se-r1 border-e-2 border-t-2",
+  "bottom-5 start-5 rounded-es-r1 border-b-2 border-s-2",
+  "bottom-5 end-5 rounded-ee-r1 border-b-2 border-e-2",
 ];
 
 const BUTTON =
@@ -53,6 +55,7 @@ const PLANS_HREF = "/plans";
 const LINK = "font-semibold text-leaf underline-offset-2 hover:underline";
 
 export function DishScanner({ title, scan, quota: initialQuota }: DishScannerProps) {
+  const t = useMessages().scan;
   const [state, setState] = useState<ScanState>({ status: "idle" });
   // Starts from the page's count; each scan response brings the new count.
   const [quota, setQuota] = useState<ScanQuota | null>(initialQuota ?? null);
@@ -97,7 +100,7 @@ export function DishScanner({ title, scan, quota: initialQuota }: DishScannerPro
       next = {
         status: "error",
         preview: url,
-        message: "Scanning isn't connected yet.",
+        message: t.errors.notConnected,
       };
     } else {
       try {
@@ -121,7 +124,7 @@ export function DishScanner({ title, scan, quota: initialQuota }: DishScannerPro
         next = {
           status: "error",
           preview: url,
-          message: "Something went wrong. Check your connection and try again.",
+          message: t.errors.generic,
         };
       }
     }
@@ -138,10 +141,18 @@ export function DishScanner({ title, scan, quota: initialQuota }: DishScannerPro
       setState({
         status: "error",
         preview: null,
-        message: "We couldn't read that photo. Try a JPEG or PNG.",
+        message: t.errors.unreadable,
       });
     }
   }
+
+  // Phones: the TabBar's Scan button opens the camera before this page exists. Scan the photo it
+  // took on arrival, and any later one taken while this page is already open.
+  const scanPendingPhoto = useEffectEvent(() => {
+    const photo = takePendingScan();
+    if (photo) void scanPhoto(photo);
+  });
+  useEffect(() => onPendingScan(scanPendingPhoto), []);
 
   function onFile(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
@@ -157,7 +168,7 @@ export function DishScanner({ title, scan, quota: initialQuota }: DishScannerPro
       setState({
         status: "error",
         preview: null,
-        message: "We couldn't load that sample.",
+        message: t.errors.sample,
       });
     }
   }
@@ -173,7 +184,7 @@ export function DishScanner({ title, scan, quota: initialQuota }: DishScannerPro
             onClick={reset}
             className="inline-flex h-11 shrink-0 items-center rounded-r1 border border-line bg-card px-4 text-sm font-semibold text-ink hover:bg-chip active:bg-chip desk:hidden"
           >
-            New scan
+            {t.newScan}
           </button>
         ) : null}
       </div>
@@ -181,20 +192,20 @@ export function DishScanner({ title, scan, quota: initialQuota }: DishScannerPro
         {/* Viewfinder */}
         <div className="relative aspect-square w-full min-w-0 overflow-hidden rounded-r3 bg-viewfinder">
           {preview ? (
-            <Image src={preview} alt="Your dish photo" fill unoptimized className="object-cover" />
+            <Image src={preview} alt={t.yourPhoto} fill unoptimized className="object-cover" />
           ) : (
             <div className="absolute inset-0 flex flex-col items-center justify-center px-8 text-center">
               <CameraIcon className="size-12 text-on-dark-mute" />
-              <p className="mt-6 text-h2 font-semibold text-on-dark">Point at a plate</p>
+              <p className="mt-6 text-h2 font-semibold text-on-dark">{t.pointAtPlate}</p>
               <p className="mt-1 text-sm text-on-dark-mute">
-                Good light and the whole dish in frame work best
+                {t.goodLight}
               </p>
             </div>
           )}
 
           {busy ? (
             <div className="absolute inset-0 flex items-center justify-center bg-viewfinder/60">
-              <p className="text-h2 font-semibold text-on-dark">Scanning…</p>
+              <p className="text-h2 font-semibold text-on-dark">{t.scanning}</p>
             </div>
           ) : null}
 
@@ -219,7 +230,7 @@ export function DishScanner({ title, scan, quota: initialQuota }: DishScannerPro
                 className={`${BUTTON} bg-leaf text-on-dark hover:bg-leaf-deep active:bg-leaf-deep`}
               >
                 <CameraIcon className="size-5 shrink-0" />
-                Take photo
+                {t.takePhoto}
               </button>
               <button
                 type="button"
@@ -228,7 +239,7 @@ export function DishScanner({ title, scan, quota: initialQuota }: DishScannerPro
                 className={`${BUTTON} border border-line text-ink hover:bg-card active:bg-card`}
               >
                 <UploadIcon className="size-5 shrink-0" />
-                Upload
+                {t.upload}
               </button>
             </div>
 
@@ -251,7 +262,7 @@ export function DishScanner({ title, scan, quota: initialQuota }: DishScannerPro
               className="hidden"
             />
 
-            <p className="mt-6 text-base">No photo handy? Try one of these</p>
+            <p className="mt-6 text-base">{t.noPhoto}</p>
             <ul className="mt-3 grid grid-cols-4 gap-2">
               {SAMPLES.map((sample) => (
                 <li key={sample.src}>
@@ -259,7 +270,7 @@ export function DishScanner({ title, scan, quota: initialQuota }: DishScannerPro
                     type="button"
                     disabled={disabled}
                     onClick={() => void onSample(sample.src)}
-                    aria-label={`Scan a sample photo of ${sample.label}`}
+                    aria-label={fill(t.scanSample, { dish: t.samples[sample.label] })}
                     className="relative block aspect-square w-full overflow-hidden rounded-r1 disabled:opacity-60"
                   >
                     <Image
@@ -277,9 +288,9 @@ export function DishScanner({ title, scan, quota: initialQuota }: DishScannerPro
 
           <p className="sr-only" aria-live="polite">
             {busy
-              ? "Scanning your photo"
+              ? t.scanningYourPhoto
               : state.status === "done"
-                ? `Found ${state.result.name}`
+                ? fill(t.found, { name: state.result.name })
                 : ""}
           </p>
 
@@ -295,7 +306,7 @@ export function DishScanner({ title, scan, quota: initialQuota }: DishScannerPro
                     onClick={() => lastPhoto.current && void send(lastPhoto.current)}
                     className="mt-3 inline-flex h-11 items-center rounded-r1 border border-line px-4 text-sm font-semibold text-ink hover:bg-sand active:bg-sand"
                   >
-                    Try again
+                    {t.tryAgain}
                   </button>
                 ) : null}
               </div>
@@ -305,8 +316,7 @@ export function DishScanner({ title, scan, quota: initialQuota }: DishScannerPro
               <div className="flex gap-4 rounded-r2 border border-line bg-card p-5 shadow-card">
                 <SparkleIcon className="mt-0.5 size-5 shrink-0 text-ink" />
                 <p className="text-sm text-mute">
-                  Rasa&rsquo;s model recognises Sri Lankan dishes and their regional versions, then
-                  lists likely ingredients and allergens.
+                  {t.hint}
                 </p>
               </div>
             )}
@@ -319,44 +329,42 @@ export function DishScanner({ title, scan, quota: initialQuota }: DishScannerPro
 
 /** "2 of 10 scans left this month", with the next step for each plan. */
 function QuotaLine({ quota }: { quota: ScanQuota }) {
-  const count = (
-    <span className="tabular-nums">
-      {quota.remaining} of {quota.limit}
-    </span>
-  );
-  const scans = quota.remaining === 1 ? "scan" : "scans";
+  const t = useMessages().scan;
+  const lang = useLang();
+  const forms = quota.tier === "free" ? t.freeLeft : t.plusLeft;
+  const template = plural(lang, quota.remaining, forms, { plusLimit: SCANS_PER_MONTH.plus });
   return (
     <p className="mt-3 text-sm text-mute">
-      {quota.tier === "free" ? (
-        <>
-          {count} free {scans} left this month.{" "}
+      {rich(template, {
+        count: (
+          <span className="tabular-nums">
+            {fill(t.countOf, { remaining: quota.remaining, limit: quota.limit })}
+          </span>
+        ),
+        plus: (c) => (
           <Link href={PLANS_HREF} className={LINK}>
-            Plus
-          </Link>{" "}
-          gives you {SCANS_PER_MONTH.plus}.
-        </>
-      ) : (
-        <>
-          {count} Plus {scans} left this month.
-        </>
-      )}
+            {c}
+          </Link>
+        ),
+      })}
     </p>
   );
 }
 
 /** Shown instead of the hint card once the allowance is used up. */
 function OutOfScans({ quota }: { quota: ScanQuota }) {
+  const t = useMessages().scan;
   const copy =
     quota.tier === "free"
       ? {
-          title: `You\u2019ve used this month\u2019s ${quota.limit} free scans`,
-          body: `Plus gives you ${SCANS_PER_MONTH.plus} scans a month and money off live classes. Free scans come back on the 1st.`,
+          title: fill(t.freeUsedTitle, { limit: quota.limit }),
+          body: fill(t.freeUsedBody, { plusLimit: SCANS_PER_MONTH.plus }),
           href: PLANS_HREF,
-          action: "See Plus",
+          action: t.seePlus,
         }
       : {
-          title: `You\u2019ve used this month\u2019s ${quota.limit} Plus scans`,
-          body: "Your scans come back on the 1st of next month.",
+          title: fill(t.plusUsedTitle, { limit: quota.limit }),
+          body: t.plusUsedBody,
           href: null,
           action: null,
         };
@@ -378,8 +386,10 @@ function OutOfScans({ quota }: { quota: ScanQuota }) {
 
 function ResultCard({ result }: { result: DishRecognition }) {
   // Subtitle and spice come from our recipe content; the recognizer doesn't return them.
+  const t = useMessages().scan;
+  const lang = useLang();
   const recipe = getRecipeForDish(result.dishId);
-  const match = percent(result.confidence);
+  const match = percent(result.confidence, lang);
   return (
     <section
       aria-labelledby="scan-result-name"
@@ -387,7 +397,7 @@ function ResultCard({ result }: { result: DishRecognition }) {
     >
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <p className="text-sm font-semibold text-leaf">Looks like</p>
+          <p className="text-sm font-semibold text-leaf">{t.looksLike}</p>
           <h2 id="scan-result-name" className="mt-1 text-h1 wrap-break-word">
             {result.name}
           </h2>
@@ -403,20 +413,20 @@ function ResultCard({ result }: { result: DishRecognition }) {
             </p>
           ) : null}
         </div>
-        <p className="shrink-0 text-right">
+        <p className="shrink-0 text-end">
           <span className="block text-h1 font-semibold tabular-nums">{match}</span>
-          <span className="block text-sm text-mute">match</span>
+          <span className="block text-sm text-mute">{t.match}</span>
         </p>
       </div>
 
       {/* The figure above carries the value; the bar is decoration. */}
       <div aria-hidden="true" className="mt-4 h-1.5 overflow-hidden rounded-full bg-chip">
-        <div className="h-full rounded-full bg-leaf-done" style={{ width: match }} />
+        <div className="h-full rounded-full bg-leaf-done" style={{ width: `${Math.round(Math.min(1, Math.max(0, result.confidence)) * 100)}%` }} />
       </div>
 
       {result.ingredients.length > 0 ? (
         <>
-          <h3 className="mt-6 text-h2">What&rsquo;s in it</h3>
+          <h3 className="mt-6 text-h2">{t.whatsInIt}</h3>
           <ul className="mt-3 flex flex-wrap gap-2">
             {result.ingredients.map((ingredient) => (
               <li key={ingredient}>
@@ -427,22 +437,22 @@ function ResultCard({ result }: { result: DishRecognition }) {
         </>
       ) : null}
 
-      <ul aria-label="Allergens and spice" className="mt-4 flex flex-wrap gap-2">
+      <ul aria-label={t.allergensAndSpice} className="mt-4 flex flex-wrap gap-2">
         {result.allergens.length > 0 ? (
           result.allergens.map((allergen) => (
             <li key={allergen}>
-              <Tag tone="allergen">Contains {allergen.toLowerCase()}</Tag>
+              <Tag tone="allergen">{fill(t.contains, { allergen: allergen.toLowerCase() })}</Tag>
             </li>
           ))
         ) : (
           <li>
-            <Tag>No common allergens spotted</Tag>
+            <Tag>{t.noAllergens}</Tag>
           </li>
         )}
         {recipe ? (
           <li>
             <Tag>
-              <span className="sr-only">Spice level: </span>
+              <span className="sr-only">{t.spiceLevel} </span>
               <SpiceMeter level={recipe.spice} />
             </Tag>
           </li>
@@ -451,12 +461,12 @@ function ResultCard({ result }: { result: DishRecognition }) {
 
       {result.alternatives.length > 0 ? (
         <>
-          <h3 className="mt-6 text-sm font-semibold">Could also be</h3>
+          <h3 className="mt-6 text-sm font-semibold">{t.couldAlsoBe}</h3>
           <ul className="mt-1 text-sm text-mute">
             {result.alternatives.map((alt) => (
               <li key={alt.dishId} className="flex justify-between gap-4 py-1">
                 <span className="min-w-0 truncate">{alt.name}</span>
-                <span className="tabular-nums">{percent(alt.confidence)}</span>
+                <span className="tabular-nums">{percent(alt.confidence, lang)}</span>
               </li>
             ))}
           </ul>
@@ -464,7 +474,7 @@ function ResultCard({ result }: { result: DishRecognition }) {
       ) : null}
 
       <p className="mt-5 border-t border-line pt-4 text-cap text-mute">
-        AI results can be wrong. Check allergens before you eat.
+        {t.aiWarning}
       </p>
     </section>
   );
@@ -475,8 +485,10 @@ function sentenceCase(text: string) {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-function percent(confidence: number) {
-  return `${Math.round(Math.min(1, Math.max(0, confidence)) * 100)}%`;
+/** 0.92 -> "92%" (or "92 %", "٩٢٪"…) in the interface language. */
+function percent(confidence: number, lang: string) {
+  const value = Math.round(Math.min(1, Math.max(0, confidence)) * 100) / 100;
+  return new Intl.NumberFormat(lang, { style: "percent" }).format(value);
 }
 
 /** Downscale to MAX_SIDE and re-encode as JPEG. Also fixes phone EXIF rotation. */

@@ -5,6 +5,9 @@ import { useRef, useState, type ClipboardEvent, type FormEvent, type KeyboardEve
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
 import { safeNextPath } from "@/lib/supabase/config";
 import { friendlyAuthError } from "@/lib/supabase/errors";
+import { useMessages } from "@/lib/i18n/client";
+import { fill } from "@/lib/i18n/format";
+import { rich } from "@/lib/i18n/rich";
 
 type VerifyFormProps = {
   email: string;
@@ -21,6 +24,8 @@ export function VerifyForm({
   nextPath,
   supabaseReady,
 }: VerifyFormProps) {
+  const messages = useMessages();
+  const t = messages.auth.verify;
   const router = useRouter();
   const safeNext = safeNextPath(nextPath, "/");
   const [digits, setDigits] = useState<string[]>(["", "", "", "", "", ""]);
@@ -31,7 +36,7 @@ export function VerifyForm({
   const inputsRef = useRef<Array<HTMLInputElement | null>>([]);
 
   const token = digits.join("");
-  const firstName = name.trim().split(/\s+/)[0] || "friend";
+  const firstName = name.trim().split(/\s+/)[0] || t.friend;
 
   function handleDigitChange(index: number, raw: string) {
     const clean = raw.replace(/\D/g, "");
@@ -77,11 +82,11 @@ export function VerifyForm({
     setNotice(null);
     const supabase = createBrowserSupabaseClient();
     if (!supabase) {
-      setNotice("Preview mode: enter any 6 digits (for example 123456) to continue.");
+      setNotice(t.previewResend);
       return;
     }
     if (!email) {
-      setError("Missing email address. Go back to sign up.");
+      setError(t.missingEmail);
       return;
     }
     setResending(true);
@@ -91,10 +96,10 @@ export function VerifyForm({
     });
     setResending(false);
     if (resendErr) {
-      setError(friendlyAuthError(resendErr.message));
+      setError(friendlyAuthError(resendErr.message, messages.authErrors));
       return;
     }
-    setNotice("We sent a fresh 6-digit code to your email.");
+    setNotice(t.resent);
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -103,14 +108,14 @@ export function VerifyForm({
     setNotice(null);
 
     if (token.length !== 6) {
-      setError("Enter all 6 digits from your email.");
+      setError(t.enterAll);
       return;
     }
 
     const supabase = createBrowserSupabaseClient();
     if (supabase) {
       if (!email) {
-        setError("Missing email address. Go back to sign up.");
+        setError(t.missingEmail);
         return;
       }
       setBusy(true);
@@ -120,7 +125,7 @@ export function VerifyForm({
         type: "email",
       });
       if (verifyErr) {
-        setError(friendlyAuthError(verifyErr.message));
+        setError(friendlyAuthError(verifyErr.message, messages.authErrors));
         setBusy(false);
         return;
       }
@@ -140,12 +145,12 @@ export function VerifyForm({
     <form onSubmit={handleSubmit} className="space-y-5">
       {!supabaseReady ? (
         <div role="note" className="rounded-r2 border border-note-line bg-note p-3.5 text-sm text-note-ink">
-          Local preview mode: enter any 6 digits (for example <span className="font-semibold">123456</span>) to verify.
+          {rich(t.previewNote, { b: (c) => <span className="font-semibold">{c}</span> })}
         </div>
       ) : null}
 
       <div>
-        <span className="block text-sm font-semibold text-ink">6-digit code</span>
+        <span className="block text-sm font-semibold text-ink">{t.code}</span>
         <div className="mt-2 grid grid-cols-6 gap-2">
           {digits.map((digit, index) => (
             <input
@@ -157,7 +162,7 @@ export function VerifyForm({
               inputMode="numeric"
               autoComplete={index === 0 ? "one-time-code" : "off"}
               maxLength={6}
-              aria-label={`Digit ${index + 1}`}
+              aria-label={fill(t.digit, { number: index + 1 })}
               value={digit}
               onChange={(e) => handleDigitChange(index, e.target.value)}
               onKeyDown={(e) => handleKeyDown(index, e)}
@@ -185,18 +190,18 @@ export function VerifyForm({
         disabled={busy}
         className="inline-flex h-13 w-full items-center justify-center rounded-btn bg-leaf px-6 text-base font-semibold text-on-dark transition-colors duration-150 hover:bg-leaf-deep disabled:opacity-60"
       >
-        {busy ? "Checking code…" : "Verify email"}
+        {busy ? t.checking : t.submit}
       </button>
 
       <div className="flex items-center justify-between pt-2 text-sm">
-        <span className="text-mute">Didn&rsquo;t get the email?</span>
+        <span className="text-mute">{t.noEmail}</span>
         <button
           type="button"
           disabled={resending}
           onClick={handleResend}
           className="min-h-11 font-semibold text-leaf underline underline-offset-2 hover:no-underline disabled:opacity-60"
         >
-          {resending ? "Sending…" : "Send a new code"}
+          {resending ? t.sending : t.resend}
         </button>
       </div>
     </form>

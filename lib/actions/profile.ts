@@ -1,7 +1,8 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePage } from "@/lib/i18n/revalidate";
 import { cookies } from "next/headers";
+import { getActionMessages } from "@/lib/i18n/server";
 import { auth } from "@/lib/services";
 import {
   MOCK_CITY_COOKIE,
@@ -25,21 +26,22 @@ export async function updateProfileAction(input: {
   captionLang: string;
   avatarUrl?: string | null;
 }): Promise<{ ok: boolean; error?: string }> {
+  const t = (await getActionMessages()).profile.errors;
   const session = await auth.getSession();
-  if (!session) return { ok: false, error: "Sign in required." };
-  if (!input.fullName.trim()) return { ok: false, error: "Name cannot be empty." };
+  if (!session) return { ok: false, error: t.signInRequired };
+  if (!input.fullName.trim()) return { ok: false, error: t.nameEmpty };
 
   if (!isSupabaseConfigured()) {
     const store = await cookies();
     store.set(MOCK_NAME_COOKIE, input.fullName.trim(), COOKIE_OPTS);
     store.set(MOCK_CITY_COOKIE, input.city.trim(), COOKIE_OPTS);
     store.set(MOCK_LANG_COOKIE, input.captionLang, COOKIE_OPTS);
-    revalidatePath("/profile");
+    revalidatePage("/profile");
     return { ok: true };
   }
 
   const supabase = await createServerSupabaseClient();
-  if (!supabase) return { ok: false, error: "Supabase unavailable." };
+  if (!supabase) return { ok: false, error: t.unavailable };
 
   const updatePayload: Record<string, string | null> = {
     full_name: input.fullName.trim(),
@@ -55,8 +57,8 @@ export async function updateProfileAction(input: {
     .update(updatePayload)
     .eq("id", session.userId);
 
-  if (error) return { ok: false, error: "Could not save profile changes." };
-  revalidatePath("/profile");
+  if (error) return { ok: false, error: t.saveFailed };
+  revalidatePage("/profile");
   return { ok: true };
 }
 
@@ -64,17 +66,18 @@ export async function submitReportAction(input: {
   type: "chat" | "noshow" | "payment" | "translation" | "content" | "profile";
   summary: string;
 }): Promise<{ ok: boolean; error?: string }> {
+  const t = (await getActionMessages()).profile.errors;
   const session = await auth.getSession();
-  if (!session) return { ok: false, error: "Sign in required." };
-  if (!input.summary.trim()) return { ok: false, error: "Describe the problem first." };
+  if (!session) return { ok: false, error: t.signInRequired };
+  if (!input.summary.trim()) return { ok: false, error: t.describeProblem };
 
   if (!isSupabaseConfigured()) {
-    revalidatePath("/admin/cases");
+    revalidatePage("/admin/cases");
     return { ok: true };
   }
 
   const supabase = await createServerSupabaseClient();
-  if (!supabase) return { ok: false, error: "Supabase unavailable." };
+  if (!supabase) return { ok: false, error: t.unavailable };
 
   const { error } = await supabase.from("reports").insert({
     type: input.type,
@@ -85,8 +88,8 @@ export async function submitReportAction(input: {
     suggested_action: "warn",
   });
 
-  if (error) return { ok: false, error: "Could not send report." };
-  revalidatePath("/admin/cases");
+  if (error) return { ok: false, error: t.reportFailed };
+  revalidatePage("/admin/cases");
   return { ok: true };
 }
 
@@ -116,7 +119,7 @@ export async function requestRefundAction(input: {
   });
 
   if (error) return { ok: false, error: "Could not submit refund request." };
-  revalidatePath("/admin/refunds");
+  revalidatePage("/admin/refunds");
   return { ok: true };
 }
 
@@ -135,7 +138,7 @@ export async function updateCookOnboardingAction(input: {
   if (!isSupabaseConfigured()) {
     const store = await cookies();
     store.set(MOCK_COOK_STATUS_COOKIE, "pending", COOKIE_OPTS);
-    revalidatePath("/studio");
+    revalidatePage("/studio");
     return { ok: true };
   }
 
@@ -158,8 +161,8 @@ export async function updateCookOnboardingAction(input: {
     .eq("user_id", session.userId);
 
   if (error) return { ok: false, error: "Could not save cook profile." };
-  revalidatePath("/studio");
-  revalidatePath("/admin/cooks");
+  revalidatePage("/studio");
+  revalidatePage("/admin/cooks");
   return { ok: true };
 }
 
@@ -177,7 +180,7 @@ export async function createClassAction(input: {
   if (!input.title.trim()) return { ok: false, error: "Class title is required." };
 
   if (!isSupabaseConfigured()) {
-    revalidatePath("/studio");
+    revalidatePage("/studio");
     return { ok: true };
   }
 
@@ -196,7 +199,7 @@ export async function createClassAction(input: {
   });
 
   if (error) return { ok: false, error: "Could not create class." };
-  revalidatePath("/studio");
-  revalidatePath("/admin/content");
+  revalidatePage("/studio");
+  revalidatePage("/admin/content");
   return { ok: true };
 }

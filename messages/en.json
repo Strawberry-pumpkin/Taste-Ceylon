@@ -1,0 +1,680 @@
+{
+  "meta": {
+    "description": "Sri Lankan cooking: recipes, a dish scanner and live classes with Sri Lankan cooks, in your language."
+  },
+  "common": {
+    "homeLabel": "Rasa, home",
+    "back": "Back",
+    "close": "Close",
+    "opensInNewTab": "(opens in a new tab)",
+    "logIn": "Log in",
+    "signOut": "Sign out"
+  },
+  "nav": {
+    "main": "Main",
+    "home": "Home",
+    "recipes": "Recipes",
+    "liveClasses": "Live classes",
+    "myClasses": "My classes",
+    "about": "About",
+    "scan": "Scan",
+    "classes": "Classes",
+    "profile": "Profile",
+    "chefStudio": "Chef studio",
+    "newClass": "New class",
+    "teachOnRasa": "Teach on Rasa",
+    "scanADish": "Scan a dish",
+    "yourProfile": "Your profile, {name}"
+  },
+  "language": {
+    "current": "Language: {name}",
+    "choose": "Choose language",
+    "title": "Language",
+    "captionLanguage": "Caption language",
+    "captionCurrent": "Caption language: {name}",
+    "captionDescription": "The chef's speech is translated live by AI into this language.",
+    "search": "Search languages",
+    "noMatch": "No language matches “{query}”."
+  },
+  "footer": {
+    "tagline": "Sri Lankan cooking: recipes, a dish scanner and live classes with Sri Lankan cooks, in your language.",
+    "explore": "Explore",
+    "company": "Company",
+    "legal": "Legal",
+    "contact": "Contact",
+    "recipes": "Recipes",
+    "liveClasses": "Live classes",
+    "scanADish": "Scan a dish",
+    "teachOnRasa": "Teach on Rasa",
+    "aboutRasa": "About Rasa",
+    "helpFaq": "Help & FAQ",
+    "staffSignIn": "Staff sign-in",
+    "privacy": "Privacy policy",
+    "terms": "Terms of service",
+    "refunds": "Refunds & cancellations",
+    "cookies": "Cookie policy",
+    "address": "Colombo 03, Sri Lanka",
+    "hours": "Mon to Sat, 9 am to 6 pm (Sri Lanka time)",
+    "rights": "© {year} Rasa. All rights reserved.",
+    "pricesInUsd": "Prices in US dollars",
+    "sampleContact": "Sample contact details"
+  },
+  "homeMenu": {
+    "menu": "Menu",
+    "aboutTitle": "About Rasa",
+    "aboutBody": "Our story and how classes work",
+    "teachTitle": "Teach on Rasa",
+    "teachBody": "Run paid classes in your own language",
+    "helpTitle": "Help and contact",
+    "helpBody": "FAQ, email, phone and WhatsApp",
+    "profileTitle": "Your profile",
+    "profileBody": "Classes, saved recipes, settings",
+    "installTitle": "Install the app",
+    "installBody": "Add Rasa to your home screen",
+    "legal": "Legal",
+    "installSheetTitle": "Install Rasa",
+    "installStep1": "Tap <share/> Share in the browser toolbar",
+    "installStep2": "Choose <b>Add to Home Screen</b>. You may need to tap <b>View more</b> first.",
+    "installStep3": "Keep <b>Open as Web App</b> on, then tap <b>Add</b>",
+    "installAfter": "Rasa then opens full screen from your home screen, and pages you’ve visited work offline."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "goHome": "Go home"
+  },
+  "offline": {
+    "title": "You’re offline",
+    "body": "Check your connection and try again. Pages you’ve opened before still work offline.",
+    "tryAgain": "Try again",
+    "goHome": "Go to Home"
+  },
+  "home": {
+    "heroAlt": "Rice and curry, egg hoppers, dhal and pol sambol laid out on a dark slate table",
+    "title": "What shall we cook today?",
+    "intro": "Recipes from every corner of the island, a scanner that names any dish from a photo, and live classes with Sri Lankan chefs in your language.",
+    "search": "Search dishes or ingredients",
+    "identifyTitle": "Identify a dish",
+    "identifyBody": "Snap any plate to see what it is, what’s in it and how to make it.",
+    "scanADish": "Scan a dish",
+    "greeting": "Ayubowan,",
+    "welcome": "Welcome to Rasa, {name}",
+    "viewProfile": "View profile",
+    "popularDishes": "Popular dishes",
+    "classesThisWeek": "Live classes this week",
+    "seeAll": "See all",
+    "seeAllRecipes": "recipes",
+    "seeAllClasses": "live classes"
+  },
+  "cards": {
+    "time": "Time:",
+    "spice": "Spice:",
+    "rated": "Rated {rating} out of 5",
+    "length": "Length:",
+    "nextSession": "Next session:",
+    "price": "Price:"
+  },
+  "spice": {
+    "levels": [
+      "Mild",
+      "Medium",
+      "Hot",
+      "Very hot"
+    ]
+  },
+  "recipes": {
+    "metaTitle": "Recipes",
+    "metaDescription": "Sri Lankan recipes: rice & curry, hoppers, sambols, street food and sweets.",
+    "title": "Recipes",
+    "count": {
+      "one": "{count} dish",
+      "other": "{count} dishes"
+    },
+    "search": "Search dishes or ingredients",
+    "filter": "Filter recipes",
+    "all": "All",
+    "saved": "Saved",
+    "scanned": "Scanned",
+    "categories": {
+      "rice": "Rice",
+      "curries": "Curries",
+      "hoppers": "Hoppers",
+      "street-food": "Street food",
+      "sambols": "Sambols",
+      "sweets": "Sweets"
+    },
+    "allRecipes": "All recipes",
+    "removed": "Removed {name}",
+    "removeFailed": "Couldn’t remove {name}. Try again.",
+    "undo": "Undo",
+    "noSavedTitle": "No saved recipes yet",
+    "noSavedBody": "Tap the heart on a dish to keep it here.",
+    "noMatchTitle": "No dishes match",
+    "noMatchBody": "Try another dish or ingredient.",
+    "showAll": "Show all recipes",
+    "save": "Save {name}",
+    "unsave": "Remove {name} from saved",
+    "scannedTitle": "Scanned dishes",
+    "loading": "Loading",
+    "scannedEmpty": "Dishes you scan are kept here for 30 days",
+    "scannedKept": "Every dish you scan is kept here",
+    "scanCount": {
+      "one": "{count} scan",
+      "other": "{count} scans"
+    },
+    "seeAll": "See all",
+    "seeAllScanned": "scanned dishes",
+    "scannedNoMatch": "No scanned dishes match “{query}”.",
+    "scanADish": "Scan a dish",
+    "yourPhotoOf": "Your photo of {name}",
+    "removeScan": "Remove {name} from scanned dishes",
+    "remove": "Remove"
+  },
+  "recipe": {
+    "tabsLabel": "Recipe",
+    "ingredients": "Ingredients",
+    "method": "Method",
+    "classes": "Classes",
+    "classCount": {
+      "one": "{count} class",
+      "other": "{count} classes"
+    },
+    "servings": "Servings",
+    "servingsLabel": "servings",
+    "fewerServings": "Fewer servings",
+    "moreServings": "More servings",
+    "gathered": "{done} of {total} gathered",
+    "serves": "Serves {count}",
+    "dietAllergens": "Diet and allergens",
+    "learnLive": "Learn it live with a chef",
+    "findClass": "Find a live class",
+    "loading": "Loading recipe",
+    "noClassesTitle": "No live classes for {dish} yet",
+    "noClassesBody": "Cooks add new classes every week. Browse what’s on now.",
+    "seeAllClasses": "See all live classes",
+    "classesIntro": "Cook {dish} with a Sri Lankan cook, with live captions in your language.",
+    "step": "Step {number}: mark as done",
+    "stepDone": "Step {number}, done: mark as not done",
+    "startTimer": "Start {minutes} min timer",
+    "timesUp": "Time’s up",
+    "reset": "Reset",
+    "pause": "Pause",
+    "resume": "Resume",
+    "stepTimer": "Step {number} timer,",
+    "timerFinished": "Step {number} timer finished"
+  },
+  "scan": {
+    "title": "Scan a dish",
+    "newScan": "New scan",
+    "yourPhoto": "Your dish photo",
+    "pointAtPlate": "Point at a plate",
+    "goodLight": "Good light and the whole dish in frame work best",
+    "scanning": "Scanning…",
+    "takePhoto": "Take photo",
+    "upload": "Upload",
+    "noPhoto": "No photo handy? Try one of these",
+    "samples": {
+      "rice": "rice and curry",
+      "fishAmbul": "fish ambul thiyal",
+      "dhal": "dhal curry",
+      "stringHoppers": "string hoppers"
+    },
+    "scanSample": "Scan a sample photo of {dish}",
+    "scanningYourPhoto": "Scanning your photo",
+    "found": "Found {name}",
+    "tryAgain": "Try again",
+    "hint": "Rasa’s model recognises Sri Lankan dishes and their regional versions, then lists likely ingredients and allergens.",
+    "freeLeft": {
+      "one": "<count/> free scan left this month. <plus>Plus</plus> gives you {plusLimit}.",
+      "other": "<count/> free scans left this month. <plus>Plus</plus> gives you {plusLimit}."
+    },
+    "plusLeft": {
+      "one": "<count/> Plus scan left this month.",
+      "other": "<count/> Plus scans left this month."
+    },
+    "countOf": "{remaining} of {limit}",
+    "freeUsedTitle": "You’ve used this month’s {limit} free scans",
+    "freeUsedBody": "Plus gives you {plusLimit} scans a month and money off live classes. Free scans come back on the 1st.",
+    "seePlus": "See Plus",
+    "plusUsedTitle": "You’ve used this month’s {limit} Plus scans",
+    "plusUsedBody": "Your scans come back on the 1st of next month.",
+    "looksLike": "Looks like",
+    "match": "match",
+    "whatsInIt": "What’s in it",
+    "allergensAndSpice": "Allergens and spice",
+    "contains": "Contains {allergen}",
+    "noAllergens": "No common allergens spotted",
+    "spiceLevel": "Spice level:",
+    "couldAlsoBe": "Could also be",
+    "aiWarning": "AI results can be wrong. Check allergens before you eat.",
+    "errors": {
+      "notConnected": "Scanning isn’t connected yet.",
+      "generic": "Something went wrong. Check your connection and try again.",
+      "unreadable": "We couldn’t read that photo. Try a JPEG or PNG.",
+      "sample": "We couldn’t load that sample.",
+      "choosePhoto": "Please choose a photo.",
+      "fileType": "That file type isn’t supported. Try a JPEG or PNG.",
+      "tooLarge": "That photo is too large. Try a smaller one.",
+      "signIn": "Please sign in to scan a dish.",
+      "suspended": "Your account is suspended, so scanning is turned off.",
+      "unavailable": "Scanning isn’t working right now. Please try again in a moment.",
+      "plusUsed": "You’ve used this month’s Plus scans. They come back on the 1st.",
+      "freeUsed": "You’ve used this month’s free scans. Upgrade to Plus for more.",
+      "notRecognised": "Can’t recognise dish. Try a photo of a plate of food in good light."
+    }
+  },
+  "plans": {
+    "title": "Plans",
+    "intro": "Scanning needs a free account.",
+    "names": {
+      "free": "Free",
+      "plus": "Plus"
+    },
+    "perMonth": "{price} a month",
+    "yourPlan": "Your plan",
+    "scansPerMonth": "{count} dish scans a month",
+    "everyRecipe": "Every recipe, with step timers",
+    "fullPrice": "Book live classes at the full price",
+    "discount": "{percent} off every live class",
+    "upgrade": "Upgrade to Plus",
+    "paymentsNotConnected": "Payments aren’t connected yet.",
+    "signInToUpgrade": "Sign in to upgrade"
+  },
+  "pages": {
+    "liveClasses": "Live classes",
+    "class": "Class",
+    "checkout": "Checkout",
+    "bookingConfirmed": "Booking confirmed"
+  },
+  "authErrors": {
+    "generic": "Something went wrong. Please try again.",
+    "credentials": "Wrong email or password. Check your details or reset your password.",
+    "notConfirmed": "Confirm your email first using the 6-digit code we sent you.",
+    "exists": "An account with that email already exists. Try logging in instead.",
+    "expired": "That code has expired. Request a new 6-digit code.",
+    "codeMismatch": "That code didn’t match. Check the 6 digits and try again.",
+    "totpMismatch": "That 6-digit authenticator code didn’t match. Wait for the next code and try again.",
+    "rateLimit": "Too many attempts right now. Wait a minute and try again.",
+    "weakPassword": "Choose a stronger password that meets all three rules below.",
+    "network": "Could not reach the server. Check your internet connection and try again.",
+    "fallback": "We couldn’t complete that step. Please check your details and try again."
+  },
+  "passwordRules": {
+    "length": "At least 8 characters",
+    "number": "Includes a number",
+    "mixed": "Mixed case or a symbol"
+  },
+  "profile": {
+    "fallbackTitle": "Your profile",
+    "signedIn": "Signed in",
+    "roles": {
+      "learner": "Learner",
+      "cook": "Cook",
+      "moderator": "Moderator",
+      "support": "Support",
+      "admin": "Admin"
+    },
+    "openStudio": "Open Chef studio",
+    "uploading": "Uploading…",
+    "changePhoto": "Change photo",
+    "detailsSettings": "Details & settings",
+    "fullName": "Full name",
+    "city": "City",
+    "cityPlaceholder": "Colombo",
+    "captionLanguage": "Live caption language",
+    "email": "Email",
+    "saving": "Saving…",
+    "saveChanges": "Save changes",
+    "changePassword": "Change password",
+    "newPassword": "New password",
+    "updating": "Updating…",
+    "updatePassword": "Update password",
+    "signOut": "Sign out",
+    "myClasses": "My classes",
+    "browseClasses": "Browse classes",
+    "noBookings": "No booked classes yet.",
+    "liveClass": "Live class",
+    "statuses": {
+      "paid": "Paid",
+      "pending": "Pending",
+      "cancelled": "Cancelled",
+      "refunded": "Refunded",
+      "confirmed": "Confirmed"
+    },
+    "savedRecipes": "Saved recipes",
+    "allRecipes": "All recipes",
+    "noSaved": "Tap the heart on any recipe to save it here.",
+    "helpPolicies": "Help & policies",
+    "reportProblem": "Report a problem",
+    "reportPlaceholder": "Tell our moderation team if something went wrong in a class…",
+    "sending": "Sending…",
+    "sendReport": "Send report",
+    "refundPolicy": "Refund policy",
+    "privacy": "Privacy",
+    "staffSignIn": "Staff sign-in",
+    "previewMode": "Preview mode active (local cookies).",
+    "saved": "Profile details saved.",
+    "saveFailed": "Could not save profile.",
+    "avatarPreview": "Preview mode: avatar uploads go to Supabase Storage (avatars/<id>.jpg) once connected.",
+    "avatarFailed": "Could not upload photo. Try a JPEG or PNG under 2 MB.",
+    "avatarUpdated": "Profile photo updated.",
+    "passwordRulesUnmet": "Choose a password that meets all three rules.",
+    "passwordPreview": "Preview mode: password updates run against Supabase Auth once connected.",
+    "passwordUpdated": "Password updated.",
+    "reportSent": "Report sent to Rasa moderators.",
+    "reportFailed": "Could not send report.",
+    "plan": {
+      "title": "Your plan",
+      "plusSummary": "{price} a month · {plusScans} scans a month and {discount} off live classes.",
+      "freeSummary": "{freeScans} scans a month. Plus gives you {plusScans} and {discount} off live classes.",
+      "renews": "Renews {date}.",
+      "scansThisMonth": "Scans this month",
+      "usedOf": "{used} of {limit}",
+      "scansReturn": "Scans come back on the 1st of each month.",
+      "manage": "Manage plan",
+      "paymentsNotConnected": "Payments aren’t connected yet.",
+      "seePlus": "See Plus"
+    },
+    "errors": {
+      "signInRequired": "Sign in required.",
+      "nameEmpty": "Name cannot be empty.",
+      "unavailable": "The service is unavailable. Please try again later.",
+      "saveFailed": "Could not save profile changes.",
+      "describeProblem": "Describe the problem first.",
+      "reportFailed": "Could not send report."
+    }
+  },
+  "auth": {
+    "frame": {
+      "photoAlt": "Sri Lankan rice and curry spread on dark slate",
+      "caption": "Cook alongside Sri Lankan home chefs, translated live into your language.",
+      "back": "Back to Rasa",
+      "facts": "Live captions in 12 languages · Cooks keep 85%"
+    },
+    "login": {
+      "title": "Welcome back",
+      "subtitle": "Log in to book live classes, save recipes, or open Chef studio.",
+      "photoAlt": "Sri Lankan rice and curry served with sambol",
+      "callbackFailed": "Could not finish signing in. Please try again.",
+      "enterEmailPassword": "Enter your email and password.",
+      "failed": "Could not log in.",
+      "previewTitle": "Local preview mode",
+      "previewBody": "Supabase environment keys are not set yet. Pick a role below or submit any email to preview the signed-in experience.",
+      "learner": "Learner",
+      "cook": "Cook",
+      "orEmail": "or with email",
+      "email": "Email address",
+      "emailPlaceholder": "you@example.com",
+      "password": "Password",
+      "forgot": "Forgot password?",
+      "passwordPlaceholder": "Enter your password",
+      "show": "Show",
+      "hide": "Hide",
+      "loggingIn": "Logging in…",
+      "logIn": "Log in",
+      "newToRasa": "New to Rasa?",
+      "createAccount": "Create an account",
+      "teamMember": "Rasa team member?",
+      "staffSignIn": "Staff sign-in"
+    },
+    "signup": {
+      "title": "Join Rasa",
+      "subtitle": "Create your learner or cook account. Your profile stores your role and language.",
+      "completeTitle": "One quick step",
+      "completeSubtitle": "Tell us whether you are joining to learn Sri Lankan cooking or teach your own classes.",
+      "photoAlt": "Crisp Sri Lankan egg hoppers with sambol",
+      "caption": "Learn authentic Sri Lankan dishes or share your kitchen with learners worldwide.",
+      "setupFailed": "Could not finish setting up your cook profile.",
+      "enterName": "Enter your full name.",
+      "enterEmail": "Enter your email address.",
+      "passwordRules": "Make sure your password meets all three rules below.",
+      "failed": "Could not create account.",
+      "howUse": "How will you use Rasa?",
+      "learnTitle": "Learn cooking",
+      "learnBody": "Recipes, scan & classes",
+      "teachTitle": "Teach as a cook",
+      "teachBody": "Host classes, keep 85%",
+      "saving": "Saving…",
+      "continueStudio": "Continue to Chef studio",
+      "startExploring": "Start exploring Rasa",
+      "previewNote": "Local preview mode: creating an account stores your Learner or Cook role in a local session cookie until Supabase keys are connected.",
+      "orEmail": "or sign up with email",
+      "fullName": "Full name",
+      "namePlaceholder": "Amaya Perera",
+      "captionLanguage": "Caption language",
+      "city": "City",
+      "optional": "(optional)",
+      "cityTeach": "Kandy",
+      "cityLearn": "London",
+      "passwordPlaceholder": "Create a password",
+      "passwordRulesLabel": "Password rules",
+      "creating": "Creating account…",
+      "createCook": "Create cook account",
+      "createLearner": "Create learner account",
+      "haveAccount": "Already have an account?",
+      "logIn": "Log in"
+    },
+    "verify": {
+      "title": "Check your email",
+      "subtitleEmail": "Enter the 6-digit code we sent to {email}.",
+      "subtitle": "Enter the 6-digit verification code we sent to your email.",
+      "photoAlt": "Clay bowl of Sri Lankan dhal curry with curry leaves",
+      "back": "Back to sign up",
+      "friend": "friend",
+      "previewResend": "Preview mode: enter any 6 digits (for example 123456) to continue.",
+      "missingEmail": "Missing email address. Go back to sign up.",
+      "resent": "We sent a fresh 6-digit code to your email.",
+      "enterAll": "Enter all 6 digits from your email.",
+      "previewNote": "Local preview mode: enter any 6 digits (for example <b>123456</b>) to verify.",
+      "code": "6-digit code",
+      "digit": "Digit {number}",
+      "checking": "Checking code…",
+      "submit": "Verify email",
+      "noEmail": "Didn’t get the email?",
+      "sending": "Sending…",
+      "resend": "Send a new code"
+    },
+    "reset": {
+      "title": "Reset password",
+      "subtitle": "Enter the email for your Rasa account and we will send you a link to set a new password.",
+      "photoAlt": "Sri Lankan kottu roti with vegetables",
+      "back": "Back to log in",
+      "newTitle": "Choose a new password",
+      "newSubtitle": "Pick a strong password you don’t use elsewhere.",
+      "enterEmail": "Enter your email address.",
+      "inboxTitle": "Check your inbox",
+      "inboxBody": "If an account exists for <b>{email}</b>, we sent a password reset link.",
+      "sendingLink": "Sending link…",
+      "sendLink": "Send reset link",
+      "rulesUnmet": "Make sure your new password meets all three rules below.",
+      "newPassword": "New password",
+      "newPlaceholder": "Choose a new password",
+      "savingPassword": "Saving password…",
+      "saveNew": "Save new password"
+    }
+  },
+  "suspended": {
+    "badge": "Account suspended",
+    "title": "Your account is paused",
+    "body": "You can’t browse classes, teach, or access your profile while this suspension is active.",
+    "reason": "Reason",
+    "defaultReason": "Violation of Rasa community or class guidelines.",
+    "appeal": "Appeal decision",
+    "home": "Return home"
+  },
+  "live": {
+    "title": "Live class: {title}",
+    "tabs": {
+      "transcript": "Transcript",
+      "ingredients": "Ingredients",
+      "ask": "Ask the chef"
+    },
+    "panels": "Class panels",
+    "raiseHand": "Raise your hand",
+    "leave": "Leave class",
+    "callControls": "Call controls",
+    "noIngredients": "No ingredient list for this class yet.",
+    "video": "Class video",
+    "standInAlt": "A cook adding curry leaves to a clay pot of fish curry",
+    "cameraOff": "Camera is off",
+    "live": "LIVE",
+    "timeInClass": "Time in class:",
+    "watching": {
+      "one": "{count} watching",
+      "other": "{count} watching"
+    },
+    "status": {
+      "connecting": "Connecting…",
+      "waiting": "Waiting for the cook",
+      "ended": "Class ended",
+      "failed": "Can’t join"
+    },
+    "micOff": "Microphone off",
+    "speaking": "Speaking {language}",
+    "speaks": "Speaks {language}",
+    "tapToHear": "Tap to hear the class",
+    "notices": {
+      "media": "Camera or microphone is blocked or missing. Allow access, then tap its button.",
+      "reconnecting": "Connection lost. Reconnecting…",
+      "failed": "Couldn’t join the class. Check your connection and reload the page.",
+      "duplicate": "You joined this class somewhere else.",
+      "lost": "Connection lost. Reload the page to rejoin.",
+      "signed-out": "Sign in to join the class.",
+      "not-allowed": "You can’t join this class.",
+      "unavailable": "Live video isn’t available right now."
+    },
+    "ask": {
+      "label": "Your question for {name}",
+      "placeholder": "Write in {language}",
+      "sending": "Sending…",
+      "send": "Send question",
+      "translatedInto": "The chef reads it translated into {language}.",
+      "failed": "Your question wasn’t sent. Check your connection and try again.",
+      "sentList": "Questions you sent",
+      "sent": "Sent"
+    },
+    "transcript": {
+      "waiting": "Waiting for the cook to speak.",
+      "label": "Transcript, newest first",
+      "showOriginal": "Show original {language} on video",
+      "hideOriginal": "Hide original {language} on video",
+      "aiWarning": "Captions are made by AI and can be wrong."
+    }
+  },
+  "about": {
+    "metaTitle": "About",
+    "headline": "Sri Lankan home cooking, taught by the people who cook it.",
+    "figures": {
+      "languages": "caption languages",
+      "cookShare": "of every class goes to the cook",
+      "replay": "to replay each class",
+      "replayValue": {
+        "one": "{count} day",
+        "other": "{count} days"
+      }
+    },
+    "cities": {
+      "jaffna": "Jaffna",
+      "kandy": "Kandy",
+      "colombo": "Colombo",
+      "galle": "Galle",
+      "batticaloa": "Batticaloa"
+    },
+    "mapLabel": "Map of Sri Lanka marking {cities}",
+    "ways": {
+      "title": "Three ways into Sri Lankan cooking",
+      "intro": "Start with a recipe, a photo of something you ate, or a class with a cook.",
+      "recipesTitle": "Cook from real recipes",
+      "recipesBody": "Ingredients that scale to your table, step timers, and the Sinhala name of every dish.",
+      "recipesCta": "Browse recipes",
+      "recipesAlt": "Red rice with dhal, mallung, pol sambol and chicken curry on a banana leaf",
+      "recipeCount": {
+        "one": "{count} recipe",
+        "other": "{count} recipes"
+      },
+      "scanTitle": "Name any dish from a photo",
+      "scanBody": "Snap a plate at a restaurant or a market stall and see what it is, what’s in it and how to make it.",
+      "scanCta": "Try the scanner",
+      "scanAlt": "A plate of chicken kottu roti on a slate table",
+      "scanBadge": "Kottu roti · {percent} match",
+      "liveTitle": "Learn live, in your language",
+      "liveBody": "Cooks teach in Sinhala or Tamil. You read every step in your own language, as they say it.",
+      "liveCta": "See live classes",
+      "liveAlt": "A cook adds curry leaves to a clay pot on the stove, spices in small bowls beside it",
+      "sampleCaption": "Now grind the pepper, garlic and ginger together."
+    },
+    "regions": {
+      "title": "Every region, its own kitchen",
+      "intro": "Learn the dishes each part of the island is known for, from the people who grew up cooking them.",
+      "label": "Regions",
+      "areas": {
+        "north": "North",
+        "hill": "Hill country",
+        "west": "West",
+        "south": "South",
+        "east": "East"
+      },
+      "dishes": {
+        "jaffna": "Crab curry, odiyal kool, hoppers",
+        "kandy": "Kiribath, kavum, festival sweets",
+        "colombo": "Kottu, short eats, lamprais",
+        "galle": "Ambul thiyal, pol sambol",
+        "batticaloa": "Tamil home cooking, seafood"
+      },
+      "alts": {
+        "jaffna": "Egg hoppers with crisp lacy edges",
+        "kandy": "Diamonds of kiribath (milk rice) with lunu miris",
+        "colombo": "A plate of chicken kottu roti",
+        "galle": "Dark, sour fish ambul thiyal in a clay pot",
+        "batticaloa": "Nests of string hoppers on a woven tray"
+      }
+    },
+    "fair": {
+      "badge": "Fair to cooks",
+      "title": "Most of the money goes to the person teaching",
+      "body": "Cooks set their own prices and hours, teach in the language they think in, and keep {share} of every class.",
+      "cta": "Teach on Rasa",
+      "whereTitle": "Where a {price} class goes",
+      "cook": "The cook",
+      "rasa": "Rasa (platform, captions, payments)",
+      "note": "Learners also pay a {fee} service fee ({amount}) at checkout. Plus members pay {discount} less; the cook’s share stays the same."
+    },
+    "plans": {
+      "title": "Free to start, Plus when you cook a lot",
+      "intro": "Sign up for free to start scanning dishes.",
+      "compare": "Compare plans"
+    },
+    "languages": {
+      "title": "Captions in {count} languages",
+      "body": "Choose yours when you book, or switch any time during a class."
+    }
+  },
+  "legal": {
+    "policies": {
+      "privacy": {
+        "title": "Privacy policy",
+        "navLabel": "Privacy policy",
+        "summary": "What we collect, why, and the choices you have."
+      },
+      "terms": {
+        "title": "Terms of service",
+        "navLabel": "Terms of service",
+        "summary": "The rules for using Rasa, booking classes and teaching on it."
+      },
+      "refunds": {
+        "title": "Refund and cancellation policy",
+        "navLabel": "Refunds & cancellations",
+        "summary": "What happens if you, or a cook, can’t make it."
+      },
+      "cookies": {
+        "title": "Cookie policy",
+        "navLabel": "Cookie policy",
+        "summary": "The small files and local storage Rasa uses."
+      }
+    },
+    "nav": "Policies",
+    "lastUpdated": "Last updated <date/>",
+    "sampleNote": "Sample policy written for this prototype. Have a qualified lawyer review it before launch.",
+    "englishOnly": "This policy is only available in English for now. The English text is the one that applies.",
+    "questions": "Questions about this policy? Write to <email/>."
+  }
+}

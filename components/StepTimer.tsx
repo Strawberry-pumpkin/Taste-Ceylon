@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { ClockIcon } from "@/components/layout/icons";
-
-// TODO(i18n): strings go through the i18n layer once it exists.
+import { useMessages } from "@/lib/i18n/client";
+import { fill } from "@/lib/i18n/format";
 
 type TimerState =
   | { kind: "idle" }
@@ -22,6 +22,7 @@ function formatClock(ms: number) {
  * Counts against an end time, so it stays right when the tab is throttled in the background.
  */
 export function StepTimer({ minutes, stepNumber }: { minutes: number; stepNumber: number }) {
+  const t = useMessages().recipe;
   const [state, setState] = useState<TimerState>({ kind: "idle" });
   const [now, setNow] = useState(0);
 
@@ -54,16 +55,16 @@ export function StepTimer({ minutes, stepNumber }: { minutes: number; stepNumber
       {state.kind === "idle" ? (
         <button type="button" className={pill} onClick={() => start(minutes * 60_000)}>
           <ClockIcon className="size-5" />
-          Start {minutes} min timer
+          {fill(t.startTimer, { minutes })}
         </button>
       ) : state.kind === "done" ? (
         <>
           <span className="inline-flex h-10 items-center gap-2 rounded-r1 bg-leaf-done px-3.5 text-base font-semibold text-on-dark">
             <ClockIcon className="size-5" />
-            Time’s up
+            {t.timesUp}
           </span>
           <button type="button" className={link} onClick={() => setState({ kind: "idle" })}>
-            Reset
+            {t.reset}
           </button>
         </>
       ) : (
@@ -78,17 +79,17 @@ export function StepTimer({ minutes, stepNumber }: { minutes: number; stepNumber
             }
           >
             <ClockIcon className="size-5" />
-            <span className="sr-only">Step {stepNumber} timer, </span>
+            <span className="sr-only">{fill(t.stepTimer, { number: stepNumber })} </span>
             {formatClock(state.kind === "running" ? state.endAt - now : state.leftMs)}
-            <span className="text-mute">· {state.kind === "running" ? "Pause" : "Resume"}</span>
+            <span className="text-mute">· {state.kind === "running" ? t.pause : t.resume}</span>
           </button>
           <button type="button" className={link} onClick={() => setState({ kind: "idle" })}>
-            Reset
+            {t.reset}
           </button>
         </>
       )}
       <span aria-live="assertive" className="sr-only">
-        {state.kind === "done" ? `Step ${stepNumber} timer finished` : ""}
+        {state.kind === "done" ? fill(t.timerFinished, { number: stepNumber }) : ""}
       </span>
     </div>
   );

@@ -1,11 +1,13 @@
-import { CaptionText } from "@/components/CaptionBar";
-import type { CaptionLine } from "./hooks";
+"use client";
 
-// TODO(i18n): strings go through the i18n layer once it exists.
+import { CaptionText } from "@/components/CaptionBar";
+import { useMessages } from "@/lib/i18n/client";
+import { fill } from "@/lib/i18n/format";
+import type { CaptionLine } from "./hooks";
 
 type TranscriptPanelProps = {
   lines: readonly CaptionLine[];
-  /** English name of the spoken language. */
+  /** The spoken language, named in the interface language. */
   spoken: string;
   showOriginal: boolean;
   onShowOriginal: (show: boolean) => void;
@@ -17,15 +19,16 @@ export function TranscriptPanel({
   showOriginal,
   onShowOriginal,
 }: TranscriptPanelProps) {
+  const t = useMessages().live.transcript;
   return (
     <>
       {lines.length === 0 ? (
         <p className="rounded-r1 bg-live-surface p-3.5 text-sm text-live-mute">
-          Waiting for the cook to speak.
+          {t.waiting}
         </p>
       ) : (
         // Newest first, so the latest line is in view without scrolling.
-        <ol aria-label="Transcript, newest first" className="flex flex-col gap-2">
+        <ol aria-label={t.label} className="flex flex-col gap-2">
           {lines.toReversed().map((line) => (
             <li key={line.id} className="rounded-r1 bg-live-surface p-3.5">
               {line.translation ? (
@@ -44,11 +47,11 @@ export function TranscriptPanel({
       <button
         type="button"
         onClick={() => onShowOriginal(!showOriginal)}
-        className="mt-1 inline-flex min-h-11 items-center rounded-tag text-left text-cap text-live-mute hover:text-on-dark"
+        className="mt-1 inline-flex min-h-11 items-center rounded-tag text-start text-cap text-live-mute hover:text-on-dark"
       >
-        {showOriginal ? "Hide" : "Show"} original {spoken} on video
+        {fill(showOriginal ? t.hideOriginal : t.showOriginal, { language: spoken })}
       </button>
-      <p className="text-cap text-live-mute">Captions are made by AI and can be wrong.</p>
+      <p className="text-cap text-live-mute">{t.aiWarning}</p>
     </>
   );
 }

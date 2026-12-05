@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -5,6 +7,7 @@ import { ClockIcon } from "@/components/layout/icons";
 import { SpiceMeter } from "@/components/SpiceMeter";
 import type { Recipe } from "@/content/recipes";
 import { formatDuration } from "@/lib/format";
+import { useLang, useMessages } from "@/lib/i18n/client";
 
 type DishCardProps = {
   recipe: Recipe;
@@ -23,6 +26,8 @@ export function DishCard({
   subtitle = "si",
   action,
 }: DishCardProps) {
+  const t = useMessages().cards;
+  const lang = useLang();
   return (
     <div className="group relative min-w-0">
       <Link href={`/recipes/${recipe.slug}`} className="block rounded-r2">
@@ -46,16 +51,16 @@ export function DishCard({
         <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-cap text-mute">
           <span className="inline-flex items-center gap-1.5 tabular-nums">
             <ClockIcon className="size-4" />
-            <span className="sr-only">Time: </span>
-            {formatDuration(recipe.totalMinutes)}
+            <span className="sr-only">{t.time} </span>
+            {formatDuration(recipe.totalMinutes, lang)}
           </span>
           <span>
-            <span className="sr-only">Spice: </span>
+            <span className="sr-only">{t.spice} </span>
             <SpiceMeter level={recipe.spice} />
           </span>
         </p>
       </Link>
-      {action ? <div className="absolute top-2 right-2">{action}</div> : null}
+      {action ? <div className="absolute top-2 end-2">{action}</div> : null}
     </div>
   );
 }

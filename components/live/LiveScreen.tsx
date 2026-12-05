@@ -1,4 +1,7 @@
+"use client";
+
 import type { ReactNode } from "react";
+import { useMessages } from "@/lib/i18n/client";
 
 type LiveScreenProps = {
   /** Used by screen readers; the design shows no visible title. */
@@ -13,6 +16,7 @@ type LiveScreenProps = {
  * Desktop: video and control bar on the left, 420 px panel on the right.
  */
 export function LiveScreen({ title, stage, controls, panel }: LiveScreenProps) {
+  const t = useMessages().live;
   return (
     // -mt/pt: the dark background runs behind the floating nav.
     // data-photo-hero: the video runs under the status bar (see "Status band" in globals.css).
@@ -22,13 +26,13 @@ export function LiveScreen({ title, stage, controls, panel }: LiveScreenProps) {
         {stage}
         <div
           role="group"
-          aria-label="Call controls"
+          aria-label={t.callControls}
           className="flex shrink-0 items-center justify-center gap-3 p-4 desk:h-(--live-bar-h) desk:bg-live-bar"
         >
           {controls}
         </div>
       </div>
-      <div className="min-w-0 px-4 pb-[calc(env(safe-area-inset-bottom)+var(--s4))] desk:w-(--live-panel-w) desk:shrink-0 desk:overflow-y-auto desk:border-l desk:border-live-control desk:pt-4">
+      <div className="min-w-0 px-4 pb-[calc(env(safe-area-inset-bottom)+var(--s4))] desk:w-(--live-panel-w) desk:shrink-0 desk:overflow-y-auto desk:border-s desk:border-live-control desk:pt-4">
         {panel}
       </div>
     </main>

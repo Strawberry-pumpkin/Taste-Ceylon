@@ -2,6 +2,8 @@
 
 import { CheckIcon } from "@/components/layout/icons";
 import { StepTimer } from "@/components/StepTimer";
+import { useMessages } from "@/lib/i18n/client";
+import { fill } from "@/lib/i18n/format";
 
 type StepRowProps = {
   number: number;
@@ -13,13 +15,14 @@ type StepRowProps = {
 
 /** 32 px number circle (tap to mark done), step text, optional timer. Done = leaf-done fill. */
 export function StepRow({ number, text, timerMinutes, done, onToggle }: StepRowProps) {
+  const t = useMessages().recipe;
   return (
     <div className="flex gap-3 px-4 py-4 desk:gap-4 desk:px-5 desk:py-5">
       {/* 44 px hit area around the 32 px circle */}
       <button
         type="button"
         aria-pressed={done}
-        aria-label={`Step ${number}${done ? ", done" : ""}: mark as ${done ? "not done" : "done"}`}
+        aria-label={fill(done ? t.stepDone : t.step, { number })}
         onClick={onToggle}
         className="-m-1.5 grid size-11 shrink-0 place-items-center rounded-full"
       >
