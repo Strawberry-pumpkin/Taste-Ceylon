@@ -1,65 +1,67 @@
 "use client";
 
 import { useCallback, useSyncExternalStore } from "react";
+import { savedRecipes } from "@/lib/services/client";
 
-// Saved recipes, kept in localStorage for now so they work offline and without an account.
-// TODO: move behind a `SavedRecipes` service in lib/services once accounts store user data.
+// One shared in-memory copy of the saved slugs for every heart on screen, loaded from the
+// SavedRecipes service (Supabase when signed in, this device otherwise). Taps update the
+// screen at once; the save happens in the background and is undone on screen if it fails.
 
-const KEY = "rasa:saved-recipes";
 const EMPTY: readonly string[] = [];
 const listeners = new Set<() => void>();
+let slugs: readonly string[] = EMPTY;
+/** Bumped by every load and tap, so an older load can't overwrite a newer tap. */
+let version = 0;
+let stopService: (() => void) | null = null;
 
-let cachedRaw: string | null = null;
-let cachedSlugs: readonly string[] = EMPTY;
-
-function read(): readonly string[] {
-  let raw: string | null = null;
-  try {
-    raw = window.localStorage.getItem(KEY);
-  } catch {
-    return cachedSlugs; // storage blocked (e.g. private mode): keep in-memory state
-  }
-  if (raw === cachedRaw) return cachedSlugs; // stable reference for useSyncExternalStore
-  cachedRaw = raw;
-  try {
-    const parsed: unknown = raw ? JSON.parse(raw) : [];
-    cachedSlugs = Array.isArray(parsed) ? parsed.filter((s) => typeof s === "string") : EMPTY;
-  } catch {
-    cachedSlugs = EMPTY;
-  }
-  return cachedSlugs;
+function emit() {
+  listeners.forEach((l) => l());
 }
 
-function write(slugs: readonly string[]) {
-  cachedSlugs = slugs;
-  cachedRaw = JSON.stringify(slugs);
+async function load() {
+  const mine = ++version;
   try {
-    window.localStorage.setItem(KEY, cachedRaw);
-  } catch {
-    // Storage full or blocked: the in-memory value still updates this session.
+    const list = await savedRecipes.list();
+    if (mine === version) {
+      slugs = list;
+      emit();
+    }
+  } catch (error) {
+    console.error("[savedRecipes] could not load saved recipes", error);
   }
-  listeners.forEach((l) => l());
 }
 
 function subscribe(listener: () => void) {
   listeners.add(listener);
-  const onStorage = (e: StorageEvent) => {
-    if (e.key === KEY) listener(); // another tab changed it
-  };
-  window.addEventListener("storage", onStorage);
+  if (listeners.size === 1) {
+    stopService = savedRecipes.subscribe(() => void load());
+    void load();
+  }
   return () => {
     listeners.delete(listener);
-    window.removeEventListener("storage", onStorage);
+    if (listeners.size === 0) {
+      stopService?.();
+      stopService = null;
+    }
   };
 }
 
+const getSnapshot = () => slugs;
+const getServerSnapshot = () => EMPTY;
+
 /** Saved recipe slugs plus a toggle. Server render and first paint see none saved. */
 export function useSavedRecipes() {
-  const saved = useSyncExternalStore(subscribe, read, () => EMPTY);
+  const saved = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   const toggle = useCallback((slug: string) => {
-    const current = read();
-    write(current.includes(slug) ? current.filter((s) => s !== slug) : [...current, slug]);
+    const wasSaved = slugs.includes(slug);
+    version++;
+    slugs = wasSaved ? slugs.filter((s) => s !== slug) : [...slugs, slug];
+    emit();
+    (wasSaved ? savedRecipes.remove(slug) : savedRecipes.add(slug)).catch((error: unknown) => {
+      console.error("[savedRecipes] could not save the change", error);
+      void load(); // put the heart back the way the account has it
+    });
   }, []);
 
   return { saved, toggle };

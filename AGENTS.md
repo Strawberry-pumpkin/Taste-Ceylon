@@ -40,6 +40,9 @@ for look and behaviour: https://claude.ai/artifact/TSvqaXMothjQGBA8BE5b4D
   render inside `<Suspense>` (see `components/auth/RequireSession.tsx`), never at a layout's top level.
   Locally, pick the mock user with a `mock_role` cookie or `MOCK_SESSION_ROLE` (learner, cook, moderator,
   support, admin).
+- Live video is mock by default. For real video run `livekit-server --dev` and set `LIVEKIT_URL`,
+  `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET` and `NEXT_PUBLIC_VIDEO_ROOM=livekit` in `.env.local`
+  (dev values: `ws://localhost:7880`, `devkey`, `secret`).
 - No new dependency without a clear reason stated in the PR.
 
 ## Structure
@@ -228,6 +231,9 @@ Layout `max-w-content` `px-gutter`; spacing uses Tailwind's default 4-px scale (
 - All UI strings through the i18n layer; captions support at least en, fr, de, es, it, ja, zh,
   ko, ta, hi, ru, ar.
 - Cooks are paid 85%; learners pay class price + 5% service fee; free cancellation ≥ 24 h before.
+- Plans: Free (10 scans a month) and Plus ($20 a month: 50 scans a month, 20% off live
+  classes). Scanning needs an account (no guest scans); Home, Recipes and About are public, but scanned dishes only show when signed in. All numbers live in `lib/pricing.ts` (and `plan_scan_limit`
+  in migration 10).
 - Allergen tags on every recipe and scan result; AI results always say they can be wrong.
 
 ## Services (vendors not chosen yet)
@@ -235,7 +241,7 @@ Code only against interfaces in `lib/services/`; ship `mock/` versions so every 
 offline. Never call a vendor SDK from a component.
 - `DishRecognizer.identify(image) → { dishId, confidence, alternatives[] }`
 - `LiveTranslation.subscribe(classId, lang, onCaption)`; `translateQuestion(text, to)`
-- `VideoRoom.join(classId, role)`: cook camera, learner audio off by default
+- `VideoRoom.join(classId, role)`: only the cook publishes camera and mic; learners watch only (no mic or camera)
 - `Payments.createCheckout(bookingDraft) → { url | clientSecret }`; webhook confirms booking
 - `Auth` (email + Google/Apple), `Storage` (scans deleted after 30 days, recordings after 7)
 Secrets only in env vars (`.env.local`, never committed).

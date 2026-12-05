@@ -5,6 +5,7 @@ import {
   MOCK_CITY_COOKIE,
   MOCK_LANG_COOKIE,
   MOCK_NAME_COOKIE,
+  MOCK_PLAN_COOKIE,
   MOCK_ROLE_COOKIE,
   MOCK_STATUS_COOKIE,
   MOCK_SUSPENDED_REASON_COOKIE,
@@ -95,6 +96,7 @@ export const mockAuth: Auth = {
       captionLang: store.get(MOCK_LANG_COOKIE)?.value || base.captionLang,
       status: statusCookie === "suspended" ? "suspended" : "active",
       suspendedReason: store.get(MOCK_SUSPENDED_REASON_COOKIE)?.value ?? null,
+      plan: store.get(MOCK_PLAN_COOKIE)?.value === "plus" ? "plus" : "free",
       aal: aalCookie === "aal2" ? "aal2" : fromCookie ? "aal1" : base.aal,
     };
   },

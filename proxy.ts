@@ -4,7 +4,8 @@ import { getSupabaseConfig } from "@/lib/supabase/config";
 import { MOCK_AAL_COOKIE, MOCK_ROLE_COOKIE } from "@/lib/services/mock/constants";
 import { STAFF_ROLES } from "@/lib/services/auth";
 
-const PROTECTED_USER_PREFIXES = ["/profile", "/studio", "/checkout"];
+// Home, Recipes and About stay public; scanning needs an account.
+const PROTECTED_USER_PREFIXES = ["/profile", "/studio", "/checkout", "/scan"];
 const ADMIN_PREFIX = "/admin";
 
 function matchesPrefix(pathname: string, prefix: string): boolean {
@@ -49,7 +50,7 @@ export async function proxy(request: NextRequest) {
     return response;
   }
 
-  const supabase = createServerClient(config.url, config.anonKey, {
+  const supabase = createServerClient(config.url, config.publishableKey, {
     cookies: {
       getAll() {
         return request.cookies.getAll();

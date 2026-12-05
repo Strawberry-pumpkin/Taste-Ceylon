@@ -6,6 +6,22 @@ export function formatDuration(minutes: number) {
   return m === 0 ? `${h} h` : `${h} h ${m}`;
 }
 
+/** Time into a class: 755 -> "12:35", 3725 -> "1:02:05". */
+export function formatClock(totalSeconds: number) {
+  const h = Math.floor(totalSeconds / 3600);
+  const m = Math.floor((totalSeconds % 3600) / 60);
+  const s = String(totalSeconds % 60).padStart(2, "0");
+  return h === 0 ? `${m}:${s}` : `${h}:${String(m).padStart(2, "0")}:${s}`;
+}
+
+/** Avatar letters: "Nirmala Perera" -> "NP". */
+export function initials(name: string) {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  const letters =
+    parts.length > 1 ? parts[0][0] + parts[parts.length - 1][0] : (parts[0] ?? "").slice(0, 2);
+  return letters.toUpperCase();
+}
+
 /** Whole US dollars, no cents: 28 -> "$28" (CLAUDE.md > Content and language). */
 export function formatPrice(usd: number) {
   return `$${Math.round(usd)}`;

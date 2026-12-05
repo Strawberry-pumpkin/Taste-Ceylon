@@ -1,7 +1,13 @@
 import Link from "next/link";
 import { ChefHatIcon } from "@/components/layout/icons";
 import { formatMoney } from "@/lib/format";
-import { COOK_SHARE, SAMPLE_CLASS_PRICE, SERVICE_FEE, splitClassPrice } from "@/lib/pricing";
+import {
+  COOK_SHARE,
+  PLUS_CLASS_DISCOUNT,
+  SAMPLE_CLASS_PRICE,
+  SERVICE_FEE,
+  splitClassPrice,
+} from "@/lib/pricing";
 
 // TODO(i18n): strings go through the i18n layer once it exists.
 
@@ -73,7 +79,8 @@ export function FairToCooks() {
 
           <p className="mt-1 text-sm text-mute">
             Learners also pay a {percent(SERVICE_FEE)} service fee ({formatMoney(split.serviceFee)}) at
-            checkout.
+            checkout. Plus members pay {percent(PLUS_CLASS_DISCOUNT)} less; the cook&rsquo;s share
+            stays the same.
           </p>
         </div>
       </div>

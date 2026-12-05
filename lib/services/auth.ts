@@ -1,3 +1,5 @@
+import type { Plan } from "@/lib/pricing";
+
 export type LearnerRole = "learner";
 export type CookRole = "cook";
 export type StaffRole = "moderator" | "support" | "admin";
@@ -20,6 +22,10 @@ export interface Session {
   status?: "active" | "suspended";
   suspendedReason?: string | null;
   aal?: "aal1" | "aal2";
+  /** Paid plan. Missing = "free". Plus only while it is paid up. */
+  plan?: Plan;
+  /** When Plus renews (or runs out, if cancelled). */
+  planRenewsAt?: string | null;
 }
 
 /**
