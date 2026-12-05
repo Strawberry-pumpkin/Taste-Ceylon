@@ -68,128 +68,152 @@ export function CooksSection({ cooks }: { cooks: AdminCookApplication[] }) {
           <p className="mt-1 text-sm text-mute">New sign-ups who choose &ldquo;Teach as a cook&rdquo; appear here.</p>
         </div>
       ) : (
-        <ul className="space-y-4">
+        <ul className="grid grid-cols-1 gap-4 desk:grid-cols-2">
           {cooks.map((cook) => {
             const checks = [
-              { label: "ID checked", done: cook.idChecked },
+              { label: "ID verified", done: cook.idChecked },
               { label: "Food-safety certificate", done: cook.foodSafetyChecked },
-              { label: "Kitchen walkthrough", done: cook.kitchenVideoChecked },
+              { label: "Kitchen video", done: cook.kitchenVideoChecked },
               { label: "Trial class", done: cook.trialDone },
             ];
+            const doneCount = checks.filter((c) => c.done).length;
+            const ready = doneCount === checks.length;
+            const firstName = cook.fullName.split(/\s+/)[0] || "cook";
+            const initials = cook.fullName
+              .split(/\s+/)
+              .filter(Boolean)
+              .slice(0, 2)
+              .map((p) => p[0])
+              .join("")
+              .toUpperCase();
             const busy = busyId === cook.userId;
 
             return (
               <li
                 key={cook.userId}
-                className="shadow-card rounded-r3 border border-line bg-card p-5 desk:p-6"
+                className="shadow-card flex flex-col justify-between rounded-r3 border border-line bg-card p-5 desk:p-6"
               >
-                <div className="flex flex-col gap-4 desk:flex-row desk:items-start desk:justify-between">
-                  <div className="min-w-0 flex-1 space-y-2">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="text-h2 text-ink">{cook.fullName}</h2>
-                      <span className="inline-flex h-7 items-center rounded-tag bg-amber-tint px-2.5 text-cap font-semibold text-amber">
-                        Pending review
-                      </span>
+                <div>
+                  <div className="flex items-start gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-avatar text-sm font-semibold text-ink"
+                    >
+                      {initials || "CK"}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <h2 className="text-base font-semibold text-ink">{cook.fullName}</h2>
+                      <p className="text-cap text-mute">
+                        {cook.city} · {cook.speciality}
+                      </p>
+                      <p className="text-cap text-mute">
+                        Teaches in {cook.teachLangs.join(", ").toUpperCase()}
+                      </p>
                     </div>
-                    <p className="text-sm text-mute">
-                      {cook.city} · {cook.region} region · {cook.speciality} · Teaches in{" "}
-                      {cook.teachLangs.join(", ").toUpperCase()}
-                    </p>
-                    <p className="text-base text-ink">{cook.bio}</p>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() =>
-                      showNotice(`Reminder queued for ${cook.fullName} to finish onboarding checks.`)
-                    }
-                    className="inline-flex h-11 shrink-0 items-center justify-center rounded-btn border border-line bg-sand px-4 text-sm font-semibold text-ink hover:bg-chip"
-                  >
-                    Send a reminder
-                  </button>
-                </div>
-
-                {/* Four onboarding checks */}
-                <ul className="mt-4 grid grid-cols-2 gap-2.5 desk:grid-cols-4">
-                  {checks.map((chk) => (
-                    <li
-                      key={chk.label}
-                      className={`flex items-center gap-2 rounded-r1 border px-3 py-2.5 text-sm ${
-                        chk.done
-                          ? "border-leaf-done/30 bg-sand font-semibold text-leaf-done"
-                          : "border-line bg-sand text-mute"
+                  <div className="mt-4">
+                    <span
+                      className={`inline-flex h-7 items-center rounded-tag px-2.5 text-cap font-semibold ${
+                        ready ? "bg-sand text-leaf-done" : "bg-amber-tint text-amber"
                       }`}
                     >
-                      <span
-                        aria-hidden="true"
-                        className={`inline-flex size-5 shrink-0 items-center justify-center rounded-tag ${
-                          chk.done ? "bg-leaf-done text-on-dark" : "border border-line bg-card"
+                      {ready ? "✓ Ready to approve" : `${doneCount} of 4 checks done`}
+                    </span>
+                  </div>
+
+                  {/* Four onboarding checks */}
+                  <ul className="mt-3 space-y-2">
+                    {checks.map((chk) => (
+                      <li
+                        key={chk.label}
+                        className={`flex items-center gap-2.5 text-sm ${
+                          chk.done ? "text-ink" : "text-mute"
                         }`}
                       >
-                        {chk.done ? <CheckIcon className="size-3.5" /> : null}
-                      </span>
-                      <span className="truncate">{chk.label}</span>
-                    </li>
-                  ))}
-                </ul>
+                        <span
+                          aria-hidden="true"
+                          className={`inline-flex size-5 shrink-0 items-center justify-center rounded-tag ${
+                            chk.done ? "text-leaf-done" : "text-amber"
+                          }`}
+                        >
+                          {chk.done ? <CheckIcon className="size-4" /> : "•"}
+                        </span>
+                        <span className="truncate">{chk.label}</span>
+                      </li>
+                    ))}
+                  </ul>
 
-                {/* Signed cook-docs links */}
-                {cook.docs.length > 0 ? (
-                  <div className="mt-4 rounded-r2 border border-line bg-sand p-3.5">
-                    <p className="text-cap font-semibold text-mute">Uploaded documents (cook-docs)</p>
-                    <div className="mt-2 flex flex-wrap gap-2">
-                      {cook.docs.map((doc) =>
-                        doc.signedUrl ? (
-                          <a
-                            key={doc.label}
-                            href={doc.signedUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex h-10 items-center rounded-r1 border border-line bg-card px-3.5 text-sm font-semibold text-leaf underline underline-offset-2 hover:bg-chip"
-                          >
-                            View {doc.label}
-                          </a>
-                        ) : (
-                          <span
-                            key={doc.label}
-                            className="inline-flex h-10 items-center rounded-r1 border border-line bg-card px-3.5 text-sm text-mute"
-                          >
-                            {doc.label} (no link)
-                          </span>
-                        ),
-                      )}
+                  {/* Signed cook-docs links */}
+                  {cook.docs.length > 0 ? (
+                    <div className="mt-4 rounded-r2 border border-line bg-sand p-3">
+                      <p className="text-cap font-semibold text-mute">Uploaded documents</p>
+                      <div className="mt-2 flex flex-wrap gap-2">
+                        {cook.docs.map((doc) =>
+                          doc.signedUrl ? (
+                            <a
+                              key={doc.label}
+                              href={doc.signedUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex h-9 items-center rounded-r1 border border-line bg-card px-3 text-cap font-semibold text-leaf underline underline-offset-2 hover:bg-chip"
+                            >
+                              View {doc.label}
+                            </a>
+                          ) : (
+                            <span
+                              key={doc.label}
+                              className="inline-flex h-9 items-center rounded-r1 border border-line bg-card px-3 text-cap text-mute"
+                            >
+                              {doc.label} (no link)
+                            </span>
+                          ),
+                        )}
+                      </div>
                     </div>
-                  </div>
-                ) : null}
+                  ) : null}
+                </div>
 
                 <div className="mt-5 flex flex-wrap gap-2.5">
-                  <button
-                    type="button"
-                    disabled={busy}
-                    onClick={() =>
-                      runCookDecision(
-                        cook,
-                        "approve",
-                        "All four onboarding checks verified.",
-                      )
-                    }
-                    className="inline-flex h-12 items-center justify-center rounded-btn bg-leaf px-5 text-base font-semibold text-on-dark transition-colors hover:bg-leaf-deep disabled:opacity-60"
-                  >
-                    {busy ? "Saving…" : "Approve cook"}
-                  </button>
+                  {ready ? (
+                    <button
+                      type="button"
+                      disabled={busy}
+                      onClick={() =>
+                        runCookDecision(
+                          cook,
+                          "approve",
+                          "All four onboarding checks verified.",
+                        )
+                      }
+                      className="inline-flex h-11 items-center justify-center rounded-btn bg-leaf px-4 text-sm font-semibold text-on-dark transition-colors hover:bg-leaf-deep disabled:opacity-60"
+                    >
+                      {busy ? "Saving…" : `Approve ${firstName}`}
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        showNotice(`Reminder queued for ${cook.fullName} to finish onboarding checks.`)
+                      }
+                      className="inline-flex h-11 items-center justify-center rounded-btn bg-leaf px-4 text-sm font-semibold text-on-dark transition-colors hover:bg-leaf-deep"
+                    >
+                      Send a reminder
+                    </button>
+                  )}
                   <button
                     type="button"
                     disabled={busy}
                     onClick={() => setDialog({ cook, decision: "changes" })}
-                    className="inline-flex h-12 items-center justify-center rounded-btn border border-line bg-card px-4 text-base font-semibold text-ink hover:bg-chip disabled:opacity-60"
+                    className="inline-flex h-11 items-center justify-center rounded-btn border border-line bg-card px-4 text-sm font-semibold text-ink hover:bg-chip disabled:opacity-60"
                   >
-                    Request changes
+                    Ask for changes
                   </button>
                   <button
                     type="button"
                     disabled={busy}
                     onClick={() => setDialog({ cook, decision: "reject" })}
-                    className="inline-flex h-12 items-center justify-center rounded-btn border border-alert/30 bg-red-tint px-4 text-base font-semibold text-alert disabled:opacity-60"
+                    className="inline-flex h-11 items-center justify-center rounded-btn border border-alert/30 bg-red-tint px-4 text-sm font-semibold text-alert disabled:opacity-60"
                   >
                     Reject
                   </button>

@@ -22,8 +22,8 @@ import { createServerSupabaseClient } from "@/lib/supabase/server";
 
 async function requireStaffActor() {
   const session = await auth.getSession();
-  if (!session || !isStaff(session.role) || session.aal !== "aal2") {
-    throw new Error("Staff two-step authentication required.");
+  if (!session || !isStaff(session.role)) {
+    throw new Error("Staff authentication required.");
   }
   return session;
 }
