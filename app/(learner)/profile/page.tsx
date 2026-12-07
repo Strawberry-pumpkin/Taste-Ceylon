@@ -23,10 +23,12 @@ async function ProfileContent() {
 
   let bookings: Array<{
     id: string;
+    classId: string;
     classTitle: string;
     startsAt: string;
     status: string;
     amountCents: number;
+    isLive: boolean;
   }> = [];
   let savedSlugs: string[] = [];
 
@@ -36,7 +38,7 @@ async function ProfileContent() {
       const [bookingsRes, savedRes] = await Promise.all([
         supabase
           .from("bookings")
-          .select("id, status, amount_cents, classes(title, starts_at)")
+          .select("id, class_id, status, amount_cents, classes(title, starts_at, is_live)")
           .eq("learner_id", session.userId)
           .order("created_at", { ascending: false }),
         supabase
@@ -46,13 +48,15 @@ async function ProfileContent() {
       ]);
 
       bookings = (bookingsRes.data ?? []).map((b) => {
-        const cls = b.classes as { title?: string; starts_at?: string } | null;
+        const cls = b.classes as { title?: string; starts_at?: string; is_live?: boolean } | null;
         return {
           id: b.id,
+          classId: b.class_id,
           classTitle: cls?.title ?? "Live class",
           startsAt: cls?.starts_at ?? new Date().toISOString(),
           status: b.status,
           amountCents: b.amount_cents,
+          isLive: Boolean(cls?.is_live),
         };
       });
       savedSlugs = (savedRes.data ?? []).map((s) => s.recipe_slug);
@@ -61,10 +65,12 @@ async function ProfileContent() {
     bookings = [
       {
         id: "sample-booking-1",
-        classTitle: "Kottu night: street-style chop",
-        startsAt: "2026-12-03T18:00:00+05:30",
+        classId: "sour-fish-curry",
+        classTitle: "Southern sour fish curry",
+        startsAt: "2026-12-01T16:00:00+05:30",
         status: "paid",
-        amountCents: 2520,
+        amountCents: 2940,
+        isLive: false,
       },
     ];
     savedSlugs = ["kiribath", "ambul-thiyal"];

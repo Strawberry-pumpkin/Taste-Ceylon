@@ -19,10 +19,12 @@ import { evaluatePassword, isPasswordValid } from "@/lib/supabase/password";
 
 type ProfileBooking = {
   id: string;
+  classId: string;
   classTitle: string;
   startsAt: string;
   status: string;
   amountCents: number;
+  isLive?: boolean;
 };
 
 type ProfileViewProps = {
@@ -353,7 +355,15 @@ export function ProfileView({
               <ul className="mt-3 space-y-2.5">
                 {bookings.map((b) => (
                   <li key={b.id} className="rounded-r1 border border-line bg-sand p-3.5">
-                    <p className="text-base font-semibold text-ink">{b.classTitle}</p>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="text-base font-semibold text-ink">{b.classTitle}</p>
+                      {b.isLive ? (
+                        <span className="inline-flex h-6 items-center gap-1.5 rounded-badge bg-alert px-2 text-cap font-semibold text-on-dark">
+                          <span aria-hidden="true" className="size-1.5 rounded-full bg-on-dark" />
+                          LIVE
+                        </span>
+                      ) : null}
+                    </div>
                     <p className="mt-0.5 text-sm text-mute">
                       {new Date(b.startsAt).toLocaleString("en-US", {
                         month: "short",
@@ -363,6 +373,14 @@ export function ProfileView({
                       })}{" "}
                       · <span className="capitalize">{b.status}</span>
                     </p>
+                    <div className="mt-3">
+                      <Link
+                        href={`/live/${b.classId}`}
+                        className="inline-flex h-11 items-center justify-center rounded-btn bg-cinnamon px-4 text-sm font-semibold text-on-dark hover:opacity-95"
+                      >
+                        {b.isLive ? "Join live class now" : "Join live class"}
+                      </Link>
+                    </div>
                   </li>
                 ))}
               </ul>
