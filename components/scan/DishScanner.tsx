@@ -1,13 +1,15 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { CameraIcon, SparkleIcon, UploadIcon } from "@/components/layout/icons";
 import { SpiceMeter } from "@/components/SpiceMeter";
 import { Tag } from "@/components/ui/Tag";
 import { getRecipeForDish } from "@/content/recipes";
 import { scanHistory } from "@/lib/services/client";
-import type { DishRecognition, ScanResponse } from "@/lib/services/dish-recognizer";
+import { SCANS_PER_MONTH } from "@/lib/pricing";
+import type { DishRecognition, ScanQuota, ScanResponse } from "@/lib/services/dish-recognizer";
 
 // TODO(i18n): strings go through the i18n layer once it exists.
 
@@ -43,10 +45,17 @@ type DishScannerProps = {
   title: string;
   /** The scan server action. Until it is passed in, scans end with a "not connected" message. */
   scan?: (photo: FormData) => Promise<ScanResponse>;
+  /** Scans left this month. null/undefined when unknown. */
+  quota?: ScanQuota | null;
 };
 
-export function DishScanner({ title, scan }: DishScannerProps) {
+const PLANS_HREF = "/plans";
+const LINK = "font-semibold text-leaf underline-offset-2 hover:underline";
+
+export function DishScanner({ title, scan, quota: initialQuota }: DishScannerProps) {
   const [state, setState] = useState<ScanState>({ status: "idle" });
+  // Starts from the page's count; each scan response brings the new count.
+  const [quota, setQuota] = useState<ScanQuota | null>(initialQuota ?? null);
   const cameraInput = useRef<HTMLInputElement>(null);
   const uploadInput = useRef<HTMLInputElement>(null);
   const previewUrl = useRef<string | null>(null);
@@ -62,6 +71,9 @@ export function DishScanner({ title, scan }: DishScannerProps) {
 
   const busy = state.status === "scanning";
   const done = state.status === "done";
+  /** No scans left this month: capture is turned off. */
+  const outOfScans = quota !== null && quota.remaining <= 0;
+  const disabled = busy || outOfScans;
   const preview = state.status === "idle" ? null : state.preview;
 
   /** Phones: back to the empty viewfinder with Take photo, Upload and samples. */
@@ -92,12 +104,16 @@ export function DishScanner({ title, scan }: DishScannerProps) {
         const form = new FormData();
         form.append("photo", photo, "photo.jpg");
         const response = await scan(form);
+        if (response.quota && id === runId.current) setQuota(response.quota);
         if ("result" in response) {
           next = { status: "done", preview: url, result: response.result };
           // Keep it in "Scanned dishes" on the Recipes page. A failed save must not hide the result.
           scanHistory.add({ photo, result: response.result }).catch((error: unknown) => {
             console.error("[DishScanner] could not save scan", error);
           });
+        } else if (response.code === "plan-limit") {
+          // The card below explains it; no "Try again" for a scan that can't run.
+          next = { status: "idle" };
         } else {
           next = { status: "error", preview: url, message: response.error };
         }
@@ -198,7 +214,7 @@ export function DishScanner({ title, scan }: DishScannerProps) {
             <div className="grid grid-cols-2 gap-4">
               <button
                 type="button"
-                disabled={busy}
+                disabled={disabled}
                 onClick={() => cameraInput.current?.click()}
                 className={`${BUTTON} bg-leaf text-on-dark hover:bg-leaf-deep active:bg-leaf-deep`}
               >
@@ -207,7 +223,7 @@ export function DishScanner({ title, scan }: DishScannerProps) {
               </button>
               <button
                 type="button"
-                disabled={busy}
+                disabled={disabled}
                 onClick={() => uploadInput.current?.click()}
                 className={`${BUTTON} border border-line text-ink hover:bg-card active:bg-card`}
               >
@@ -215,6 +231,8 @@ export function DishScanner({ title, scan }: DishScannerProps) {
                 Upload
               </button>
             </div>
+
+            {quota && !outOfScans ? <QuotaLine quota={quota} /> : null}
 
             {/* capture opens the rear camera on phones; desktops fall back to a file picker. */}
             <input
@@ -239,7 +257,7 @@ export function DishScanner({ title, scan }: DishScannerProps) {
                 <li key={sample.src}>
                   <button
                     type="button"
-                    disabled={busy}
+                    disabled={disabled}
                     onClick={() => void onSample(sample.src)}
                     aria-label={`Scan a sample photo of ${sample.label}`}
                     className="relative block aspect-square w-full overflow-hidden rounded-r1 disabled:opacity-60"
@@ -281,6 +299,8 @@ export function DishScanner({ title, scan }: DishScannerProps) {
                   </button>
                 ) : null}
               </div>
+            ) : outOfScans ? (
+              <OutOfScans quota={quota} />
             ) : (
               <div className="flex gap-4 rounded-r2 border border-line bg-card p-5 shadow-card">
                 <SparkleIcon className="mt-0.5 size-5 shrink-0 text-ink" />
@@ -294,6 +314,65 @@ export function DishScanner({ title, scan }: DishScannerProps) {
         </div>
       </div>
     </>
+  );
+}
+
+/** "2 of 10 scans left this month", with the next step for each plan. */
+function QuotaLine({ quota }: { quota: ScanQuota }) {
+  const count = (
+    <span className="tabular-nums">
+      {quota.remaining} of {quota.limit}
+    </span>
+  );
+  const scans = quota.remaining === 1 ? "scan" : "scans";
+  return (
+    <p className="mt-3 text-sm text-mute">
+      {quota.tier === "free" ? (
+        <>
+          {count} free {scans} left this month.{" "}
+          <Link href={PLANS_HREF} className={LINK}>
+            Plus
+          </Link>{" "}
+          gives you {SCANS_PER_MONTH.plus}.
+        </>
+      ) : (
+        <>
+          {count} Plus {scans} left this month.
+        </>
+      )}
+    </p>
+  );
+}
+
+/** Shown instead of the hint card once the allowance is used up. */
+function OutOfScans({ quota }: { quota: ScanQuota }) {
+  const copy =
+    quota.tier === "free"
+      ? {
+          title: `You\u2019ve used this month\u2019s ${quota.limit} free scans`,
+          body: `Plus gives you ${SCANS_PER_MONTH.plus} scans a month and money off live classes. Free scans come back on the 1st.`,
+          href: PLANS_HREF,
+          action: "See Plus",
+        }
+      : {
+          title: `You\u2019ve used this month\u2019s ${quota.limit} Plus scans`,
+          body: "Your scans come back on the 1st of next month.",
+          href: null,
+          action: null,
+        };
+  return (
+    <div role="status" className="rounded-r2 border border-line bg-card p-5 shadow-card">
+      <p className="text-base font-semibold text-ink">{copy.title}</p>
+      <p className="mt-1 text-sm text-mute">{copy.body}</p>
+      {copy.href ? (
+        <Link
+          href={copy.href}
+          className={`${BUTTON} mt-4 w-full bg-leaf text-on-dark hover:bg-leaf-deep active:bg-leaf-deep`}
+        >
+          {copy.action}
+        </Link>
+      ) : null}
+    </div>
   );
 }
 

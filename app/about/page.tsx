@@ -2,6 +2,7 @@ import { PHOTO_HERO_VIEWPORT } from "@/lib/photo-hero-viewport";
 import { AboutHero } from "@/components/about/AboutHero";
 import { FairToCooks } from "@/components/about/FairToCooks";
 import { LanguageBand } from "@/components/about/LanguageBand";
+import { PlansBand } from "@/components/about/PlansBand";
 import { RegionTiles } from "@/components/about/RegionTiles";
 import { WaysIn } from "@/components/about/WaysIn";
 
@@ -16,6 +17,7 @@ export default function AboutPage() {
       <RegionTiles />
       {/* TODO: 4 sample cooks (between RegionTiles and FairToCooks). */}
       <FairToCooks />
+      <PlansBand />
       <LanguageBand />
       {/* TODO: FAQ + help card, contact,
           "Ready to cook?" band (CLAUDE.md > Screens > About). */}

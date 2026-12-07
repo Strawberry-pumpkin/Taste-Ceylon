@@ -1,11 +1,32 @@
+import { Suspense } from "react";
+import { RequireSession, loginHref } from "@/components/auth/RequireSession";
 import { PageShell } from "@/components/layout/PageShell";
 import { DishScanner } from "@/components/scan/DishScanner";
+import { auth } from "@/lib/services";
+import { userScansLeft } from "@/lib/services/scan-quota";
 import { scanDish } from "./actions";
 
 export default function ScanADishPage() {
   return (
     <PageShell>
-      <DishScanner title="Scan a dish" scan={scanDish} />
+      {/* Scanning needs an account (the proxy redirects too; this is the server-side check). */}
+      <Suspense fallback={null}>
+        <RequireSession signInHref={loginHref("/scan")}>
+          <Scanner />
+        </RequireSession>
+      </Suspense>
     </PageShell>
   );
+}
+
+async function Scanner() {
+  const session = await auth.getSession();
+  let quota = null;
+  try {
+    quota = session ? await userScansLeft(session) : null;
+  } catch (error) {
+    // The scan action still enforces the limit; only the "scans left" line is missing.
+    console.error("[scan] could not read the scan allowance", error);
+  }
+  return <DishScanner title="Scan a dish" scan={scanDish} quota={quota} />;
 }

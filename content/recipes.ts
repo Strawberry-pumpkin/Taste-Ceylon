@@ -148,8 +148,9 @@ export const RECIPES: readonly Recipe[] = [
 ];
 
 /**
- * Scanner dishIds (lib/services/dish-prompt.ts KNOWN_DISHES) that differ from recipe slugs.
- * TODO: drop once KNOWN_DISHES is built from RECIPES.
+ * Older scan ids (from when the scanner chose from a fixed list) that differ from recipe slugs.
+ * Kept so scans saved before the change still link to their recipe. The scanner now answers
+ * with recipe slugs directly (lib/services/dish-prompt.ts).
  */
 const SCAN_ID_TO_SLUG: Record<string, string> = {
   "dhal-curry": "parippu",

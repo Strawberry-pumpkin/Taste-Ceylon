@@ -1,38 +1,36 @@
-import type { DishRecognition } from "./dish-recognizer";
+import { RECIPES } from "@/content/recipes";
+import type { DishMatch, DishRecognition } from "./dish-recognizer";
 
 /** Shared by every DishRecognizer (Gemini, Ollama) so they all answer the same question. */
 
 export const MAX_ALTERNATIVES = 3;
 
-// TODO: build this from the recipe data once content/ exists, so every dishId links to a recipe.
-export const KNOWN_DISHES = [
-  "rice-and-curry",
-  "kottu",
-  "hoppers",
-  "string-hoppers",
-  "dhal-curry",
-  "milk-rice",
-  "pol-sambol",
-  "fish-ambul-thiyal",
-  "watalappan",
-] as const;
-
 export const UNKNOWN = "unknown";
 
-export const DISH_PROMPT = `You identify Sri Lankan dishes from photos for a cooking app.
-Pick dishId from this list only: ${KNOWN_DISHES.join(", ")}.
-If the photo is not food, or not one of these dishes, set dishId to "${UNKNOWN}".
-name: the dish's common English name. sinhalaName: its name in Sinhala script.
+/**
+ * The model names any dish it sees. Our recipes are listed only so that, when the photo is one
+ * of them, it answers with the recipe's slug and the result can link to the recipe.
+ */
+const RECIPE_HINTS = RECIPES.map((r) => `${r.slug} (${r.name})`).join(", ");
+
+export const DISH_PROMPT = `You identify dishes from photos for a Sri Lankan cooking app.
+Name the dish you see. It is most likely Sri Lankan, but it can be any dish from any cuisine.
+Be as specific as the photo allows, including regional versions (for example "egg hoppers" rather than "hoppers", "chicken kottu" rather than "kottu").
+dishId: a short lowercase English id with words joined by hyphens, for example "chicken-kottu".
+If the dish is one of our recipes, use that recipe's id exactly: ${RECIPE_HINTS}.
+If the photo shows no food, set dishId to "${UNKNOWN}". Do not guess a dish when there isn't one.
+name: the dish's common English name.
+sinhalaName: its name in Sinhala script if it is a Sri Lankan dish or has a common Sinhala name, otherwise an empty string.
 confidence: 0 to 1, how sure you are.
 ingredients: the main ingredients you would expect, short lowercase names.
 allergens: common allergens likely present (for example gluten, egg, milk, fish, shellfish, peanuts, tree nuts, soy, sesame, mustard). Use an empty list if none.
-alternatives: up to ${MAX_ALTERNATIVES} other dishes from the list it could be, most likely first.
+alternatives: up to ${MAX_ALTERNATIVES} other dishes it could plausibly be, most likely first, with ids following the same rules.
 Answer with JSON only.`;
 
 const MATCH_SCHEMA = {
   type: "object",
   properties: {
-    dishId: { type: "string", enum: [...KNOWN_DISHES, UNKNOWN] },
+    dishId: { type: "string" },
     name: { type: "string" },
     confidence: { type: "number", minimum: 0, maximum: 1 },
   },
@@ -53,25 +51,51 @@ export const DISH_SCHEMA = {
 };
 
 /**
- * Turn the model's JSON text into a result the UI can trust: null for "unknown",
- * confidences kept in 0..1, missing lists empty, at most MAX_ALTERNATIVES alternatives.
+ * Turn the model's JSON text into a result the UI can trust: null for "unknown", ids made
+ * URL-safe, confidences kept in 0..1, missing lists empty, at most MAX_ALTERNATIVES alternatives.
  */
 export function parseDishAnswer(text: string): DishRecognition | null {
   const raw = JSON.parse(text) as Partial<DishRecognition>;
-  if (!raw.dishId || raw.dishId === UNKNOWN) return null;
+  const dishId = toDishId(raw.dishId, raw.name);
+  if (!dishId) return null;
+
+  const seen = new Set([dishId]);
+  const alternatives: DishMatch[] = [];
+  for (const alt of raw.alternatives ?? []) {
+    const id = toDishId(alt.dishId, alt.name);
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    alternatives.push({ dishId: id, name: alt.name || id, confidence: clamp(alt.confidence) });
+    if (alternatives.length === MAX_ALTERNATIVES) break;
+  }
 
   return {
-    dishId: raw.dishId,
-    name: raw.name ?? raw.dishId,
+    dishId,
+    name: raw.name || dishId,
     sinhalaName: raw.sinhalaName ?? "",
     confidence: clamp(raw.confidence),
     ingredients: raw.ingredients ?? [],
     allergens: raw.allergens ?? [],
-    alternatives: (raw.alternatives ?? [])
-      .filter((alt) => alt.dishId !== UNKNOWN && alt.dishId !== raw.dishId)
-      .slice(0, MAX_ALTERNATIVES)
-      .map((alt) => ({ ...alt, confidence: clamp(alt.confidence) })),
+    alternatives,
   };
+}
+
+/**
+ * The model writes the id, so normalise it: "Chicken Kottu!" -> "chicken-kottu". Falls back to
+ * the name when the id is empty. Returns null for "unknown" or when nothing usable is left.
+ */
+function toDishId(id: string | undefined, name: string | undefined): string | null {
+  const slug = (value: string | undefined) =>
+    (value ?? "")
+      .toLowerCase()
+      .normalize("NFKD")
+      .replace(/[̀-ͯ]/g, "") // strip accents
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 60);
+
+  const result = slug(id) || slug(name);
+  return result && result !== UNKNOWN ? result : null;
 }
 
 function clamp(value: number | undefined) {

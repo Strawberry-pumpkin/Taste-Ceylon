@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CameraIcon, CloseIcon } from "@/components/layout/icons";
-import { RECIPES } from "@/content/recipes";
+import { getRecipeForDish } from "@/content/recipes";
 import { formatTimeAgo } from "@/lib/format";
 import type { ScanRecord } from "@/lib/services/scan-history";
 
@@ -11,7 +11,6 @@ import type { ScanRecord } from "@/lib/services/scan-history";
 
 /** Newest scans shown in the preview row on "All". */
 const PREVIEW = 5;
-const RECIPE_SLUGS = new Set(RECIPES.map((r) => r.slug));
 
 type ScannedDishesProps = {
   /** null while loading. Already filtered by search in "all" mode. */
@@ -124,7 +123,8 @@ function ScanCard({
   onRemove?: () => void;
 }) {
   const { result } = record;
-  const recipeHref = RECIPE_SLUGS.has(result.dishId) ? `/recipes/${result.dishId}` : null;
+  const recipe = getRecipeForDish(result.dishId);
+  const recipeHref = recipe ? `/recipes/${recipe.slug}` : null;
 
   const body = (
     <>

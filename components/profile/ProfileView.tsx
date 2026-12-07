@@ -4,11 +4,15 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { ChefHatIcon } from "@/components/layout/icons";
+import { PLAN_NAMES } from "@/components/plans/PlanCards";
 import { CAPTION_LANGUAGES } from "@/content/languages";
 import { RECIPES } from "@/content/recipes";
 import { signOutAction } from "@/lib/actions/auth";
 import { submitReportAction, updateProfileAction } from "@/lib/actions/profile";
+import { formatPrice } from "@/lib/format";
+import { PLUS_CLASS_DISCOUNT, PLUS_PRICE_USD, SCANS_PER_MONTH } from "@/lib/pricing";
 import type { Session } from "@/lib/services/auth";
+import type { ScanQuota } from "@/lib/services/dish-recognizer";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
 import { friendlyAuthError } from "@/lib/supabase/errors";
 import { evaluatePassword, isPasswordValid } from "@/lib/supabase/password";
@@ -25,6 +29,8 @@ type ProfileBooking = {
 
 type ProfileViewProps = {
   session: Session;
+  /** Scans left this month; null when it couldn't be read. */
+  scanQuota: ScanQuota | null;
   bookings: ProfileBooking[];
   savedSlugs: string[];
   supabaseReady: boolean;
@@ -32,6 +38,7 @@ type ProfileViewProps = {
 
 export function ProfileView({
   session,
+  scanQuota,
   bookings,
   savedSlugs,
   supabaseReady,
@@ -333,6 +340,8 @@ export function ProfileView({
 
         {/* My classes, Saved recipes, Help */}
         <div className="space-y-6">
+          <PlanSection session={session} scanQuota={scanQuota} />
+
           <section id="my-classes" className="shadow-card rounded-r2 border border-line bg-card p-5">
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-h2 text-ink">My classes</h2>
@@ -446,5 +455,86 @@ export function ProfileView({
         </div>
       </div>
     </main>
+  );
+}
+
+/** "Your plan": plan name, renewal, scans used this month, and the next step. */
+function PlanSection({ session, scanQuota }: { session: Session; scanQuota: ScanQuota | null }) {
+  const plan = session.plan ?? "free";
+  const limit = scanQuota?.limit ?? SCANS_PER_MONTH[plan];
+  const used = scanQuota ? Math.max(0, limit - scanQuota.remaining) : null;
+  const discount = `${Math.round(PLUS_CLASS_DISCOUNT * 100)}%`;
+  const renews = session.planRenewsAt
+    ? new Date(session.planRenewsAt).toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      })
+    : null;
+
+  return (
+    <section
+      id="plan"
+      aria-labelledby="plan-title"
+      className="shadow-card rounded-r2 border border-line bg-card p-5"
+    >
+      <div className="flex items-center justify-between gap-2">
+        <h2 id="plan-title" className="text-h2 text-ink">
+          Your plan
+        </h2>
+        <span className="inline-flex h-7 items-center rounded-tag bg-chip px-2.5 text-cap font-semibold text-ink">
+          {PLAN_NAMES[plan]}
+        </span>
+      </div>
+
+      <p className="mt-2 text-sm text-mute">
+        {plan === "plus"
+          ? `${formatPrice(PLUS_PRICE_USD)} a month · ${SCANS_PER_MONTH.plus} scans a month and ${discount} off live classes.`
+          : `${SCANS_PER_MONTH.free} scans a month. Plus gives you ${SCANS_PER_MONTH.plus} and ${discount} off live classes.`}
+        {plan === "plus" && renews ? ` Renews ${renews}.` : ""}
+      </p>
+
+      {used !== null ? (
+        <div className="mt-4">
+          <p className="flex justify-between gap-4 text-sm text-ink">
+            <span>Scans this month</span>
+            <span className="tabular-nums">
+              {used} of {limit}
+            </span>
+          </p>
+          {/* The figures above carry the value; the bar is decoration. */}
+          <div aria-hidden="true" className="mt-2 h-1.5 overflow-hidden rounded-full bg-chip">
+            <div
+              className="h-full rounded-full bg-leaf-done"
+              style={{ width: `${Math.min(100, (used / limit) * 100)}%` }}
+            />
+          </div>
+          <p className="mt-2 text-cap text-mute">Scans come back on the 1st of each month.</p>
+        </div>
+      ) : null}
+
+      <div className="mt-4">
+        {plan === "plus" ? (
+          <>
+            {/* TODO(payments): open the provider's billing portal (change card, cancel). */}
+            <button
+              type="button"
+              disabled
+              className="inline-flex h-11 items-center rounded-btn border border-line bg-card px-4 text-sm font-semibold text-ink disabled:opacity-60"
+            >
+              Manage plan
+            </button>
+            <p className="mt-2 text-cap text-mute">Payments aren&rsquo;t connected yet.</p>
+          </>
+        ) : (
+          <Link
+            href="/plans"
+            className="inline-flex h-11 items-center rounded-btn bg-leaf px-4 text-sm font-semibold text-on-dark hover:bg-leaf-deep"
+          >
+            See Plus
+          </Link>
+        )}
+      </div>
+    </section>
   );
 }
