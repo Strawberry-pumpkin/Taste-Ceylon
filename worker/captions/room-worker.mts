@@ -176,11 +176,18 @@ async function pumpAudio(track: RemoteTrack) {
 
   // Accumulate into exact 100 ms (1600-sample) chunks so Gemini receives consistent cadence
   // regardless of the frame size LiveKit's FFI emits.
+  const SPEECH_RMS_THRESHOLD = 220;
+  const HANGOVER_CHUNKS = 15; // 1.5 s tail after speech drops
+  const TRAILING_SILENCE_CHUNKS = 5; // 0.5 s clean silence so Gemini VAD closes the turn
+  const SILENCE_CHUNK = new Int16Array(GEMINI_CHUNK_SAMPLES);
+
   const pending = new Int16Array(GEMINI_CHUNK_SAMPLES);
   let filled = 0;
   let loggedFormat = false;
   let chunksSent = 0;
   let peakRms = 0;
+  let hangover = 0;
+  let trailingSilence = 0;
 
   const emitChunk = (chunk: Int16Array) => {
     let sumSq = 0;
@@ -198,8 +205,24 @@ async function pumpAudio(track: RemoteTrack) {
       wavStream.write(buf);
       wavDataBytes += buf.byteLength;
     }
-    for (const session of sessions) {
-      session.sendPcm(chunk);
+
+    let toSend: Int16Array | undefined;
+    if (rms >= SPEECH_RMS_THRESHOLD) {
+      hangover = HANGOVER_CHUNKS;
+      trailingSilence = TRAILING_SILENCE_CHUNKS;
+      toSend = chunk;
+    } else if (hangover > 0) {
+      hangover--;
+      toSend = chunk;
+    } else if (trailingSilence > 0) {
+      trailingSilence--;
+      toSend = SILENCE_CHUNK;
+    }
+
+    if (toSend) {
+      for (const session of sessions) {
+        session.sendPcm(toSend);
+      }
     }
   };
 

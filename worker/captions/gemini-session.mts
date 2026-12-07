@@ -64,6 +64,7 @@ export class GeminiCaptionSession {
 
   private trSeq = 0;
   private trBuffer = "";
+  private driftCount = 0;
 
   constructor(options: GeminiSessionOptions) {
     this.options = options;
@@ -119,10 +120,32 @@ export class GeminiCaptionSession {
     }
   }
 
+  private buildSystemInstruction(): string {
+    const hints = this.options.hints?.length ? this.options.hints : ["si-LK", "en-US"];
+    return (
+      `You are a live translator for a Sri Lankan cooking class. ` +
+      `The speaker only speaks ${hints.join(" or ")}. ` +
+      `Transcribe and translate only those languages into ${this.options.targetLang}. ` +
+      `Never switch to or transcribe any other language, and ignore background kitchen noise or silence.`
+    );
+  }
+
+  private isAllowedSourceLang(code: string | undefined): boolean {
+    if (!code || !this.options.hints?.length) return true;
+    const base = code.split("-")[0].toLowerCase();
+    // Allow configured hints plus occasional English cooking terms.
+    const allowed = new Set([
+      ...this.options.hints.map((h) => h.split("-")[0].toLowerCase()),
+      "en",
+    ]);
+    return allowed.has(base);
+  }
+
   private async open(): Promise<void> {
     const mine = ++this.generation;
     const config: LiveConnectConfig = {
       responseModalities: [Modality.AUDIO],
+      systemInstruction: this.buildSystemInstruction(),
       translationConfig: {
         targetLanguageCode: this.options.targetLang,
         echoTargetLanguage: true,
@@ -210,6 +233,22 @@ export class GeminiCaptionSession {
     const content = message.serverContent;
 
     const heard = content?.inputTranscription;
+    if (heard?.languageCode && !this.isAllowedSourceLang(heard.languageCode)) {
+      this.driftCount++;
+      if (this.driftCount >= 2 && !this.renewing) {
+        this.log(
+          `language drift detected (${heard.languageCode}), resetting session without resumption`,
+        );
+        this.driftCount = 0;
+        this.handle = undefined;
+        this.origBuffer = "";
+        this.trBuffer = "";
+        void this.renew();
+      }
+      return;
+    }
+    if (heard?.languageCode) this.driftCount = 0;
+
     if (this.emitOriginal && heard?.text) {
       if (heard.languageCode) this.origLang = heard.languageCode;
       this.origBuffer += heard.text;

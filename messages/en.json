@@ -281,6 +281,7 @@
   },
   "pages": {
     "liveClasses": "Live classes",
+    "liveClassesIntro": "Cook live with Sri Lankan home cooks, with real-time captions in your language.",
     "class": "Class",
     "checkout": "Checkout",
     "bookingConfirmed": "Booking confirmed"
