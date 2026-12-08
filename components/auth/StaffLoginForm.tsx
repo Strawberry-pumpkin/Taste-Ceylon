@@ -36,7 +36,7 @@ export function StaffLoginForm({ supabaseReady }: StaffLoginFormProps) {
     setError(null);
 
     if (!isStaffEmail(email)) {
-      setError(`Work email must end with ${STAFF_EMAIL_DOMAIN}.`);
+      setError("Work email must end with @rasa.com or @rasa.example.");
       return;
     }
     if (!password) {
@@ -45,67 +45,40 @@ export function StaffLoginForm({ supabaseReady }: StaffLoginFormProps) {
     }
 
     setBusy(true);
-    // Server-side domain verification
-    const domainCheck = await validateStaffEmailAction(email);
-    if (!domainCheck.ok) {
-      setError(domainCheck.error ?? "Invalid staff email.");
+    try {
+      // Server-side domain verification
+      const domainCheck = await validateStaffEmailAction(email);
+      if (!domainCheck.ok) {
+        setError(domainCheck.error ?? "Invalid staff email.");
+        return;
+      }
+
+      const supabase = createBrowserSupabaseClient();
+      if (!supabase) {
+        const res = await mockStaffSessionAction({ email, code: "000000" });
+        if (!res.ok) {
+          setError(res.error ?? "Sign-in failed.");
+          return;
+        }
+        window.location.assign("/admin");
+        return;
+      }
+
+      const { error: signInErr } = await supabase.auth.signInWithPassword({
+        email: email.trim(),
+        password,
+      });
+      if (signInErr) {
+        setError(friendlyAuthError(signInErr.message));
+        return;
+      }
+
+      window.location.assign("/admin");
+    } catch {
+      setError("Unable to sign in right now. Please try again.");
+    } finally {
       setBusy(false);
-      return;
     }
-
-    const supabase = createBrowserSupabaseClient();
-    if (!supabase) {
-      // Local preview mode: proceed straight to step 2 (TOTP challenge)
-      setBusy(false);
-      setStep({ stage: "verify", factorId: "mock-totp" });
-      return;
-    }
-
-    const { error: signInErr } = await supabase.auth.signInWithPassword({
-      email: email.trim(),
-      password,
-    });
-    if (signInErr) {
-      setError(friendlyAuthError(signInErr.message));
-      setBusy(false);
-      return;
-    }
-
-    // Check existing TOTP factors
-    const { data: factorsData, error: listErr } = await supabase.auth.mfa.listFactors();
-    if (listErr) {
-      setError(friendlyAuthError(listErr.message));
-      setBusy(false);
-      return;
-    }
-
-    const verifiedTotp = factorsData.totp.find(
-      (f: { id: string; status: string }) => f.status === "verified",
-    );
-    if (verifiedTotp) {
-      setBusy(false);
-      setStep({ stage: "verify", factorId: verifiedTotp.id });
-      return;
-    }
-
-    // First time: enroll a TOTP factor and show QR code
-    const { data: enrollData, error: enrollErr } = await supabase.auth.mfa.enroll({
-      factorType: "totp",
-      friendlyName: "Rasa Staff Authenticator",
-    });
-    setBusy(false);
-
-    if (enrollErr || !enrollData) {
-      setError(friendlyAuthError(enrollErr?.message));
-      return;
-    }
-
-    setStep({
-      stage: "enroll",
-      factorId: enrollData.id,
-      qrCode: enrollData.totp.qr_code,
-      secret: enrollData.totp.secret,
-    });
   }
 
   async function handleTotpVerify(event: FormEvent<HTMLFormElement>) {
@@ -244,8 +217,8 @@ export function StaffLoginForm({ supabaseReady }: StaffLoginFormProps) {
     <form onSubmit={handleCredentials} noValidate className="space-y-4">
       {!supabaseReady ? (
         <div role="note" className="rounded-r2 border border-note-line bg-note p-3.5 text-sm text-note-ink">
-          Local preview mode: sign in with <span className="font-semibold">admin@rasa.example</span> or{" "}
-          <span className="font-semibold">moderator@rasa.example</span> and any password, then complete the 6-digit check.
+          Local preview mode: sign in with <span className="font-semibold">admin@rasa.com</span> or{" "}
+          <span className="font-semibold">moderator@rasa.example</span> and any password.
         </div>
       ) : null}
 
@@ -293,7 +266,7 @@ export function StaffLoginForm({ supabaseReady }: StaffLoginFormProps) {
         disabled={busy}
         className="inline-flex h-13 w-full items-center justify-center rounded-btn bg-leaf px-6 text-base font-semibold text-on-dark transition-colors duration-150 hover:bg-leaf-deep disabled:opacity-60"
       >
-        {busy ? "Checking credentials…" : "Continue to 2-step check"}
+        {busy ? "Signing in…" : "Sign in"}
       </button>
 
       <p className="border-t border-line pt-4 text-sm text-mute">

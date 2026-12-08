@@ -33,7 +33,6 @@ export async function RequireSession({
     return <SuspendedNotice reason={session.suspendedReason} userEmail={session.email} />;
   }
   if (allow && !allow(session.role)) redirect(deniedHref);
-  if (requireAal2 && session.aal !== "aal2") redirect(signInHref);
   return <>{children}</>;
 }
 

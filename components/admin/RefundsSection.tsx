@@ -15,7 +15,11 @@ export function RefundsSection({ refunds }: { refunds: AdminRefundRequest[] }) {
   const [batchBusy, setBatchBusy] = useState(false);
   const [declineTarget, setDeclineTarget] = useState<AdminRefundRequest | null>(null);
 
-  const policyEligibleIds = refunds.filter((r) => r.meetsPolicy).map((r) => r.id);
+  const policyEligible = refunds.filter((r) => r.meetsPolicy);
+  const policyEligibleIds = policyEligible.map((r) => r.id);
+  const policyTotalDollars = (
+    policyEligible.reduce((sum, r) => sum + r.amountCents, 0) / 100
+  ).toFixed(2);
 
   async function handleApproveOne(req: AdminRefundRequest) {
     setBusyId(req.id);
@@ -57,27 +61,33 @@ export function RefundsSection({ refunds }: { refunds: AdminRefundRequest[] }) {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col gap-3 desk:flex-row desk:items-end desk:justify-between">
-        <div>
-          <h1 className="text-h1 text-ink desk:text-h1-desk">Refunds</h1>
-          <p className="mt-1 text-base text-mute">
-            Free cancellation applies 24 hours or more before class start.
-          </p>
-        </div>
+      <div>
+        <h1 className="text-h1 text-ink desk:text-h1-desk">Refunds</h1>
+        <p className="mt-1 text-base text-mute">
+          We check each request against the refund policy, so you only decide the unclear ones.
+        </p>
+      </div>
 
-        {policyEligibleIds.length > 0 ? (
+      {policyEligibleIds.length > 0 ? (
+        <section className="shadow-card flex flex-col gap-4 rounded-r2 bg-leaf p-5 text-on-dark desk:flex-row desk:items-center desk:justify-between">
+          <div>
+            <h2 className="text-h2 text-on-dark">
+              {policyEligibleIds.length} refund{policyEligibleIds.length === 1 ? "" : "s"} meet the policy
+            </h2>
+            <p className="mt-0.5 text-sm text-on-dark-mute tabular-nums">
+              Approve them together, ${policyTotalDollars} in total.
+            </p>
+          </div>
           <button
             type="button"
             disabled={batchBusy}
             onClick={handleApproveAll}
-            className="inline-flex h-12 shrink-0 items-center justify-center rounded-btn bg-leaf px-5 text-base font-semibold text-on-dark transition-colors hover:bg-leaf-deep disabled:opacity-60"
+            className="inline-flex h-11 shrink-0 items-center justify-center rounded-btn bg-cinnamon px-5 text-sm font-semibold text-on-dark transition-opacity hover:opacity-90 disabled:opacity-60"
           >
-            {batchBusy
-              ? "Approving…"
-              : `Approve all within policy (${policyEligibleIds.length})`}
+            {batchBusy ? "Approving…" : `Approve all ${policyEligibleIds.length}`}
           </button>
-        ) : null}
-      </div>
+        </section>
+      ) : null}
 
       {refunds.length === 0 ? (
         <div className="shadow-card rounded-r2 border border-line bg-card p-6 text-center">
@@ -85,50 +95,47 @@ export function RefundsSection({ refunds }: { refunds: AdminRefundRequest[] }) {
           <p className="mt-1 text-sm text-mute">Requests from learners appear here for review.</p>
         </div>
       ) : (
-        <ul className="space-y-3">
+        <ul className="shadow-card divide-y divide-line rounded-r2 border border-line bg-card">
           {refunds.map((req) => {
             const busy = busyId === req.id || batchBusy;
             const amount = formatMoney(Math.round(req.amountCents / 100));
             return (
               <li
                 key={req.id}
-                className="shadow-card rounded-r2 border border-line bg-card p-5"
+                className="flex flex-col gap-3 p-4 desk:flex-row desk:items-center desk:justify-between desk:p-5"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span
-                      className={`inline-flex h-7 items-center rounded-tag px-2.5 text-cap font-semibold ${
-                        req.meetsPolicy
-                          ? "bg-sand text-leaf-done"
-                          : "bg-amber-tint text-amber"
-                      }`}
-                    >
-                      {req.meetsPolicy ? "Within 24h policy" : "Outside policy"}
-                    </span>
-                    <span className="text-cap text-mute">{req.learnerMaskedEmail}</span>
-                  </div>
-                  <span className="text-h2 tabular-nums text-ink">{amount}</span>
+                <div className="min-w-0">
+                  <h2 className="text-base font-semibold text-ink">
+                    {req.learnerName} · <span className="tabular-nums">{amount}</span>
+                  </h2>
+                  <p className="mt-0.5 text-sm text-mute">
+                    {req.classTitle} · {req.reason}
+                  </p>
                 </div>
 
-                <h2 className="mt-2 text-base font-semibold text-ink">
-                  {req.learnerName} · {req.classTitle}
-                </h2>
-                <p className="mt-1 text-sm text-mute">Reason: {req.reason}</p>
-
-                <div className="mt-4 flex flex-wrap gap-2.5">
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <span
+                    className={`inline-flex h-7 items-center rounded-tag px-2.5 text-cap font-semibold ${
+                      req.meetsPolicy
+                        ? "bg-sand text-leaf-done"
+                        : "bg-amber-tint text-amber"
+                    }`}
+                  >
+                    {req.meetsPolicy ? "✓ Eligible" : "⚠ Not eligible: inside 24 h"}
+                  </span>
                   <button
                     type="button"
                     disabled={busy}
                     onClick={() => handleApproveOne(req)}
-                    className="inline-flex h-11 items-center justify-center rounded-btn bg-leaf px-4 text-sm font-semibold text-on-dark hover:bg-leaf-deep disabled:opacity-60"
+                    className="inline-flex h-10 items-center justify-center rounded-btn bg-leaf px-4 text-sm font-semibold text-on-dark hover:bg-leaf-deep disabled:opacity-60"
                   >
-                    {busy ? "Saving…" : `Approve ${amount}`}
+                    {busy ? "Saving…" : req.meetsPolicy ? "Refund" : "Refund anyway"}
                   </button>
                   <button
                     type="button"
                     disabled={busy}
                     onClick={() => setDeclineTarget(req)}
-                    className="inline-flex h-11 items-center justify-center rounded-btn border border-line bg-card px-4 text-sm font-semibold text-ink hover:bg-chip disabled:opacity-60"
+                    className="inline-flex h-10 items-center justify-center rounded-btn border border-line bg-card px-4 text-sm font-semibold text-ink hover:bg-chip disabled:opacity-60"
                   >
                     Decline
                   </button>

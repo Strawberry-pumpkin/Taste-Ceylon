@@ -26,22 +26,29 @@ type AdminNavItem = {
   id: AdminSectionId;
   href: string;
   label: string;
-  group: "Review" | "Money & live" | "Directory & audit";
+  group: "To decide" | "Keep an eye on" | "Look up";
   countKey?: keyof AdminCounts;
 };
 
 const NAV_ITEMS: readonly AdminNavItem[] = [
-  { id: "home", href: "/admin", label: "Home", group: "Review" },
-  { id: "cases", href: "/admin/cases", label: "Cases to review", group: "Review", countKey: "cases" },
-  { id: "cooks", href: "/admin/cooks", label: "New cooks", group: "Review", countKey: "cooks" },
-  { id: "content", href: "/admin/content", label: "Classes & recipes", group: "Review", countKey: "content" },
-  { id: "refunds", href: "/admin/refunds", label: "Refunds", group: "Money & live", countKey: "refunds" },
-  { id: "live", href: "/admin/live", label: "Live now", group: "Money & live", countKey: "live" },
-  { id: "people", href: "/admin/people", label: "People", group: "Directory & audit" },
-  { id: "log", href: "/admin/log", label: "Activity log", group: "Directory & audit" },
+  { id: "home", href: "/admin", label: "Home", group: "To decide" },
+  { id: "cases", href: "/admin/cases", label: "Cases to review", group: "To decide", countKey: "cases" },
+  { id: "cooks", href: "/admin/cooks", label: "New cooks", group: "To decide", countKey: "cooks" },
+  { id: "content", href: "/admin/content", label: "Classes & recipes", group: "To decide", countKey: "content" },
+  { id: "refunds", href: "/admin/refunds", label: "Refunds", group: "To decide", countKey: "refunds" },
+  { id: "live", href: "/admin/live", label: "Live now", group: "Keep an eye on", countKey: "live" },
+  { id: "people", href: "/admin/people", label: "People", group: "Look up" },
+  { id: "log", href: "/admin/log", label: "Activity log", group: "Look up" },
 ];
 
-const GROUPS = ["Review", "Money & live", "Directory & audit"] as const;
+const GROUPS = ["To decide", "Keep an eye on", "Look up"] as const;
+
+function getInitials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "ST";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
 
 type AdminFeedbackContextValue = {
   triggerUndo: (item: UndoItem) => void;
@@ -154,77 +161,120 @@ export function AdminShell({
     router.refresh();
   }
 
+  const initials = getInitials(staffName);
+
   return (
     <AdminFeedbackContext.Provider value={{ triggerUndo, showNotice }}>
-      <div className="flex min-h-dvh flex-1 flex-col bg-sand desk:flex-row">
-        {/* Desktop grouped 248 px sidebar */}
-        <aside className="hidden w-[248px] shrink-0 flex-col border-r border-line bg-card px-4 py-6 desk:flex">
-          <div className="flex items-center justify-between gap-2 px-2">
-            <Link href="/admin" className="inline-flex items-center gap-2.5 rounded-full">
-              <RasaMark className="size-8" />
-              <span className="text-h2 text-ink">Rasa Admin</span>
-            </Link>
-          </div>
+      <div className="flex min-h-dvh flex-1 flex-col bg-sand">
+        {/* Desktop floating pill TopNav matching reference */}
+        <header className="sticky top-4 z-30 mx-auto hidden w-full max-w-content px-gutter desk:block">
+          <div className="glass-nav shadow-nav flex h-16 items-center justify-between gap-4 rounded-full border border-line px-4">
+            <div className="flex items-center gap-3">
+              <Link href="/admin" className="inline-flex items-center gap-2 rounded-full">
+                <RasaMark className="size-8" />
+                <span className="text-h2 text-ink">Rasa</span>
+              </Link>
+              <span className="inline-flex h-9 items-center rounded-full bg-ink px-4 text-sm font-semibold text-on-dark">
+                Admin console
+              </span>
+            </div>
 
-          <nav aria-label="Admin sections" className="mt-6 flex-1 space-y-6">
-            {GROUPS.map((group) => (
-              <div key={group}>
-                <p className="px-3 text-cap font-semibold text-mute">{group}</p>
-                <ul className="mt-1.5 space-y-1">
-                  {NAV_ITEMS.filter((item) => item.group === group).map((item) => {
-                    const active = item.id === current;
-                    const count = item.countKey ? counts[item.countKey] : 0;
-                    return (
-                      <li key={item.id}>
-                        <Link
-                          href={item.href}
-                          aria-current={active ? "page" : undefined}
-                          className={`flex h-11 items-center justify-between gap-2 rounded-r1 px-3 text-sm font-semibold transition-colors duration-150 ${
-                            active
-                              ? "bg-ink text-on-dark"
-                              : "text-ink hover:bg-chip"
-                          }`}
-                        >
-                          <span className="truncate">{item.label}</span>
-                          {item.countKey && count > 0 ? (
-                            <span
-                              className={`inline-flex min-w-6 items-center justify-center rounded-full px-2 py-0.5 text-cap tabular-nums ${
-                                active ? "bg-card text-ink" : "bg-chip text-ink"
-                              }`}
-                            >
-                              {count}
-                            </span>
-                          ) : null}
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            ))}
-          </nav>
-
-          <div className="mt-6 border-t border-line pt-4">
-            <p className="truncate px-2 text-sm font-semibold text-ink">{staffName}</p>
-            <p className="px-2 text-cap capitalize text-mute">{staffRole} · 2FA verified</p>
-            <div className="mt-3 flex flex-col gap-2">
+            <div className="flex items-center gap-3">
+              <span className="text-sm capitalize text-mute">
+                {staffName} · {staffRole}
+              </span>
               <Link
                 href="/"
-                className="inline-flex h-10 items-center justify-center rounded-r1 border border-line bg-sand px-3 text-sm font-semibold text-ink hover:bg-chip"
+                className="inline-flex h-10 items-center rounded-full border border-line bg-card px-4 text-sm font-semibold text-ink hover:bg-chip"
               >
-                Public site
+                Exit admin
               </Link>
               <form action={async () => { await signOutAction("/staff/login"); }}>
                 <button
                   type="submit"
-                  className="inline-flex h-10 w-full items-center justify-center rounded-r1 border border-line bg-card px-3 text-sm font-semibold text-ink hover:bg-chip"
+                  className="inline-flex h-10 items-center rounded-full border border-line bg-card px-4 text-sm font-semibold text-ink hover:bg-chip"
                 >
                   Sign out
                 </button>
               </form>
+              <span
+                aria-hidden="true"
+                className="inline-flex size-10 items-center justify-center rounded-full bg-avatar text-sm font-semibold text-ink"
+              >
+                {initials}
+              </span>
             </div>
           </div>
-        </aside>
+        </header>
+
+        <div className="mx-auto flex w-full max-w-content flex-1 flex-col desk:flex-row desk:gap-6 desk:px-gutter desk:pt-8">
+          {/* Desktop grouped 248 px sidebar */}
+          <aside className="hidden w-[248px] shrink-0 flex-col py-2 desk:flex">
+            <nav aria-label="Admin sections" className="flex-1 space-y-5">
+              {NAV_ITEMS.filter((item) => item.id === "home").map((item) => {
+                const active = item.id === current;
+                return (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className={`flex h-11 items-center gap-2 rounded-r1 px-3 text-sm font-semibold transition-colors duration-150 ${
+                      active
+                        ? "border border-line bg-card text-ink shadow-card"
+                        : "text-ink hover:bg-chip"
+                    }`}
+                  >
+                    <span className="truncate">{item.label}</span>
+                  </Link>
+                );
+              })}
+
+              {GROUPS.map((group) => (
+                <div key={group}>
+                  <p className="px-3 text-cap font-semibold text-mute">{group}</p>
+                  <ul className="mt-1.5 space-y-1">
+                    {NAV_ITEMS.filter((item) => item.group === group && item.id !== "home").map((item) => {
+                      const active = item.id === current;
+                      const count = item.countKey ? counts[item.countKey] : 0;
+                      return (
+                        <li key={item.id}>
+                          <Link
+                            href={item.href}
+                            aria-current={active ? "page" : undefined}
+                            className={`flex h-11 items-center justify-between gap-2 rounded-r1 px-3 text-sm font-semibold transition-colors duration-150 ${
+                              active
+                                ? "border border-line bg-card text-ink shadow-card"
+                                : "text-ink hover:bg-chip"
+                            }`}
+                          >
+                            <span className="truncate">{item.label}</span>
+                            {item.countKey && count > 0 ? (
+                              <span className="inline-flex min-w-6 items-center justify-center rounded-tag bg-cinnamon px-2 py-0.5 text-cap font-semibold tabular-nums text-on-dark">
+                                {count}
+                              </span>
+                            ) : null}
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
+            </nav>
+
+            <div className="mt-6 flex items-center gap-3 border-t border-line px-2 pt-4">
+              <span
+                aria-hidden="true"
+                className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-avatar text-sm font-semibold text-ink"
+              >
+                {initials}
+              </span>
+              <div className="min-w-0">
+                <p className="truncate text-sm font-semibold text-ink">{staffName}</p>
+                <p className="truncate text-cap capitalize text-mute">{staffRole}</p>
+              </div>
+            </div>
+          </aside>
 
         {/* Mobile header + horizontal section chips */}
         <header className="glass-header sticky top-0 z-30 border-b border-line px-gutter pb-3 pt-[calc(env(safe-area-inset-top)+12px)] desk:hidden">
@@ -283,9 +333,10 @@ export function AdminShell({
         </header>
 
         {/* Main content */}
-        <main className="mx-auto w-full max-w-content min-w-0 flex-1 px-gutter py-6 desk:px-8 desk:py-8">
+        <main className="w-full min-w-0 flex-1 px-gutter py-6 desk:px-0 desk:py-2">
           {children}
         </main>
+        </div>
 
         {/* 8-second Undo bar */}
         {undoItem ? (

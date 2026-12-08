@@ -21,10 +21,11 @@ type ScannedDishesProps = {
   now: number;
   /**
    * "preview": newest 5 in a side-scrolling row (phones) with "See all" (the "All" chip).
-   * "all": every scan, wrapped, with a remove button on each (the "Scanned" chip).
+   * "all": every scan, wrapped (the "Scanned" chip).
    */
   mode: "preview" | "all";
   onSeeAll?: () => void;
+  /** Adds a remove button to every card (the caller offers Undo before deleting). */
   onRemove?: (id: string) => void;
   /** "all" mode with a search that matched nothing. */
   query?: string;
@@ -95,7 +96,7 @@ export function ScannedDishes({
             <ScanCard
               record={record}
               now={now}
-              onRemove={all && onRemove ? () => onRemove(record.id) : undefined}
+              onRemove={onRemove ? () => onRemove(record.id) : undefined}
             />
           </li>
         ))}
@@ -150,7 +151,7 @@ function ScanCard({
   const card = "block h-full overflow-hidden rounded-r2 border border-line bg-card shadow-card";
 
   return (
-    <div className="relative h-full">
+    <div className="group relative h-full">
       {recipeHref ? (
         <Link href={recipeHref} className={`${card} transition-colors hover:border-mute`}>
           {body}
@@ -160,11 +161,14 @@ function ScanCard({
         <div className={card}>{body}</div>
       )}
       {onRemove ? (
+        // Like the heart on recipe cards: always shown on phones; on desk it appears on card
+        // hover or keyboard focus.
         <button
           type="button"
           onClick={onRemove}
-          aria-label={`Remove ${result.name} scan`}
-          className="absolute top-2 right-2 grid size-11 place-items-center rounded-full bg-card text-ink shadow-card active:scale-90"
+          aria-label={`Remove ${result.name} from scanned dishes`}
+          title="Remove"
+          className="absolute top-2 right-2 grid size-11 place-items-center rounded-full bg-card text-ink shadow-card transition-[opacity,transform] duration-200 ease-standard active:scale-90 desk:opacity-0 desk:group-focus-within:opacity-100 desk:group-hover:opacity-100"
         >
           <CloseIcon className="size-5" />
         </button>

@@ -13,6 +13,7 @@ import { useSavedRecipes } from "@/lib/saved-recipes";
 import { useScanHistory } from "@/lib/use-scan-history";
 import { SaveButton } from "./SaveButton";
 import { ScannedDishes } from "./ScannedDishes";
+import { UndoToast } from "./UndoToast";
 
 // TODO(i18n): strings go through the i18n layer once it exists.
 
@@ -142,9 +143,19 @@ export function RecipeBrowser({
           now={scans.loadedAt}
           mode={scannedView ? "all" : "preview"}
           onSeeAll={() => setFilter("scanned")}
-          onRemove={(id) => void scans.remove(id)}
+          onRemove={scans.remove}
           query={deferredQuery.trim()}
         />
+      ) : null}
+
+      {scans.pendingRemoval ? (
+        <UndoToast
+          key={scans.pendingRemoval.id}
+          message={`Removed ${scans.pendingRemoval.result.name}`}
+          onUndo={scans.undoRemove}
+        />
+      ) : scans.removeError ? (
+        <UndoToast message={scans.removeError} onDismiss={scans.clearRemoveError} />
       ) : null}
 
       {scannedView ? null : (
