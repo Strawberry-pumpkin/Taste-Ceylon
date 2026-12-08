@@ -10,7 +10,7 @@
 :root {
   /* Core colours */
   --leaf: #1f4a2a; /* primary: main buttons, active nav, headers, links, logo */
-  --leaf-deep: #15351e; /* pressed primary, dark panels */
+  --leaf-deep:  #15351e; /* pressed primary, dark panels */
   --leaf-done: #2f6a37; /* ticked ingredients, finished steps, success */
   --cinnamon: #a24d1c; /* accent: ONLY pay, book, join and scan actions */
   --sand: #f6f2ea; /* page background */
