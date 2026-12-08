@@ -2,8 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Cache Components (and partialPrefetching, which needs it) stays off: on Cloudflare Workers
+  // it can hang requests. https://github.com/opennextjs/opennextjs-cloudflare/issues/1518
   async headers() {
     return [
       {
