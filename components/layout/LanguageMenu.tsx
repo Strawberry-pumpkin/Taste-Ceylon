@@ -54,8 +54,16 @@ export function LanguageMenu() {
         className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-full border border-line bg-card px-4 text-base font-semibold text-ink transition-colors duration-150 hover:bg-chip"
       >
         <GlobeIcon className="size-5" />
-        <span lang={current.code} dir={current.dir} className={current.font}>
+        <span
+          lang={current.code}
+          dir={current.dir}
+          className={`${current.font ?? ""} group-data-fit2/nav:hidden`}
+        >
           {current.name}
+        </span>
+        {/* Short form when the nav is crowded (FitNav); the aria-label keeps the full name. */}
+        <span aria-hidden="true" className="hidden uppercase group-data-fit2/nav:inline">
+          {current.code}
         </span>
       </button>
 
