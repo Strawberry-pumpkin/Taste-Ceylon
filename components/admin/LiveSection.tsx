@@ -10,6 +10,7 @@ import { ConfirmDialog } from "./ConfirmDialog";
 export function LiveSection({ liveClasses }: { liveClasses: AdminLiveClass[] }) {
   const router = useRouter();
   const { showNotice } = useAdminFeedback();
+  const [selectedCookId, setSelectedCookId] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(liveClasses[0]?.id ?? null);
   const [dialog, setDialog] = useState<{
     cls: AdminLiveClass;
@@ -18,9 +19,45 @@ export function LiveSection({ liveClasses }: { liveClasses: AdminLiveClass[] }) 
     participantName?: string;
   } | null>(null);
 
+  const cookGroups = useMemo(() => {
+    const map = new Map<
+      string,
+      {
+        cookId: string;
+        cookName: string;
+        cookCity: string;
+        classes: AdminLiveClass[];
+        totalViewers: number;
+      }
+    >();
+    for (const cls of liveClasses) {
+      const existing = map.get(cls.cookId);
+      if (existing) {
+        existing.classes.push(cls);
+        existing.totalViewers += cls.viewerCount;
+      } else {
+        map.set(cls.cookId, {
+          cookId: cls.cookId,
+          cookName: cls.cookName,
+          cookCity: cls.cookCity,
+          classes: [cls],
+          totalViewers: cls.viewerCount,
+        });
+      }
+    }
+    return Array.from(map.values()).sort((a, b) => a.cookName.localeCompare(b.cookName));
+  }, [liveClasses]);
+
+  const selectedCook = useMemo(
+    () => (selectedCookId ? cookGroups.find((g) => g.cookId === selectedCookId) ?? null : null),
+    [cookGroups, selectedCookId],
+  );
+
+  const cookClasses = selectedCook?.classes ?? [];
+
   const selected = useMemo(
-    () => liveClasses.find((c) => c.id === selectedId) ?? liveClasses[0] ?? null,
-    [liveClasses, selectedId],
+    () => cookClasses.find((c) => c.id === selectedId) ?? cookClasses[0] ?? null,
+    [cookClasses, selectedId],
   );
 
   return (
@@ -28,20 +65,72 @@ export function LiveSection({ liveClasses }: { liveClasses: AdminLiveClass[] }) 
       <div>
         <h1 className="text-h1 text-ink desk:text-h1-desk">Live classes</h1>
         <p className="mt-1 text-base text-mute">
-          Watch any class quietly. Learners and the cook are not told unless you act.
+          {selectedCook
+            ? `Viewing ${cookClasses.length} ${cookClasses.length === 1 ? "class" : "classes"} by ${selectedCook.cookName}.`
+            : "Watch any class quietly. Select a cook to view their classes."}
         </p>
       </div>
 
-      {liveClasses.length === 0 || !selected ? (
+      {liveClasses.length === 0 ? (
         <div className="shadow-card rounded-r2 border border-line bg-card p-6 text-center">
           <p className="text-h2 text-ink">No live classes running right now</p>
           <p className="mt-1 text-sm text-mute">Active classes with live transcripts appear here.</p>
         </div>
+      ) : !selectedCook || !selected ? (
+        <div className="grid gap-3 desk:grid-cols-2">
+          {cookGroups.map((group) => (
+            <button
+              key={group.cookId}
+              type="button"
+              onClick={() => {
+                setSelectedCookId(group.cookId);
+                setSelectedId(group.classes[0]?.id ?? null);
+              }}
+              className="shadow-card flex w-full min-w-0 flex-col gap-2 rounded-r2 border border-line bg-card p-4 text-left transition-colors duration-150 hover:border-mute"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex h-7 items-center gap-1.5 rounded-tag bg-red-tint px-2.5 text-cap font-semibold text-alert">
+                  <span aria-hidden="true" className="size-2 rounded-full bg-alert" />
+                  {group.classes.length} {group.classes.length === 1 ? "class" : "classes"}
+                </span>
+                <span className="text-cap font-semibold text-mute">{group.cookCity}</span>
+              </div>
+              <p className="text-base font-semibold text-ink">{group.cookName}</p>
+              <p className="text-sm text-mute">
+                <span className="tabular-nums">{group.totalViewers}</span>{" "}
+                {group.totalViewers === 1 ? "learner" : "learners"} total
+              </p>
+            </button>
+          ))}
+        </div>
       ) : (
-        <div className="flex flex-col gap-5 desk:flex-row desk:items-start">
-          {/* Left column: active live class selector */}
-          <ul aria-label="Active live classes" className="w-full shrink-0 space-y-2.5 desk:w-72">
-            {liveClasses.map((cls) => {
+        <div className="space-y-4">
+          <div className="shadow-card flex flex-wrap items-center justify-between gap-3 rounded-r2 border border-line bg-card p-4">
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedCookId(null);
+                  setSelectedId(null);
+                }}
+                className="inline-flex h-10 items-center gap-1.5 rounded-full border border-line bg-sand px-3.5 text-sm font-semibold text-ink hover:bg-chip"
+              >
+                <span aria-hidden="true">←</span> All cooks
+              </button>
+              <div>
+                <p className="text-base font-semibold text-ink">{selectedCook.cookName}</p>
+                <p className="text-cap text-mute">{selectedCook.cookCity}</p>
+              </div>
+            </div>
+            <span className="inline-flex h-7 items-center rounded-tag bg-chip px-2.5 text-cap font-semibold tabular-nums text-ink">
+              {cookClasses.length} {cookClasses.length === 1 ? "class" : "classes"}
+            </span>
+          </div>
+
+          <div className="flex flex-col gap-5 desk:flex-row desk:items-start">
+            {/* Left column: classes under this cook */}
+            <ul aria-label="Cook classes" className="w-full shrink-0 space-y-2.5 desk:w-72">
+              {cookClasses.map((cls) => {
               const isSelected = cls.id === selected.id;
               return (
                 <li key={cls.id}>
@@ -177,6 +266,7 @@ export function LiveSection({ liveClasses }: { liveClasses: AdminLiveClass[] }) 
               </div>
             </div>
           </section>
+        </div>
         </div>
       )}
 
