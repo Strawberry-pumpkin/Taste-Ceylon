@@ -1,12 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Dev only: let phones on the local network load the dev server's scripts and HMR socket.
-  // Without this, Next blocks them for http://192.168.x.x:3000, React never hydrates and
-  // forms (like log in) fall back to a plain reload.
-  allowedDevOrigins: ["192.168.*.*"],
-  cacheComponents: true,
-  partialPrefetching: true,
+  /* config options here */
+  // Cache Components (and partialPrefetching, which needs it) stays off: on Cloudflare Workers
+  // it can hang requests. https://github.com/opennextjs/opennextjs-cloudflare/issues/1518
   async headers() {
     return [
       {
