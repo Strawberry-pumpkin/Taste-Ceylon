@@ -33,8 +33,6 @@ type AdminNavItem = {
 const NAV_ITEMS: readonly AdminNavItem[] = [
   { id: "home", href: "/admin", label: "Home", group: "To decide" },
   { id: "cases", href: "/admin/cases", label: "Cases to review", group: "To decide", countKey: "cases" },
-  { id: "cooks", href: "/admin/cooks", label: "New cooks", group: "To decide", countKey: "cooks" },
-  { id: "content", href: "/admin/content", label: "Classes & recipes", group: "To decide", countKey: "content" },
   { id: "refunds", href: "/admin/refunds", label: "Refunds", group: "To decide", countKey: "refunds" },
   { id: "live", href: "/admin/live", label: "Live now", group: "Keep an eye on", countKey: "live" },
   { id: "people", href: "/admin/people", label: "People", group: "Look up" },

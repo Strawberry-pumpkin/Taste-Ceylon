@@ -32,11 +32,16 @@ async function ProfileContent() {
     isLive: boolean;
   }> = [];
   let savedSlugs: string[] = [];
+  let warnings: Array<{
+    id: string;
+    summary: string;
+    decidedAt: string | null;
+  }> = [];
 
   if (isSupabaseConfigured()) {
     const supabase = await createServerSupabaseClient();
     if (supabase) {
-      const [bookingsRes, savedRes] = await Promise.all([
+      const [bookingsRes, savedRes, warningsRes] = await Promise.all([
         supabase
           .from("bookings")
           .select("id, class_id, status, amount_cents, classes(title, starts_at, is_live)")
@@ -46,6 +51,13 @@ async function ProfileContent() {
           .from("saved_recipes")
           .select("recipe_slug")
           .eq("user_id", session.userId),
+        supabase
+          .from("reports")
+          .select("id, summary, decided_at")
+          .eq("subject_user_id", session.userId)
+          .eq("status", "done")
+          .eq("decision", "warn")
+          .order("decided_at", { ascending: false }),
       ]);
 
       bookings = (bookingsRes.data ?? []).map((b) => {
@@ -61,6 +73,11 @@ async function ProfileContent() {
         };
       });
       savedSlugs = (savedRes.data ?? []).map((s) => s.recipe_slug);
+      warnings = (warningsRes.data ?? []).map((w) => ({
+        id: w.id,
+        summary: w.summary,
+        decidedAt: w.decided_at ?? null,
+      }));
     }
   } else {
     bookings = [
@@ -91,6 +108,7 @@ async function ProfileContent() {
       scanQuota={scanQuota}
       bookings={bookings}
       savedSlugs={savedSlugs}
+      warnings={warnings}
       supabaseReady={isSupabaseConfigured()}
     />
   );

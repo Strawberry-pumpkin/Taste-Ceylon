@@ -4,6 +4,7 @@ import {
   type AdminActionLog,
   type AdminCase,
   type AdminCookApplication,
+  type AdminCookCasesGroup,
   type AdminCounts,
   type AdminLiveClass,
   type AdminPendingClass,
@@ -45,7 +46,7 @@ export async function getAdminCounts(): Promise<AdminCounts> {
       .from("refund_requests")
       .select("id", { count: "exact", head: true })
       .eq("status", "pending"),
-    supabase.from("classes").select("id", { count: "exact", head: true }).eq("is_live", true),
+    supabase.from("classes").select("id", { count: "exact", head: true }),
   ]);
 
   return {
@@ -130,6 +131,203 @@ export async function getAdminOpenCases(): Promise<AdminCase[]> {
       };
     })
     .sort((a, b) => PRIORITY_ORDER[a.priority] - PRIORITY_ORDER[b.priority]);
+}
+
+function sortCasesByPriority(list: AdminCase[]): AdminCase[] {
+  return [...list].sort(
+    (a, b) =>
+      PRIORITY_ORDER[a.priority] - PRIORITY_ORDER[b.priority] ||
+      b.createdAt.localeCompare(a.createdAt),
+  );
+}
+
+function sortCookCaseGroups(groups: AdminCookCasesGroup[]): AdminCookCasesGroup[] {
+  return [...groups].sort((a, b) => {
+    const aPri = a.openCases[0] ? PRIORITY_ORDER[a.openCases[0].priority] : 99;
+    const bPri = b.openCases[0] ? PRIORITY_ORDER[b.openCases[0].priority] : 99;
+    if (aPri !== bPri) return aPri - bPri;
+    if (b.openCases.length !== a.openCases.length) {
+      return b.openCases.length - a.openCases.length;
+    }
+    return a.subjectName.localeCompare(b.subjectName);
+  });
+}
+
+export async function getAdminCookCases(): Promise<AdminCookCasesGroup[]> {
+  if (!isSupabaseConfigured()) {
+    const store = getMockAdminStore();
+    const cookMap = new Map(store.cooks.map((c) => [c.userId, c]));
+    const peopleMap = new Map(store.people.map((p) => [p.id, p]));
+    const groups = new Map<string, AdminCookCasesGroup>();
+
+    for (const item of store.cases) {
+      const key = item.subjectUserId ?? item.subjectName;
+      let group = groups.get(key);
+      if (!group) {
+        const cook = item.subjectUserId ? cookMap.get(item.subjectUserId) : undefined;
+        const person = item.subjectUserId ? peopleMap.get(item.subjectUserId) : undefined;
+        const role: "cook" | "learner" | "member" =
+          cook || person?.role === "cook"
+            ? "cook"
+            : person?.role === "learner"
+              ? "learner"
+              : "member";
+        group = {
+          subjectKey: key,
+          subjectUserId: item.subjectUserId,
+          subjectName: item.subjectName,
+          subjectMaskedEmail: item.subjectMaskedEmail,
+          role,
+          city: cook?.city ?? person?.city ?? null,
+          region: cook?.region ?? null,
+          speciality: cook?.speciality ?? null,
+          openCases: [],
+          resolvedCases: [],
+        };
+        groups.set(key, group);
+      }
+      if (item.status === "open") {
+        group.openCases.push(item);
+      } else {
+        group.resolvedCases.push(item);
+      }
+    }
+
+    const result = Array.from(groups.values())
+      .filter((g) => g.openCases.length > 0)
+      .map((g) => ({
+        ...g,
+        openCases: sortCasesByPriority(g.openCases),
+        resolvedCases: [...g.resolvedCases].sort((a, b) =>
+          (b.decidedAt ?? b.createdAt).localeCompare(a.decidedAt ?? a.createdAt),
+        ),
+      }));
+
+    return sortCookCaseGroups(result);
+  }
+
+  const supabase = await createServerSupabaseClient();
+  if (!supabase) return [];
+
+  const { data: reports } = await supabase
+    .from("reports")
+    .select(
+      "id, type, priority, source, report_count, reporter_id, subject_user_id, class_id, summary, evidence, suggested_action, status, decision, decided_at, created_at",
+    )
+    .order("created_at", { ascending: false });
+
+  if (!reports?.length) return [];
+
+  const userIds = Array.from(
+    new Set(
+      reports
+        .flatMap((r) => [r.reporter_id, r.subject_user_id])
+        .filter((v): v is string => Boolean(v)),
+    ),
+  );
+  const subjectIds = Array.from(
+    new Set(reports.map((r) => r.subject_user_id).filter((v): v is string => Boolean(v))),
+  );
+  const classIds = Array.from(
+    new Set(reports.map((r) => r.class_id).filter((v): v is string => Boolean(v))),
+  );
+
+  const [profilesRes, cooksRes, classesRes] = await Promise.all([
+    userIds.length
+      ? supabase.from("profiles").select("id, full_name, role, city").in("id", userIds)
+      : Promise.resolve({
+          data: [] as Array<{ id: string; full_name: string; role: string; city: string | null }>,
+        }),
+    subjectIds.length
+      ? supabase
+          .from("cook_profiles")
+          .select("user_id, region, speciality")
+          .in("user_id", subjectIds)
+      : Promise.resolve({
+          data: [] as Array<{ user_id: string; region: string; speciality: string }>,
+        }),
+    classIds.length
+      ? supabase.from("classes").select("id, title").in("id", classIds)
+      : Promise.resolve({ data: [] as Array<{ id: string; title: string }> }),
+  ]);
+
+  const profileMap = new Map((profilesRes.data ?? []).map((p) => [p.id, p]));
+  const cookMap = new Map((cooksRes.data ?? []).map((c) => [c.user_id, c]));
+  const classMap = new Map((classesRes.data ?? []).map((c) => [c.id, c.title]));
+
+  const groups = new Map<string, AdminCookCasesGroup>();
+
+  for (const r of reports) {
+    const suggested = (r.suggested_action as CaseDecision) || "warn";
+    const subjectProfile = r.subject_user_id ? profileMap.get(r.subject_user_id) : undefined;
+    const subjectName = subjectProfile?.full_name || "Account";
+    const subjectMaskedEmail = maskEmail(`${subjectName.toLowerCase().replace(/\s+/g, ".")}@rasa`);
+    const key = r.subject_user_id ?? subjectName;
+
+    const mappedCase: AdminCase = {
+      id: r.id,
+      type: r.type,
+      priority: r.priority,
+      source: r.source,
+      reportCount: r.report_count,
+      reporterName: r.reporter_id ? profileMap.get(r.reporter_id)?.full_name ?? null : null,
+      subjectUserId: r.subject_user_id,
+      subjectName,
+      subjectMaskedEmail,
+      classId: r.class_id,
+      classTitle: r.class_id ? classMap.get(r.class_id) ?? null : null,
+      summary: r.summary,
+      evidence: (r.evidence as Record<string, string | number | boolean>) ?? {},
+      suggestedAction: suggested,
+      suggestedReason: SUGGESTED_REASON_BY_ACTION[suggested],
+      status: r.status,
+      decision: (r.decision as CaseDecision | null) ?? null,
+      decidedAt: r.decided_at ?? null,
+      createdAt: r.created_at,
+    };
+
+    let group = groups.get(key);
+    if (!group) {
+      const cookMeta = r.subject_user_id ? cookMap.get(r.subject_user_id) : undefined;
+      const role: "cook" | "learner" | "member" =
+        cookMeta || subjectProfile?.role === "cook"
+          ? "cook"
+          : subjectProfile?.role === "learner"
+            ? "learner"
+            : "member";
+      group = {
+        subjectKey: key,
+        subjectUserId: r.subject_user_id,
+        subjectName,
+        subjectMaskedEmail,
+        role,
+        city: subjectProfile?.city ?? null,
+        region: cookMeta?.region || null,
+        speciality: cookMeta?.speciality || null,
+        openCases: [],
+        resolvedCases: [],
+      };
+      groups.set(key, group);
+    }
+
+    if (mappedCase.status === "open") {
+      group.openCases.push(mappedCase);
+    } else {
+      group.resolvedCases.push(mappedCase);
+    }
+  }
+
+  const result = Array.from(groups.values())
+    .filter((g) => g.openCases.length > 0)
+    .map((g) => ({
+      ...g,
+      openCases: sortCasesByPriority(g.openCases),
+      resolvedCases: [...g.resolvedCases].sort((a, b) =>
+        (b.decidedAt ?? b.createdAt).localeCompare(a.decidedAt ?? a.createdAt),
+      ),
+    }));
+
+  return sortCookCaseGroups(result);
 }
 
 export async function getAdminPendingCooks(): Promise<AdminCookApplication[]> {
@@ -317,7 +515,7 @@ export async function getAdminLiveClasses(): Promise<AdminLiveClass[]> {
   const { data: classes } = await supabase
     .from("classes")
     .select("id, cook_id, title, starts_at")
-    .eq("is_live", true);
+    .order("starts_at", { ascending: false });
 
   if (!classes?.length) return [];
 

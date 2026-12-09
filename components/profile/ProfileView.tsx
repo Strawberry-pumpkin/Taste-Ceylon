@@ -28,12 +28,19 @@ type ProfileBooking = {
   isLive?: boolean;
 };
 
+type ProfileWarning = {
+  id: string;
+  summary: string;
+  decidedAt: string | null;
+};
+
 type ProfileViewProps = {
   session: Session;
   /** Scans left this month; null when it couldn't be read. */
   scanQuota: ScanQuota | null;
   bookings: ProfileBooking[];
   savedSlugs: string[];
+  warnings: ProfileWarning[];
   supabaseReady: boolean;
 };
 
@@ -42,6 +49,7 @@ export function ProfileView({
   scanQuota,
   bookings,
   savedSlugs,
+  warnings,
   supabaseReady,
 }: ProfileViewProps) {
   const messages = useMessages();
@@ -231,6 +239,38 @@ export function ProfileView({
         <p role="alert" className="rounded-r1 bg-red-tint px-4 py-3 text-sm font-semibold text-alert">
           {error}
         </p>
+      ) : null}
+
+      {warnings.length > 0 ? (
+        <section
+          aria-label="Account warnings"
+          className="shadow-card rounded-r2 border border-amber/40 bg-amber-tint p-5"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-h2 text-ink">Account warnings</h2>
+            <span className="rounded-tag bg-card px-2.5 py-0.5 text-cap font-semibold tabular-nums text-amber">
+              {warnings.length}
+            </span>
+          </div>
+          <p className="mt-1 text-sm text-mute">
+            Please review these moderator notices to keep your account in good standing.
+          </p>
+          <ul className="mt-3 space-y-2">
+            {warnings.map((w) => (
+              <li
+                key={w.id}
+                className="rounded-r1 border border-line bg-card px-4 py-3"
+              >
+                <p className="text-sm font-semibold text-ink">{w.summary}</p>
+                {w.decidedAt ? (
+                  <p className="mt-0.5 text-cap text-mute">
+                    Issued {new Date(w.decidedAt).toLocaleDateString()}
+                  </p>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </section>
       ) : null}
 
       <div className="grid gap-6 desk:grid-cols-2 desk:items-start">
