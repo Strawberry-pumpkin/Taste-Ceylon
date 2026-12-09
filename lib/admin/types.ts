@@ -31,7 +31,22 @@ export type AdminCase = {
   suggestedAction: CaseDecision;
   suggestedReason: string;
   status: "open" | "done";
+  decision?: CaseDecision | null;
+  decidedAt?: string | null;
   createdAt: string;
+};
+
+export type AdminCookCasesGroup = {
+  subjectKey: string;
+  subjectUserId: string | null;
+  subjectName: string;
+  subjectMaskedEmail: string;
+  role: "cook" | "learner" | "member";
+  city: string | null;
+  region: string | null;
+  speciality: string | null;
+  openCases: AdminCase[];
+  resolvedCases: AdminCase[];
 };
 
 export type AdminCookApplication = {

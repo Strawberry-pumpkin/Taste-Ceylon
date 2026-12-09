@@ -10,9 +10,9 @@ import { PeopleSection } from "@/components/admin/PeopleSection";
 import { RefundsSection } from "@/components/admin/RefundsSection";
 import {
   getAdminActions,
+  getAdminCookCases,
   getAdminCounts,
   getAdminLiveClasses,
-  getAdminOpenCases,
   getAdminPendingClasses,
   getAdminPendingCooks,
   getAdminPendingRefunds,
@@ -85,8 +85,8 @@ async function AdminSectionContent({
 }
 
 async function CasesLoader({ initialCaseId }: { initialCaseId?: string }) {
-  const cases = await getAdminOpenCases();
-  return <CasesSection cases={cases} initialCaseId={initialCaseId} />;
+  const cookGroups = await getAdminCookCases();
+  return <CasesSection cookGroups={cookGroups} initialCaseId={initialCaseId} />;
 }
 
 async function CooksLoader() {
