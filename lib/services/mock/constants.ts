@@ -6,5 +6,5 @@ export const MOCK_LANG_COOKIE = "mock_lang";
 export const MOCK_STATUS_COOKIE = "mock_status";
 export const MOCK_SUSPENDED_REASON_COOKIE = "mock_suspended_reason";
 export const MOCK_COOK_STATUS_COOKIE = "mock_cook_status";
-/** "plus" = signed in on the Plus plan (local testing only). */
+/** "pro" = signed in on the Pro plan (local testing only). */
 export const MOCK_PLAN_COOKIE = "mock_plan";

@@ -227,21 +227,21 @@
     "tryAgain": "Riprova",
     "hint": "Il modello di Rasa riconosce i piatti dello Sri Lanka e le loro varianti regionali, poi elenca gli ingredienti e gli allergeni probabili.",
     "freeLeft": {
-      "one": "Ti resta <count/> scansione gratuita questo mese. <plus>Plus</plus> te ne dà {plusLimit}.",
-      "many": "Ti restano <count/> di scansioni gratuite questo mese. <plus>Plus</plus> te ne dà {plusLimit}.",
-      "other": "Ti restano <count/> scansioni gratuite questo mese. <plus>Plus</plus> te ne dà {plusLimit}."
+      "one": "Ti resta <count/> scansione gratuita questo mese. <pro>Pro</pro> te ne dà {proLimit}.",
+      "many": "Ti restano <count/> di scansioni gratuite questo mese. <pro>Pro</pro> te ne dà {proLimit}.",
+      "other": "Ti restano <count/> scansioni gratuite questo mese. <pro>Pro</pro> te ne dà {proLimit}."
     },
-    "plusLeft": {
-      "one": "Ti resta <count/> scansione Plus questo mese.",
-      "many": "Ti restano <count/> di scansioni Plus questo mese.",
-      "other": "Ti restano <count/> scansioni Plus questo mese."
+    "proLeft": {
+      "one": "Ti resta <count/> scansione Pro questo mese.",
+      "many": "Ti restano <count/> di scansioni Pro questo mese.",
+      "other": "Ti restano <count/> scansioni Pro questo mese."
     },
     "countOf": "{remaining} di {limit}",
     "freeUsedTitle": "Hai usato le {limit} scansioni gratuite di questo mese",
-    "freeUsedBody": "Plus ti dà {plusLimit} scansioni al mese e sconti sui corsi dal vivo. Le scansioni gratuite tornano il 1° del mese.",
-    "seePlus": "Scopri Plus",
-    "plusUsedTitle": "Hai usato le {limit} scansioni Plus di questo mese",
-    "plusUsedBody": "Le tue scansioni tornano il 1° del mese prossimo.",
+    "freeUsedBody": "Pro ti dà {proLimit} scansioni al mese e sconti sui corsi dal vivo. Le scansioni gratuite tornano il 1° del mese.",
+    "seePro": "Scopri Pro",
+    "proUsedTitle": "Hai usato le {limit} scansioni Pro di questo mese",
+    "proUsedBody": "Le tue scansioni tornano il 1° del mese prossimo.",
     "looksLike": "Sembra",
     "match": "di corrispondenza",
     "whatsInIt": "Cosa contiene",
@@ -262,8 +262,8 @@
       "signIn": "Accedi per scansionare un piatto.",
       "suspended": "Il tuo account è sospeso, quindi la scansione è disattivata.",
       "unavailable": "La scansione non funziona in questo momento. Riprova tra poco.",
-      "plusUsed": "Hai usato le scansioni Plus di questo mese. Tornano il 1°.",
-      "freeUsed": "Hai usato le scansioni gratuite di questo mese. Passa a Plus per averne di più.",
+      "proUsed": "Hai usato le scansioni Pro di questo mese. Tornano il 1°.",
+      "freeUsed": "Hai usato le scansioni gratuite di questo mese. Passa a Pro per averne di più.",
       "notRecognised": "Piatto non riconosciuto. Prova con la foto di un piatto ben illuminato."
     }
   },
@@ -272,7 +272,7 @@
     "intro": "Per scansionare serve un account gratuito.",
     "names": {
       "free": "Gratuito",
-      "plus": "Plus"
+      "pro": "Pro"
     },
     "perMonth": "{price} al mese",
     "yourPlan": "Il tuo piano",
@@ -280,9 +280,19 @@
     "everyRecipe": "Tutte le ricette, con timer per ogni passaggio",
     "fullPrice": "Prenota corsi dal vivo a prezzo pieno",
     "discount": "{percent} di sconto su ogni corso dal vivo",
-    "upgrade": "Passa a Plus",
+    "upgrade": "Passa a Pro",
     "paymentsNotConnected": "I pagamenti non sono ancora collegati.",
-    "signInToUpgrade": "Accedi per passare a Plus"
+    "signInToUpgrade": "Accedi per passare a Pro",
+    "learnersOnly": "Pro è solo per gli account studente.",
+    "manage": "Gestisci abbonamento",
+    "status": {
+      "welcome": "Benvenuto in Pro. Le scansioni in più e lo sconto sui corsi sono già attivi.",
+      "confirming": "Stiamo confermando il pagamento. Può volerci un minuto: aggiorna la pagina per controllare.",
+      "alreadyPro": "Hai già Pro.",
+      "checkoutError": "Non siamo riusciti ad avviare il pagamento. Riprova.",
+      "billingError": "Non siamo riusciti ad aprire la tua pagina di fatturazione. Riprova.",
+      "noSubscription": "Questo account non ha ancora un abbonamento da gestire."
+    }
   },
   "pages": {
     "liveClasses": "Corsi dal vivo",
@@ -369,15 +379,17 @@
     "reportFailed": "Impossibile inviare la segnalazione.",
     "plan": {
       "title": "Il tuo piano",
-      "plusSummary": "{price} al mese · {plusScans} scansioni al mese e {discount} di sconto sui corsi dal vivo.",
-      "freeSummary": "{freeScans} scansioni al mese. Plus te ne dà {plusScans} e {discount} di sconto sui corsi dal vivo.",
+      "proSummary": "{price} al mese · {proScans} scansioni al mese e {discount} di sconto sui corsi dal vivo.",
+      "freeSummary": "{freeScans} scansioni al mese. Pro te ne dà {proScans} e {discount} di sconto sui corsi dal vivo.",
       "renews": "Si rinnova il {date}.",
+      "ends": "Termina il {date}. Non verrà rinnovato.",
+      "paymentFailed": "Il tuo ultimo pagamento non è andato a buon fine, quindi ora hai il piano Gratuito. Aggiorna la carta per riavere Pro.",
+      "updateCard": "Aggiorna carta",
       "scansThisMonth": "Scansioni questo mese",
       "usedOf": "{used} di {limit}",
       "scansReturn": "Le scansioni tornano il 1° di ogni mese.",
       "manage": "Gestisci piano",
-      "paymentsNotConnected": "I pagamenti non sono ancora collegati.",
-      "seePlus": "Scopri Plus"
+      "seePro": "Scopri Pro"
     },
     "errors": {
       "signInRequired": "Devi accedere.",
@@ -644,10 +656,10 @@
       "whereTitle": "Dove va un corso da {price}",
       "cook": "Il cuoco",
       "rasa": "Rasa (piattaforma, sottotitoli, pagamenti)",
-      "note": "Gli studenti pagano anche una commissione di servizio del {fee} ({amount}) al momento del pagamento. Gli iscritti a Plus pagano il {discount} in meno; la quota del cuoco resta la stessa."
+      "note": "Gli studenti pagano anche una commissione di servizio del {fee} ({amount}) al momento del pagamento. Gli iscritti a Pro pagano il {discount} in meno; la quota del cuoco resta la stessa."
     },
     "plans": {
-      "title": "Gratis per iniziare, Plus quando cucini tanto",
+      "title": "Gratis per iniziare, Pro quando cucini tanto",
       "intro": "Registrati gratis per iniziare a scansionare piatti.",
       "compare": "Confronta i piani"
     },

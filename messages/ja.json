@@ -221,17 +221,17 @@
     "tryAgain": "再試行",
     "hint": "Rasa のモデルはスリランカ料理とその地方ごとのバリエーションを認識し、考えられる材料とアレルゲンを表示します。",
     "freeLeft": {
-      "other": "今月の無料スキャンは残り <count/> 回です。<plus>Plus</plus> なら {plusLimit} 回使えます。"
+      "other": "今月の無料スキャンは残り <count/> 回です。<pro>Pro</pro> なら {proLimit} 回使えます。"
     },
-    "plusLeft": {
-      "other": "今月の Plus スキャンは残り <count/> 回です。"
+    "proLeft": {
+      "other": "今月の Pro スキャンは残り <count/> 回です。"
     },
     "countOf": "{limit} 回中 {remaining} 回",
     "freeUsedTitle": "今月の無料スキャン {limit} 回を使い切りました",
-    "freeUsedBody": "Plus なら毎月 {plusLimit} 回スキャンでき、ライブ教室も割引になります。無料スキャンは毎月 1 日に戻ります。",
-    "seePlus": "Plus を見る",
-    "plusUsedTitle": "今月の Plus スキャン {limit} 回を使い切りました",
-    "plusUsedBody": "スキャンは来月 1 日に戻ります。",
+    "freeUsedBody": "Pro なら毎月 {proLimit} 回スキャンでき、ライブ教室も割引になります。無料スキャンは毎月 1 日に戻ります。",
+    "seePro": "Pro を見る",
+    "proUsedTitle": "今月の Pro スキャン {limit} 回を使い切りました",
+    "proUsedBody": "スキャンは来月 1 日に戻ります。",
     "looksLike": "この料理は",
     "match": "一致",
     "whatsInIt": "使われている食材",
@@ -252,8 +252,8 @@
       "signIn": "料理をスキャンするにはログインしてください。",
       "suspended": "アカウントが停止中のため、スキャンは使えません。",
       "unavailable": "現在スキャンが使えません。しばらくしてからもう一度お試しください。",
-      "plusUsed": "今月の Plus スキャンを使い切りました。1 日に戻ります。",
-      "freeUsed": "今月の無料スキャンを使い切りました。Plus にアップグレードすると、さらに使えます。",
+      "proUsed": "今月の Pro スキャンを使い切りました。1 日に戻ります。",
+      "freeUsed": "今月の無料スキャンを使い切りました。Pro にアップグレードすると、さらに使えます。",
       "notRecognised": "料理を認識できません。明るい場所で撮った料理の写真でお試しください。"
     }
   },
@@ -262,7 +262,7 @@
     "intro": "スキャンには無料アカウントが必要です。",
     "names": {
       "free": "無料",
-      "plus": "Plus"
+      "pro": "Pro"
     },
     "perMonth": "月額 {price}",
     "yourPlan": "現在のプラン",
@@ -270,9 +270,19 @@
     "everyRecipe": "すべてのレシピと手順タイマー",
     "fullPrice": "ライブ教室は通常価格で予約",
     "discount": "すべてのライブ教室が {percent} オフ",
-    "upgrade": "Plus にアップグレード",
+    "upgrade": "Pro にアップグレード",
     "paymentsNotConnected": "支払いはまだ接続されていません。",
-    "signInToUpgrade": "ログインしてアップグレード"
+    "signInToUpgrade": "ログインしてアップグレード",
+    "learnersOnly": "Pro は学習者アカウント専用です。",
+    "manage": "サブスクリプションを管理",
+    "status": {
+      "welcome": "Pro へようこそ。追加のスキャンとクラス割引がご利用いただけます。",
+      "confirming": "お支払いを確認しています。1 分ほどかかる場合があります。ページを再読み込みしてご確認ください。",
+      "alreadyPro": "すでに Pro をご利用中です。",
+      "checkoutError": "お支払いを開始できませんでした。もう一度お試しください。",
+      "billingError": "請求ページを開けませんでした。もう一度お試しください。",
+      "noSubscription": "このアカウントには、管理できるサブスクリプションがまだありません。"
+    }
   },
   "pages": {
     "liveClasses": "ライブ教室",
@@ -359,15 +369,17 @@
     "reportFailed": "報告を送信できませんでした。",
     "plan": {
       "title": "現在のプラン",
-      "plusSummary": "月額 {price}・毎月 {plusScans} 回のスキャンとライブ教室 {discount} オフ。",
-      "freeSummary": "毎月 {freeScans} 回のスキャン。Plus なら {plusScans} 回とライブ教室 {discount} オフ。",
+      "proSummary": "月額 {price}・毎月 {proScans} 回のスキャンとライブ教室 {discount} オフ。",
+      "freeSummary": "毎月 {freeScans} 回のスキャン。Pro なら {proScans} 回とライブ教室 {discount} オフ。",
       "renews": "{date} に更新されます。",
+      "ends": "{date} に終了します。更新はされません。",
+      "paymentFailed": "前回のお支払いが完了しなかったため、無料プランになっています。カードを更新すると Pro に戻ります。",
+      "updateCard": "カードを更新",
       "scansThisMonth": "今月のスキャン",
       "usedOf": "{limit} 回中 {used} 回",
       "scansReturn": "スキャンは毎月 1 日に戻ります。",
       "manage": "プランを管理",
-      "paymentsNotConnected": "支払いはまだ接続されていません。",
-      "seePlus": "Plus を見る"
+      "seePro": "Pro を見る"
     },
     "errors": {
       "signInRequired": "ログインが必要です。",
@@ -628,10 +640,10 @@
       "whereTitle": "{price} の教室料金の内訳",
       "cook": "料理人",
       "rasa": "Rasa（プラットフォーム、字幕、決済）",
-      "note": "学習者はお支払い時に {fee} のサービス料（{amount}）も支払います。Plus 会員は {discount} 安くなりますが、料理人の取り分は変わりません。"
+      "note": "学習者はお支払い時に {fee} のサービス料（{amount}）も支払います。Pro 会員は {discount} 安くなりますが、料理人の取り分は変わりません。"
     },
     "plans": {
-      "title": "無料で始めて、よく料理するなら Plus",
+      "title": "無料で始めて、よく料理するなら Pro",
       "intro": "無料で登録して、料理のスキャンを始めましょう。",
       "compare": "プランを比較"
     },

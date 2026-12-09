@@ -3,7 +3,7 @@ import { ChefHatIcon } from "@/components/layout/icons";
 import { formatMoney } from "@/lib/format";
 import {
   COOK_SHARE,
-  PLUS_CLASS_DISCOUNT,
+  PRO_CLASS_DISCOUNT,
   SAMPLE_CLASS_PRICE,
   SERVICE_FEE,
   splitClassPrice,
@@ -82,7 +82,7 @@ export async function FairToCooks() {
             {fill(t.note, {
               fee: percent(SERVICE_FEE),
               amount: formatMoney(split.serviceFee),
-              discount: percent(PLUS_CLASS_DISCOUNT),
+              discount: percent(PRO_CLASS_DISCOUNT),
             })}
           </p>
         </div>

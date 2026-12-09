@@ -227,21 +227,21 @@
     "tryAgain": "Reintentar",
     "hint": "El modelo de Rasa reconoce platos de Sri Lanka y sus variantes regionales, y enumera los ingredientes y alérgenos probables.",
     "freeLeft": {
-      "one": "Te queda <count/> escaneo gratis este mes. <plus>Plus</plus> te da {plusLimit}.",
-      "many": "Te quedan <count/> de escaneos gratis este mes. <plus>Plus</plus> te da {plusLimit}.",
-      "other": "Te quedan <count/> escaneos gratis este mes. <plus>Plus</plus> te da {plusLimit}."
+      "one": "Te queda <count/> escaneo gratis este mes. <pro>Pro</pro> te da {proLimit}.",
+      "many": "Te quedan <count/> de escaneos gratis este mes. <pro>Pro</pro> te da {proLimit}.",
+      "other": "Te quedan <count/> escaneos gratis este mes. <pro>Pro</pro> te da {proLimit}."
     },
-    "plusLeft": {
-      "one": "Te queda <count/> escaneo Plus este mes.",
-      "many": "Te quedan <count/> de escaneos Plus este mes.",
-      "other": "Te quedan <count/> escaneos Plus este mes."
+    "proLeft": {
+      "one": "Te queda <count/> escaneo Pro este mes.",
+      "many": "Te quedan <count/> de escaneos Pro este mes.",
+      "other": "Te quedan <count/> escaneos Pro este mes."
     },
     "countOf": "{remaining} de {limit}",
     "freeUsedTitle": "Ya usaste los {limit} escaneos gratis de este mes",
-    "freeUsedBody": "Plus te da {plusLimit} escaneos al mes y descuentos en las clases en directo. Los escaneos gratis vuelven el día 1.",
-    "seePlus": "Ver Plus",
-    "plusUsedTitle": "Ya usaste los {limit} escaneos Plus de este mes",
-    "plusUsedBody": "Tus escaneos vuelven el día 1 del mes que viene.",
+    "freeUsedBody": "Pro te da {proLimit} escaneos al mes y descuentos en las clases en directo. Los escaneos gratis vuelven el día 1.",
+    "seePro": "Ver Pro",
+    "proUsedTitle": "Ya usaste los {limit} escaneos Pro de este mes",
+    "proUsedBody": "Tus escaneos vuelven el día 1 del mes que viene.",
     "looksLike": "Parece",
     "match": "de coincidencia",
     "whatsInIt": "Qué lleva",
@@ -262,8 +262,8 @@
       "signIn": "Inicia sesión para escanear un plato.",
       "suspended": "Tu cuenta está suspendida, así que el escaneo está desactivado.",
       "unavailable": "El escaneo no funciona ahora mismo. Inténtalo de nuevo en un momento.",
-      "plusUsed": "Ya usaste los escaneos Plus de este mes. Vuelven el día 1.",
-      "freeUsed": "Ya usaste los escaneos gratis de este mes. Pásate a Plus para tener más.",
+      "proUsed": "Ya usaste los escaneos Pro de este mes. Vuelven el día 1.",
+      "freeUsed": "Ya usaste los escaneos gratis de este mes. Pásate a Pro para tener más.",
       "notRecognised": "No se reconoce el plato. Prueba con una foto de un plato de comida con buena luz."
     }
   },
@@ -272,7 +272,7 @@
     "intro": "Para escanear necesitas una cuenta gratuita.",
     "names": {
       "free": "Gratis",
-      "plus": "Plus"
+      "pro": "Pro"
     },
     "perMonth": "{price} al mes",
     "yourPlan": "Tu plan",
@@ -280,9 +280,19 @@
     "everyRecipe": "Todas las recetas, con temporizadores por paso",
     "fullPrice": "Reserva clases en directo a precio completo",
     "discount": "{percent} de descuento en cada clase en directo",
-    "upgrade": "Pasarme a Plus",
+    "upgrade": "Pasarme a Pro",
     "paymentsNotConnected": "Los pagos aún no están conectados.",
-    "signInToUpgrade": "Inicia sesión para pasarte a Plus"
+    "signInToUpgrade": "Inicia sesión para pasarte a Pro",
+    "learnersOnly": "Pro es solo para cuentas de alumno.",
+    "manage": "Gestionar suscripción",
+    "status": {
+      "welcome": "Te damos la bienvenida a Pro. Tus escaneos extra y tu descuento en clases ya están listos.",
+      "confirming": "Estamos confirmando tu pago. Puede tardar un minuto: actualiza la página para comprobarlo.",
+      "alreadyPro": "Ya tienes Pro.",
+      "checkoutError": "No pudimos iniciar el pago. Inténtalo de nuevo.",
+      "billingError": "No pudimos abrir tu página de facturación. Inténtalo de nuevo.",
+      "noSubscription": "Esta cuenta todavía no tiene ninguna suscripción que gestionar."
+    }
   },
   "pages": {
     "liveClasses": "Clases en directo",
@@ -369,15 +379,17 @@
     "reportFailed": "No se pudo enviar el informe.",
     "plan": {
       "title": "Tu plan",
-      "plusSummary": "{price} al mes · {plusScans} escaneos al mes y {discount} de descuento en clases en directo.",
-      "freeSummary": "{freeScans} escaneos al mes. Plus te da {plusScans} y {discount} de descuento en clases en directo.",
+      "proSummary": "{price} al mes · {proScans} escaneos al mes y {discount} de descuento en clases en directo.",
+      "freeSummary": "{freeScans} escaneos al mes. Pro te da {proScans} y {discount} de descuento en clases en directo.",
       "renews": "Se renueva el {date}.",
+      "ends": "Termina el {date}. No se renovará.",
+      "paymentFailed": "Tu último pago no se completó, así que ahora tienes el plan Gratis. Actualiza tu tarjeta para recuperar Pro.",
+      "updateCard": "Actualizar tarjeta",
       "scansThisMonth": "Escaneos este mes",
       "usedOf": "{used} de {limit}",
       "scansReturn": "Los escaneos vuelven el día 1 de cada mes.",
       "manage": "Gestionar plan",
-      "paymentsNotConnected": "Los pagos aún no están conectados.",
-      "seePlus": "Ver Plus"
+      "seePro": "Ver Pro"
     },
     "errors": {
       "signInRequired": "Tienes que iniciar sesión.",
@@ -644,10 +656,10 @@
       "whereTitle": "Adónde va una clase de {price}",
       "cook": "El cocinero",
       "rasa": "Rasa (plataforma, subtítulos, pagos)",
-      "note": "Los alumnos también pagan una tarifa de servicio del {fee} ({amount}) al pagar. Los miembros Plus pagan un {discount} menos; la parte del cocinero no cambia."
+      "note": "Los alumnos también pagan una tarifa de servicio del {fee} ({amount}) al pagar. Los miembros Pro pagan un {discount} menos; la parte del cocinero no cambia."
     },
     "plans": {
-      "title": "Gratis para empezar, Plus cuando cocinas mucho",
+      "title": "Gratis para empezar, Pro cuando cocinas mucho",
       "intro": "Regístrate gratis para empezar a escanear platos.",
       "compare": "Comparar planes"
     },

@@ -11,7 +11,7 @@ import { submitReportAction, updateProfileAction } from "@/lib/actions/profile";
 import { formatPrice } from "@/lib/format";
 import { useLang, useMessages } from "@/lib/i18n/client";
 import { fill } from "@/lib/i18n/format";
-import { PLUS_CLASS_DISCOUNT, PLUS_PRICE_USD, SCANS_PER_MONTH } from "@/lib/pricing";
+import { PRO_CLASS_DISCOUNT, PRO_PRICE_USD, SCANS_PER_MONTH } from "@/lib/pricing";
 import type { Session } from "@/lib/services/auth";
 import type { ScanQuota } from "@/lib/services/dish-recognizer";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
@@ -468,9 +468,11 @@ function PlanSection({ session, scanQuota }: { session: Session; scanQuota: Scan
   const t = messages.profile.plan;
   const lang = useLang();
   const plan = session.plan ?? "free";
+  // A renewal failed: Pro ended straight away, and updating the card brings it back.
+  const paymentFailed = plan === "free" && session.planStatus === "on_hold";
   const limit = scanQuota?.limit ?? SCANS_PER_MONTH[plan];
   const used = scanQuota ? Math.max(0, limit - scanQuota.remaining) : null;
-  const discount = new Intl.NumberFormat(lang, { style: "percent" }).format(PLUS_CLASS_DISCOUNT);
+  const discount = new Intl.NumberFormat(lang, { style: "percent" }).format(PRO_CLASS_DISCOUNT);
   const renews = session.planRenewsAt
     ? new Date(session.planRenewsAt).toLocaleDateString(lang, {
         month: "short",
@@ -495,14 +497,21 @@ function PlanSection({ session, scanQuota }: { session: Session; scanQuota: Scan
       </div>
 
       <p className="mt-2 text-sm text-mute">
-        {fill(plan === "plus" ? t.plusSummary : t.freeSummary, {
-          price: formatPrice(PLUS_PRICE_USD),
+        {fill(plan === "pro" ? t.proSummary : t.freeSummary, {
+          price: formatPrice(PRO_PRICE_USD),
           freeScans: SCANS_PER_MONTH.free,
-          plusScans: SCANS_PER_MONTH.plus,
+          proScans: SCANS_PER_MONTH.pro,
           discount,
         })}
-        {plan === "plus" && renews ? ` ${fill(t.renews, { date: renews })}` : ""}
+        {plan === "pro" && renews
+          ? ` ${fill(session.planCancelAtPeriodEnd ? t.ends : t.renews, { date: renews })}`
+          : ""}
       </p>
+      {paymentFailed ? (
+        <p role="status" className="mt-2 text-sm text-alert">
+          {t.paymentFailed}
+        </p>
+      ) : null}
 
       {used !== null ? (
         <div className="mt-4">
@@ -522,24 +531,22 @@ function PlanSection({ session, scanQuota }: { session: Session; scanQuota: Scan
       ) : null}
 
       <div className="mt-4">
-        {plan === "plus" ? (
-          <>
-            {/* TODO(payments): open the provider's billing portal (change card, cancel). */}
+        {plan === "pro" || paymentFailed ? (
+          // Dodo's billing page: change card (which also brings back an on-hold plan), invoices, cancel.
+          <form method="post" action="/api/billing/portal">
             <button
-              type="button"
-              disabled
-              className="inline-flex h-11 items-center rounded-btn border border-line bg-card px-4 text-sm font-semibold text-ink disabled:opacity-60"
+              type="submit"
+              className="inline-flex h-11 items-center rounded-btn border border-line bg-card px-4 text-sm font-semibold text-ink hover:bg-chip"
             >
-              {t.manage}
+              {paymentFailed ? t.updateCard : t.manage}
             </button>
-            <p className="mt-2 text-cap text-mute">{t.paymentsNotConnected}</p>
-          </>
-        ) : (
+          </form>
+        ) : session.role !== "learner" ? null : (
           <Link
             href="/plans"
             className="inline-flex h-11 items-center rounded-btn bg-leaf px-4 text-sm font-semibold text-on-dark hover:bg-leaf-deep"
           >
-            {t.seePlus}
+            {t.seePro}
           </Link>
         )}
       </div>

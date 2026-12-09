@@ -4,10 +4,10 @@ import { formatPrice } from "@/lib/format";
 import { fill } from "@/lib/i18n/format";
 import type { Messages } from "@/lib/i18n/messages";
 import { getLang, getMessages } from "@/lib/i18n/server";
-import { PLUS_CLASS_DISCOUNT, PLUS_PRICE_USD, SCANS_PER_MONTH, type Plan } from "@/lib/pricing";
+import { PRO_CLASS_DISCOUNT, PRO_PRICE_USD, SCANS_PER_MONTH, type Plan } from "@/lib/pricing";
 
 function plans(t: Messages["plans"], lang: string): { id: Plan; price: string; perks: string[] }[] {
-  const discount = new Intl.NumberFormat(lang, { style: "percent" }).format(PLUS_CLASS_DISCOUNT);
+  const discount = new Intl.NumberFormat(lang, { style: "percent" }).format(PRO_CLASS_DISCOUNT);
   return [
     {
       id: "free",
@@ -19,10 +19,10 @@ function plans(t: Messages["plans"], lang: string): { id: Plan; price: string; p
       ],
     },
     {
-      id: "plus",
-      price: fill(t.perMonth, { price: formatPrice(PLUS_PRICE_USD) }),
+      id: "pro",
+      price: fill(t.perMonth, { price: formatPrice(PRO_PRICE_USD) }),
       perks: [
-        fill(t.scansPerMonth, { count: SCANS_PER_MONTH.plus }),
+        fill(t.scansPerMonth, { count: SCANS_PER_MONTH.pro }),
         t.everyRecipe,
         fill(t.discount, { percent: discount }),
       ],
@@ -39,7 +39,7 @@ type PlanCardsProps = {
   idPrefix?: string;
 };
 
-/** Free and Plus side by side (stacked on phones). Used on /plans and About. */
+/** Free and Pro side by side (stacked on phones). Used on /plans and About. */
 export async function PlanCards({ current = null, footer, idPrefix = "plan" }: PlanCardsProps) {
   const [lang, messages] = await Promise.all([getLang(), getMessages()]);
   const t = messages.plans;

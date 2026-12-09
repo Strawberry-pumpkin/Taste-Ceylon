@@ -243,9 +243,10 @@ Layout `max-w-content` `px-gutter`; spacing uses Tailwind's default 4-px scale (
   other languages show a note that the English text applies. Recipe and class content is not
   translated yet.
 - Cooks are paid 85%; learners pay class price + 5% service fee; free cancellation ≥ 24 h before.
-- Plans: Free (10 scans a month) and Plus ($20 a month: 50 scans a month, 20% off live
-  classes). Scanning needs an account (no guest scans); Home, Recipes and About are public, but scanned dishes only show when signed in. All numbers live in `lib/pricing.ts` (and `plan_scan_limit`
-  in migration 10).
+- Plans: Free (10 scans a month) and Pro ($20 a month: 50 scans a month, 20% off live
+  classes). Pro is for learners only, billed monthly, no free trial; after cancelling it lasts until
+  the end of the paid month, and a failed renewal ends it straight away. Scanning needs an account (no guest scans); Home, Recipes and About are public, but scanned dishes only show when signed in. All numbers live in `lib/pricing.ts` (and `plan_scan_limit`
+  in the latest plan migration, `20261209000001_rename_plus_to_pro.sql`).
 - Allergen tags on every recipe and scan result; AI results always say they can be wrong.
 
 ## Services (vendors not chosen yet)
@@ -254,7 +255,13 @@ offline. Never call a vendor SDK from a component.
 - `DishRecognizer.identify(image) → { dishId, confidence, alternatives[] }`
 - `LiveTranslation.subscribe(classId, lang, onCaption)`; `translateQuestion(text, to)`
 - `VideoRoom.join(classId, role)`: only the cook publishes camera and mic; learners watch only (no mic or camera)
-- `Payments.createCheckout(bookingDraft) → { url | clientSecret }`; webhook confirms booking
+- `Payments` (Dodo Payments, REST via fetch, no SDK; `lib/services/dodo/`): `createProCheckout()` and
+  `createPortalLink()`, reached through `POST /api/billing/checkout` and `/api/billing/portal` (app env:
+  `DODO_PAYMENTS_API_KEY`, `DODO_PAYMENTS_ENVIRONMENT` (`test_mode` default), `DODO_PRO_PRODUCT_ID`).
+  Only Dodo's webhook changes a plan: the Supabase Edge Function `supabase/functions/dodo-webhook`
+  (Deno, deployed with `--no-verify-jwt`; secrets in Supabase, see the file header) calls
+  `apply_billing_event()` from migration `20261209000002_billing.sql`.
+  Class bookings: `createCheckout(bookingDraft)`, not built yet; its webhook will confirm the booking.
 - `Auth` (email + Google/Apple), `Storage` (scans deleted after 30 days, recordings after 7)
 Secrets only in env vars (`.env.local`, never committed).
 

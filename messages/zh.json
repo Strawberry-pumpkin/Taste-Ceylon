@@ -221,17 +221,17 @@
     "tryAgain": "重试",
     "hint": "Rasa 的模型能识别斯里兰卡菜品及其地方做法，并列出可能的食材和过敏原。",
     "freeLeft": {
-      "other": "本月还剩 <count/> 次免费扫描。<plus>Plus</plus> 每月可用 {plusLimit} 次。"
+      "other": "本月还剩 <count/> 次免费扫描。<pro>Pro</pro> 每月可用 {proLimit} 次。"
     },
-    "plusLeft": {
-      "other": "本月还剩 <count/> 次 Plus 扫描。"
+    "proLeft": {
+      "other": "本月还剩 <count/> 次 Pro 扫描。"
     },
     "countOf": "{remaining}/{limit}",
     "freeUsedTitle": "本月的 {limit} 次免费扫描已用完",
-    "freeUsedBody": "Plus 每月提供 {plusLimit} 次扫描，直播课程还能打折。免费扫描次数每月 1 日恢复。",
-    "seePlus": "了解 Plus",
-    "plusUsedTitle": "本月的 {limit} 次 Plus 扫描已用完",
-    "plusUsedBody": "扫描次数将于下月 1 日恢复。",
+    "freeUsedBody": "Pro 每月提供 {proLimit} 次扫描，直播课程还能打折。免费扫描次数每月 1 日恢复。",
+    "seePro": "了解 Pro",
+    "proUsedTitle": "本月的 {limit} 次 Pro 扫描已用完",
+    "proUsedBody": "扫描次数将于下月 1 日恢复。",
     "looksLike": "看起来像",
     "match": "匹配度",
     "whatsInIt": "主要食材",
@@ -252,8 +252,8 @@
       "signIn": "请登录后再扫描菜品。",
       "suspended": "你的账户已被暂停，扫描功能已关闭。",
       "unavailable": "扫描功能暂时无法使用。请稍后再试。",
-      "plusUsed": "本月的 Plus 扫描次数已用完，将于 1 日恢复。",
-      "freeUsed": "本月的免费扫描次数已用完。升级到 Plus 可获得更多次数。",
+      "proUsed": "本月的 Pro 扫描次数已用完，将于 1 日恢复。",
+      "freeUsed": "本月的免费扫描次数已用完。升级到 Pro 可获得更多次数。",
       "notRecognised": "无法识别菜品。请在光线充足的地方拍一盘菜再试。"
     }
   },
@@ -262,7 +262,7 @@
     "intro": "扫描需要一个免费账户。",
     "names": {
       "free": "免费版",
-      "plus": "Plus"
+      "pro": "Pro"
     },
     "perMonth": "每月 {price}",
     "yourPlan": "你的方案",
@@ -270,9 +270,19 @@
     "everyRecipe": "全部食谱，附步骤计时器",
     "fullPrice": "按原价预订直播课程",
     "discount": "每节直播课程享 {percent} 折扣",
-    "upgrade": "升级到 Plus",
+    "upgrade": "升级到 Pro",
     "paymentsNotConnected": "支付功能尚未接通。",
-    "signInToUpgrade": "登录后升级"
+    "signInToUpgrade": "登录后升级",
+    "learnersOnly": "Pro 仅适用于学员账户。",
+    "manage": "管理订阅",
+    "status": {
+      "welcome": "欢迎使用 Pro。额外的扫描次数和课程折扣已可使用。",
+      "confirming": "正在确认你的付款，可能需要一分钟。请刷新页面查看。",
+      "alreadyPro": "你已经是 Pro 用户。",
+      "checkoutError": "无法开始付款，请重试。",
+      "billingError": "无法打开你的账单页面，请重试。",
+      "noSubscription": "此账户还没有可管理的订阅。"
+    }
   },
   "pages": {
     "liveClasses": "直播课程",
@@ -359,15 +369,17 @@
     "reportFailed": "无法发送报告。",
     "plan": {
       "title": "你的方案",
-      "plusSummary": "每月 {price} · 每月 {plusScans} 次扫描，直播课程享 {discount} 折扣。",
-      "freeSummary": "每月 {freeScans} 次扫描。Plus 每月 {plusScans} 次，直播课程享 {discount} 折扣。",
+      "proSummary": "每月 {price} · 每月 {proScans} 次扫描，直播课程享 {discount} 折扣。",
+      "freeSummary": "每月 {freeScans} 次扫描。Pro 每月 {proScans} 次，直播课程享 {discount} 折扣。",
       "renews": "将于 {date} 续订。",
+      "ends": "将于 {date} 结束，不会续订。",
+      "paymentFailed": "你最近一次付款未成功，因此已转为免费版。更新银行卡即可恢复 Pro。",
+      "updateCard": "更新银行卡",
       "scansThisMonth": "本月扫描次数",
       "usedOf": "{used}/{limit}",
       "scansReturn": "扫描次数每月 1 日恢复。",
       "manage": "管理方案",
-      "paymentsNotConnected": "支付功能尚未接通。",
-      "seePlus": "了解 Plus"
+      "seePro": "了解 Pro"
     },
     "errors": {
       "signInRequired": "需要登录。",
@@ -628,10 +640,10 @@
       "whereTitle": "一节 {price} 的课程费用去向",
       "cook": "厨师",
       "rasa": "Rasa（平台、字幕、支付）",
-      "note": "学员结账时还需支付 {fee} 的服务费（{amount}）。Plus 会员可少付 {discount}；厨师的分成不变。"
+      "note": "学员结账时还需支付 {fee} 的服务费（{amount}）。Pro 会员可少付 {discount}；厨师的分成不变。"
     },
     "plans": {
-      "title": "免费开始，常做菜就选 Plus",
+      "title": "免费开始，常做菜就选 Pro",
       "intro": "免费注册即可开始扫描菜品。",
       "compare": "比较方案"
     },

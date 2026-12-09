@@ -44,9 +44,9 @@ const RULES = `You translate the interface of Rasa, a web app that teaches Sri L
 Rules:
 - Return JSON with exactly the same keys as the input. Translate values only.
 - Keep every {placeholder} exactly as written, e.g. {count}, {name}. Never translate inside braces.
-- Keep tags exactly: <b>…</b>, <plus>…</plus>, <count/>, <share/>, <date/>, <email/>. Translate the
+- Keep tags exactly: <b>…</b>, <pro>…</pro>, <count/>, <share/>, <date/>, <email/>. Translate the
   words between an opening and closing tag; move tags if the sentence order needs it.
-- Keep these as they are: "Rasa", "Plus" (the paid plan's name), "Google", "Apple", "WhatsApp",
+- Keep these as they are: "Rasa", "Pro" (the paid plan's name), "Google", "Apple", "WhatsApp",
   "Supabase", email addresses, "$" prices, "LIVE" may be translated.
 - Sri Lankan dish names (kottu, hoppers, string hoppers, kiribath, kavum, ambul thiyal, pol sambol,
   lamprais, odiyal kool, mallung, dhal, lunu miris, short eats) stay as they are, written in the

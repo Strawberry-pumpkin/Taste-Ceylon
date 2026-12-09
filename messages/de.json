@@ -224,19 +224,19 @@
     "tryAgain": "Erneut versuchen",
     "hint": "Das Modell von Rasa erkennt sri-lankische Gerichte und ihre regionalen Varianten und nennt wahrscheinliche Zutaten und Allergene.",
     "freeLeft": {
-      "one": "Noch <count/> kostenloser Scan diesen Monat. Mit <plus>Plus</plus> bekommst du {plusLimit}.",
-      "other": "Noch <count/> kostenlose Scans diesen Monat. Mit <plus>Plus</plus> bekommst du {plusLimit}."
+      "one": "Noch <count/> kostenloser Scan diesen Monat. Mit <pro>Pro</pro> bekommst du {proLimit}.",
+      "other": "Noch <count/> kostenlose Scans diesen Monat. Mit <pro>Pro</pro> bekommst du {proLimit}."
     },
-    "plusLeft": {
-      "one": "Noch <count/> Plus-Scan diesen Monat.",
-      "other": "Noch <count/> Plus-Scans diesen Monat."
+    "proLeft": {
+      "one": "Noch <count/> Pro-Scan diesen Monat.",
+      "other": "Noch <count/> Pro-Scans diesen Monat."
     },
     "countOf": "{remaining} von {limit}",
     "freeUsedTitle": "Du hast deine {limit} kostenlosen Scans für diesen Monat verbraucht",
-    "freeUsedBody": "Mit Plus bekommst du {plusLimit} Scans im Monat und Rabatt auf Live-Kurse. Kostenlose Scans gibt es am 1. wieder.",
-    "seePlus": "Plus ansehen",
-    "plusUsedTitle": "Du hast deine {limit} Plus-Scans für diesen Monat verbraucht",
-    "plusUsedBody": "Deine Scans gibt es am 1. des nächsten Monats wieder.",
+    "freeUsedBody": "Mit Pro bekommst du {proLimit} Scans im Monat und Rabatt auf Live-Kurse. Kostenlose Scans gibt es am 1. wieder.",
+    "seePro": "Pro ansehen",
+    "proUsedTitle": "Du hast deine {limit} Pro-Scans für diesen Monat verbraucht",
+    "proUsedBody": "Deine Scans gibt es am 1. des nächsten Monats wieder.",
     "looksLike": "Sieht aus wie",
     "match": "Übereinstimmung",
     "whatsInIt": "Was drin ist",
@@ -257,8 +257,8 @@
       "signIn": "Bitte melde dich an, um ein Gericht zu scannen.",
       "suspended": "Dein Konto ist gesperrt, daher ist das Scannen deaktiviert.",
       "unavailable": "Das Scannen funktioniert gerade nicht. Bitte versuche es gleich noch einmal.",
-      "plusUsed": "Du hast deine Plus-Scans für diesen Monat verbraucht. Am 1. gibt es neue.",
-      "freeUsed": "Du hast deine kostenlosen Scans für diesen Monat verbraucht. Mit Plus bekommst du mehr.",
+      "proUsed": "Du hast deine Pro-Scans für diesen Monat verbraucht. Am 1. gibt es neue.",
+      "freeUsed": "Du hast deine kostenlosen Scans für diesen Monat verbraucht. Mit Pro bekommst du mehr.",
       "notRecognised": "Gericht nicht erkannt. Versuche es mit einem Foto eines Tellers bei gutem Licht."
     }
   },
@@ -267,7 +267,7 @@
     "intro": "Zum Scannen brauchst du ein kostenloses Konto.",
     "names": {
       "free": "Kostenlos",
-      "plus": "Plus"
+      "pro": "Pro"
     },
     "perMonth": "{price} im Monat",
     "yourPlan": "Dein Tarif",
@@ -275,9 +275,19 @@
     "everyRecipe": "Alle Rezepte, mit Schritt-Timern",
     "fullPrice": "Live-Kurse zum vollen Preis buchen",
     "discount": "{percent} Rabatt auf jeden Live-Kurs",
-    "upgrade": "Auf Plus upgraden",
+    "upgrade": "Auf Pro upgraden",
     "paymentsNotConnected": "Zahlungen sind noch nicht verbunden.",
-    "signInToUpgrade": "Zum Upgraden anmelden"
+    "signInToUpgrade": "Zum Upgraden anmelden",
+    "learnersOnly": "Pro gibt es nur für Lernenden-Konten.",
+    "manage": "Abo verwalten",
+    "status": {
+      "welcome": "Willkommen bei Pro. Deine zusätzlichen Scans und dein Kursrabatt sind bereit.",
+      "confirming": "Wir bestätigen gerade deine Zahlung. Das kann eine Minute dauern: Lade die Seite neu, um nachzusehen.",
+      "alreadyPro": "Du hast bereits Pro.",
+      "checkoutError": "Wir konnten die Zahlung nicht starten. Bitte versuch es noch einmal.",
+      "billingError": "Wir konnten deine Abrechnungsseite nicht öffnen. Bitte versuch es noch einmal.",
+      "noSubscription": "Für dieses Konto gibt es noch kein Abo zu verwalten."
+    }
   },
   "pages": {
     "liveClasses": "Live-Kurse",
@@ -364,15 +374,17 @@
     "reportFailed": "Meldung konnte nicht gesendet werden.",
     "plan": {
       "title": "Dein Tarif",
-      "plusSummary": "{price} im Monat · {plusScans} Scans im Monat und {discount} Rabatt auf Live-Kurse.",
-      "freeSummary": "{freeScans} Scans im Monat. Mit Plus bekommst du {plusScans} und {discount} Rabatt auf Live-Kurse.",
+      "proSummary": "{price} im Monat · {proScans} Scans im Monat und {discount} Rabatt auf Live-Kurse.",
+      "freeSummary": "{freeScans} Scans im Monat. Mit Pro bekommst du {proScans} und {discount} Rabatt auf Live-Kurse.",
       "renews": "Verlängert sich am {date}.",
+      "ends": "Endet am {date}. Es verlängert sich nicht.",
+      "paymentFailed": "Deine letzte Zahlung ist nicht durchgegangen, deshalb hast du jetzt Kostenlos. Aktualisiere deine Karte, um Pro zurückzubekommen.",
+      "updateCard": "Karte aktualisieren",
       "scansThisMonth": "Scans diesen Monat",
       "usedOf": "{used} von {limit}",
       "scansReturn": "Scans gibt es am 1. jedes Monats wieder.",
       "manage": "Tarif verwalten",
-      "paymentsNotConnected": "Zahlungen sind noch nicht verbunden.",
-      "seePlus": "Plus ansehen"
+      "seePro": "Pro ansehen"
     },
     "errors": {
       "signInRequired": "Anmeldung erforderlich.",
@@ -636,10 +648,10 @@
       "whereTitle": "Wohin ein Kurs für {price} geht",
       "cook": "Der Koch",
       "rasa": "Rasa (Plattform, Untertitel, Zahlungen)",
-      "note": "Lernende zahlen an der Kasse außerdem eine Servicegebühr von {fee} ({amount}). Plus-Mitglieder zahlen {discount} weniger; der Anteil des Kochs bleibt gleich."
+      "note": "Lernende zahlen an der Kasse außerdem eine Servicegebühr von {fee} ({amount}). Pro-Mitglieder zahlen {discount} weniger; der Anteil des Kochs bleibt gleich."
     },
     "plans": {
-      "title": "Kostenlos starten, Plus, wenn du viel kochst",
+      "title": "Kostenlos starten, Pro, wenn du viel kochst",
       "intro": "Registriere dich kostenlos, um Gerichte zu scannen.",
       "compare": "Tarife vergleichen"
     },

@@ -224,19 +224,19 @@
     "tryAgain": "Try again",
     "hint": "Rasa’s model recognises Sri Lankan dishes and their regional versions, then lists likely ingredients and allergens.",
     "freeLeft": {
-      "one": "<count/> free scan left this month. <plus>Plus</plus> gives you {plusLimit}.",
-      "other": "<count/> free scans left this month. <plus>Plus</plus> gives you {plusLimit}."
+      "one": "<count/> free scan left this month. <pro>Pro</pro> gives you {proLimit}.",
+      "other": "<count/> free scans left this month. <pro>Pro</pro> gives you {proLimit}."
     },
-    "plusLeft": {
-      "one": "<count/> Plus scan left this month.",
-      "other": "<count/> Plus scans left this month."
+    "proLeft": {
+      "one": "<count/> Pro scan left this month.",
+      "other": "<count/> Pro scans left this month."
     },
     "countOf": "{remaining} of {limit}",
     "freeUsedTitle": "You’ve used this month’s {limit} free scans",
-    "freeUsedBody": "Plus gives you {plusLimit} scans a month and money off live classes. Free scans come back on the 1st.",
-    "seePlus": "See Plus",
-    "plusUsedTitle": "You’ve used this month’s {limit} Plus scans",
-    "plusUsedBody": "Your scans come back on the 1st of next month.",
+    "freeUsedBody": "Pro gives you {proLimit} scans a month and money off live classes. Free scans come back on the 1st.",
+    "seePro": "See Pro",
+    "proUsedTitle": "You’ve used this month’s {limit} Pro scans",
+    "proUsedBody": "Your scans come back on the 1st of next month.",
     "looksLike": "Looks like",
     "match": "match",
     "whatsInIt": "What’s in it",
@@ -257,8 +257,8 @@
       "signIn": "Please sign in to scan a dish.",
       "suspended": "Your account is suspended, so scanning is turned off.",
       "unavailable": "Scanning isn’t working right now. Please try again in a moment.",
-      "plusUsed": "You’ve used this month’s Plus scans. They come back on the 1st.",
-      "freeUsed": "You’ve used this month’s free scans. Upgrade to Plus for more.",
+      "proUsed": "You’ve used this month’s Pro scans. They come back on the 1st.",
+      "freeUsed": "You’ve used this month’s free scans. Upgrade to Pro for more.",
       "notRecognised": "Can’t recognise dish. Try a photo of a plate of food in good light."
     }
   },
@@ -267,7 +267,7 @@
     "intro": "Scanning needs a free account.",
     "names": {
       "free": "Free",
-      "plus": "Plus"
+      "pro": "Pro"
     },
     "perMonth": "{price} a month",
     "yourPlan": "Your plan",
@@ -275,9 +275,19 @@
     "everyRecipe": "Every recipe, with step timers",
     "fullPrice": "Book live classes at the full price",
     "discount": "{percent} off every live class",
-    "upgrade": "Upgrade to Plus",
+    "upgrade": "Upgrade to Pro",
     "paymentsNotConnected": "Payments aren’t connected yet.",
-    "signInToUpgrade": "Sign in to upgrade"
+    "signInToUpgrade": "Sign in to upgrade",
+    "learnersOnly": "Pro is for learner accounts.",
+    "manage": "Manage subscription",
+    "status": {
+      "welcome": "Welcome to Pro. Your extra scans and class discount are ready.",
+      "confirming": "We’re confirming your payment. This can take a minute: refresh the page to check.",
+      "alreadyPro": "You already have Pro.",
+      "checkoutError": "We couldn’t start the payment. Please try again.",
+      "billingError": "We couldn’t open your billing page. Please try again.",
+      "noSubscription": "There’s no subscription to manage on this account yet."
+    }
   },
   "pages": {
     "liveClasses": "Live classes",
@@ -365,15 +375,17 @@
     "reportFailed": "Could not send report.",
     "plan": {
       "title": "Your plan",
-      "plusSummary": "{price} a month · {plusScans} scans a month and {discount} off live classes.",
-      "freeSummary": "{freeScans} scans a month. Plus gives you {plusScans} and {discount} off live classes.",
+      "proSummary": "{price} a month · {proScans} scans a month and {discount} off live classes.",
+      "freeSummary": "{freeScans} scans a month. Pro gives you {proScans} and {discount} off live classes.",
       "renews": "Renews {date}.",
+      "ends": "Ends {date}. It won’t renew.",
+      "paymentFailed": "Your last payment didn’t go through, so you’re on Free. Update your card to get Pro back.",
+      "updateCard": "Update card",
       "scansThisMonth": "Scans this month",
       "usedOf": "{used} of {limit}",
       "scansReturn": "Scans come back on the 1st of each month.",
       "manage": "Manage plan",
-      "paymentsNotConnected": "Payments aren’t connected yet.",
-      "seePlus": "See Plus"
+      "seePro": "See Pro"
     },
     "errors": {
       "signInRequired": "Sign in required.",
@@ -637,10 +649,10 @@
       "whereTitle": "Where a {price} class goes",
       "cook": "The cook",
       "rasa": "Rasa (platform, captions, payments)",
-      "note": "Learners also pay a {fee} service fee ({amount}) at checkout. Plus members pay {discount} less; the cook’s share stays the same."
+      "note": "Learners also pay a {fee} service fee ({amount}) at checkout. Pro members pay {discount} less; the cook’s share stays the same."
     },
     "plans": {
-      "title": "Free to start, Plus when you cook a lot",
+      "title": "Free to start, Pro when you cook a lot",
       "intro": "Sign up for free to start scanning dishes.",
       "compare": "Compare plans"
     },
