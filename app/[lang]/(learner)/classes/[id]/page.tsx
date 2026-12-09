@@ -9,6 +9,7 @@ import { getLanguage } from "@/content/languages";
 import { formatDuration, formatPrice } from "@/lib/format";
 import { getMessages } from "@/lib/i18n/server";
 import { getLiveClass } from "@/lib/live-class";
+import { auth, entitlements } from "@/lib/services";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
@@ -41,6 +42,10 @@ async function ClassDetail({ params }: { params: Params }) {
       isLive = Boolean(data?.is_live);
     }
   }
+
+  const session = await auth.getSession();
+  const canJoin = session ? await entitlements.canJoin(session.userId, liveClass.id) : true;
+  const isPro = session?.plan === "pro";
 
   const spoken = getLanguage(liveClass.spokenLanguage);
 
@@ -111,17 +116,30 @@ async function ClassDetail({ params }: { params: Params }) {
       <aside className="fixed inset-x-0 bottom-[var(--tabbar-space)] z-20 bg-gradient-to-t from-sand via-sand/95 to-transparent px-gutter pt-4 pb-2 desk:static desk:z-auto desk:bg-none desk:p-0">
         <div className="desk:shadow-card desk:rounded-r2 desk:border desk:border-line desk:bg-card desk:p-5 desk:space-y-4">
           <div className="hidden desk:flex desk:items-baseline desk:justify-between">
-            <span className="text-h1 tabular-nums text-ink">{formatPrice(liveClass.priceUsd)}</span>
-            <span className="text-sm text-mute">per person</span>
+            <span className="text-h1 tabular-nums text-ink">
+              {isPro ? "Included with Pro" : formatPrice(liveClass.priceUsd)}
+            </span>
+            {!isPro ? <span className="text-sm text-mute">per person</span> : null}
           </div>
-          <Link
-            href={`/live/${liveClass.id}`}
-            className="inline-flex h-13 w-full items-center justify-center gap-2 rounded-btn bg-cinnamon px-6 text-base font-semibold text-on-dark hover:opacity-95"
-          >
-            {isLive ? "Join live class now" : "Join live class"}
-          </Link>
+          {canJoin ? (
+            <Link
+              href={`/live/${liveClass.id}`}
+              className="inline-flex h-13 w-full items-center justify-center gap-2 rounded-btn bg-cinnamon px-6 text-base font-semibold text-on-dark hover:opacity-95"
+            >
+              {isLive ? "Join live class now" : "Join live class"}
+            </Link>
+          ) : (
+            <Link
+              href="/plans"
+              className="inline-flex h-13 w-full items-center justify-center gap-2 rounded-btn bg-cinnamon px-6 text-base font-semibold text-on-dark hover:opacity-95"
+            >
+              Get Pro to join all classes
+            </Link>
+          )}
           <p className="hidden text-cap text-mute desk:block">
-            Watch live with real-time translated captions. Free cancellation 24 hours before start.
+            {canJoin
+              ? "Watch live with real-time translated captions."
+              : "Pro membership unlocks every live class, or book a single seat."}
           </p>
         </div>
       </aside>
