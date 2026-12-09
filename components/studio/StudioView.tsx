@@ -414,7 +414,10 @@ export function StudioView({
             ) : (
               <ul className="space-y-3">
                 {classes.map((cls) => {
-                  const canGoLive = cls.reviewStatus === "approved" || cls.isLive;
+                  const canGoLive =
+                    cls.reviewStatus === "published" ||
+                    cls.reviewStatus === "approved" ||
+                    cls.isLive;
                   return (
                     <li key={cls.id} className="rounded-r2 border border-line bg-sand p-4">
                       <div className="flex flex-wrap items-center justify-between gap-2">
