@@ -44,9 +44,9 @@ export async function scanDish(formData: FormData): Promise<ScanResponse> {
   }
 
   if (!quota) {
-    const plan = session.plan === "plus" ? "plus" : "free";
+    const plan = session.plan === "pro" ? "pro" : "free";
     return {
-      error: plan === "plus" ? t.plusUsed : t.freeUsed,
+      error: plan === "pro" ? t.proUsed : t.freeUsed,
       code: "plan-limit",
       quota: { remaining: 0, limit: SCANS_PER_MONTH[plan], tier: plan },
     };

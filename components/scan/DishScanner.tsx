@@ -331,8 +331,8 @@ export function DishScanner({ title, scan, quota: initialQuota }: DishScannerPro
 function QuotaLine({ quota }: { quota: ScanQuota }) {
   const t = useMessages().scan;
   const lang = useLang();
-  const forms = quota.tier === "free" ? t.freeLeft : t.plusLeft;
-  const template = plural(lang, quota.remaining, forms, { plusLimit: SCANS_PER_MONTH.plus });
+  const forms = quota.tier === "free" ? t.freeLeft : t.proLeft;
+  const template = plural(lang, quota.remaining, forms, { proLimit: SCANS_PER_MONTH.pro });
   return (
     <p className="mt-3 text-sm text-mute">
       {rich(template, {
@@ -341,7 +341,7 @@ function QuotaLine({ quota }: { quota: ScanQuota }) {
             {fill(t.countOf, { remaining: quota.remaining, limit: quota.limit })}
           </span>
         ),
-        plus: (c) => (
+        pro: (c) => (
           <Link href={PLANS_HREF} className={LINK}>
             {c}
           </Link>
@@ -358,13 +358,13 @@ function OutOfScans({ quota }: { quota: ScanQuota }) {
     quota.tier === "free"
       ? {
           title: fill(t.freeUsedTitle, { limit: quota.limit }),
-          body: fill(t.freeUsedBody, { plusLimit: SCANS_PER_MONTH.plus }),
+          body: fill(t.freeUsedBody, { proLimit: SCANS_PER_MONTH.pro }),
           href: PLANS_HREF,
-          action: t.seePlus,
+          action: t.seePro,
         }
       : {
-          title: fill(t.plusUsedTitle, { limit: quota.limit }),
-          body: t.plusUsedBody,
+          title: fill(t.proUsedTitle, { limit: quota.limit }),
+          body: t.proUsedBody,
           href: null,
           action: null,
         };

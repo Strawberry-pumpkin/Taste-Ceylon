@@ -5,13 +5,13 @@ import type { Session } from "./auth";
 import type { ScanQuota } from "./dish-recognizer";
 
 // Scanning calls a paid AI API, so it needs an account. Each account gets
-// SCANS_PER_MONTH[plan] scans each calendar month (Free 10, Plus 50), counted on the server.
+// SCANS_PER_MONTH[plan] scans each calendar month (Free 10, Pro 50), counted on the server.
 
 /** Without Supabase (local preview): counts in server memory, reset on restart. */
 const memory = new Map<string, number>();
 const thisMonth = () => new Date().toISOString().slice(0, 7);
 
-const asPlan = (value: unknown): Plan => (value === "plus" ? "plus" : "free");
+const asPlan = (value: unknown): Plan => (value === "pro" ? "pro" : "free");
 
 /** Scans a signed-in person has left this month, without using one. */
 export async function userScansLeft(session: Session): Promise<ScanQuota> {

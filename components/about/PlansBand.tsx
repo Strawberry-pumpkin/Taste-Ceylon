@@ -3,7 +3,7 @@ import { PlanCards } from "@/components/plans/PlanCards";
 import { getMessages } from "@/lib/i18n/server";
 import { SectionIntro } from "./SectionIntro";
 
-/** About: Free and Plus side by side, with a link to /plans. Static (no session). */
+/** About: Free and Pro side by side, with a link to /plans. Static (no session). */
 export async function PlansBand() {
   const t = (await getMessages()).about.plans;
   return (

@@ -27,7 +27,7 @@ function redirectWithCookies(source: NextResponse, url: URL): NextResponse {
  */
 function isPage(pathname: string): boolean {
   if (/\.[a-z0-9]+$/i.test(pathname)) return false;
-  return !["/auth", "/icons", "/apple-icon", "/manifest"].some((p) => matchesPrefix(pathname, p));
+  return !["/api", "/auth", "/icons", "/apple-icon", "/manifest"].some((p) => matchesPrefix(pathname, p));
 }
 
 /**

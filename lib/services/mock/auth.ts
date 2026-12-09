@@ -96,7 +96,7 @@ export const mockAuth: Auth = {
       captionLang: store.get(MOCK_LANG_COOKIE)?.value || base.captionLang,
       status: statusCookie === "suspended" ? "suspended" : "active",
       suspendedReason: store.get(MOCK_SUSPENDED_REASON_COOKIE)?.value ?? null,
-      plan: store.get(MOCK_PLAN_COOKIE)?.value === "plus" ? "plus" : "free",
+      plan: store.get(MOCK_PLAN_COOKIE)?.value === "pro" ? "pro" : "free",
       aal: aalCookie === "aal2" ? "aal2" : fromCookie ? "aal1" : base.aal,
     };
   },
