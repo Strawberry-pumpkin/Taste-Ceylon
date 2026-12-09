@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useMessages } from "@/lib/i18n/client";
 import { STUDIO_NAV_ITEMS, isActive } from "./nav-items";
 
 /** Pure view: `pathname={null}` renders no active link (used as the Suspense fallback). */
 export function StudioNavLinksView({ pathname }: { pathname: string | null }) {
+  const t = useMessages().nav;
   // The most specific match wins, so "/studio/new" does not also mark "Chef studio".
   const active = STUDIO_NAV_ITEMS.findLast((item) => isActive(item, pathname));
 
@@ -20,7 +22,7 @@ export function StudioNavLinksView({ pathname }: { pathname: string | null }) {
               item === active ? "bg-ink text-on-dark" : "text-mute hover:text-ink"
             }`}
           >
-            {item.label}
+            {t[item.label]}
           </Link>
         </li>
       ))}

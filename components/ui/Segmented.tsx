@@ -48,9 +48,13 @@ export function Segmented<T extends string>({
 
   function onKeyDown(e: KeyboardEvent, index: number) {
     const last = options.length - 1;
+    // In right-to-left languages the tabs run the other way, so the arrows swap.
+    const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
+    const forward = rtl ? "ArrowLeft" : "ArrowRight";
+    const backward = rtl ? "ArrowRight" : "ArrowLeft";
     const next =
-      e.key === "ArrowRight" ? (index === last ? 0 : index + 1)
-      : e.key === "ArrowLeft" ? (index === 0 ? last : index - 1)
+      e.key === forward ? (index === last ? 0 : index + 1)
+      : e.key === backward ? (index === 0 ? last : index - 1)
       : e.key === "Home" ? 0
       : e.key === "End" ? last
       : null;

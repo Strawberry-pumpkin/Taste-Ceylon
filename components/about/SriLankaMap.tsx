@@ -1,4 +1,5 @@
-// TODO(i18n): city names and the map label go through the i18n layer once it exists.
+import { fill } from "@/lib/i18n/format";
+import { getMessages } from "@/lib/i18n/server";
 
 /**
  * Simplified Sri Lanka coastline. Plotted from longitude/latitude with
@@ -42,21 +43,22 @@ const COASTLINE = [
 const COAST_PATH = `M${COASTLINE.map(([x, y]) => `${x} ${y}`).join(" L")} Z`;
 
 const CITIES = [
-  { name: "Jaffna", x: 41, y: 24 },
-  { name: "Kandy", x: 104, y: 261 },
-  { name: "Colombo", x: 25, y: 297 },
-  { name: "Galle", x: 62, y: 387 },
+  { name: "jaffna", x: 41, y: 24 },
+  { name: "kandy", x: 104, y: 261 },
+  { name: "colombo", x: 25, y: 297 },
+  { name: "galle", x: 62, y: 387 },
 ] as const;
 
 /**
  * White Sri Lanka outline with city pins. Labels show on desk only; on phones the
  * map is a faint backdrop. Size and position come from `className`.
  */
-export function SriLankaMap({ className }: { className?: string }) {
+export async function SriLankaMap({ className }: { className?: string }) {
+  const t = (await getMessages()).about;
   return (
     <figure
       role="img"
-      aria-label={`Map of Sri Lanka marking ${CITIES.map((c) => c.name).join(", ")}`}
+      aria-label={fill(t.mapLabel, { cities: CITIES.map((c) => t.cities[c.name]).join(", ") })}
       className={`pointer-events-none aspect-230/400 ${className ?? ""}`}
     >
       <svg
@@ -82,7 +84,7 @@ export function SriLankaMap({ className }: { className?: string }) {
           >
             <span className="absolute size-(--map-pin) -translate-1/2 rounded-full bg-amber outline-4 outline-amber/35" />
             <span className="absolute left-4 top-0 hidden -translate-y-1/2 whitespace-nowrap text-base font-semibold text-on-dark desk:block">
-              {city.name}
+              {t.cities[city.name]}
             </span>
           </li>
         ))}

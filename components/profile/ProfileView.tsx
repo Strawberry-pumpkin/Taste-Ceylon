@@ -4,13 +4,14 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { ChefHatIcon } from "@/components/layout/icons";
-import { PLAN_NAMES } from "@/components/plans/PlanCards";
 import { CAPTION_LANGUAGES } from "@/content/languages";
 import { RECIPES } from "@/content/recipes";
 import { signOutAction } from "@/lib/actions/auth";
 import { submitReportAction, updateProfileAction } from "@/lib/actions/profile";
 import { formatPrice } from "@/lib/format";
-import { PLUS_CLASS_DISCOUNT, PLUS_PRICE_USD, SCANS_PER_MONTH } from "@/lib/pricing";
+import { useLang, useMessages } from "@/lib/i18n/client";
+import { fill } from "@/lib/i18n/format";
+import { PRO_CLASS_DISCOUNT, PRO_PRICE_USD, SCANS_PER_MONTH } from "@/lib/pricing";
 import type { Session } from "@/lib/services/auth";
 import type { ScanQuota } from "@/lib/services/dish-recognizer";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
@@ -19,10 +20,12 @@ import { evaluatePassword, isPasswordValid } from "@/lib/supabase/password";
 
 type ProfileBooking = {
   id: string;
+  classId: string;
   classTitle: string;
   startsAt: string;
   status: string;
   amountCents: number;
+  isLive?: boolean;
 };
 
 type ProfileWarning = {
@@ -49,6 +52,9 @@ export function ProfileView({
   warnings,
   supabaseReady,
 }: ProfileViewProps) {
+  const messages = useMessages();
+  const t = messages.profile;
+  const lang = useLang();
   const router = useRouter();
   const [fullName, setFullName] = useState(session.name);
   const [city, setCity] = useState(session.city ?? "");
@@ -88,10 +94,10 @@ export function ProfileView({
     });
     setSaving(false);
     if (!res.ok) {
-      setError(res.error ?? "Could not save profile.");
+      setError(res.error ?? t.saveFailed);
       return;
     }
-    setNotice("Profile details saved.");
+    setNotice(t.saved);
     router.refresh();
   }
 
@@ -103,7 +109,7 @@ export function ProfileView({
 
     const supabase = createBrowserSupabaseClient();
     if (!supabase) {
-      setNotice("Preview mode: avatar uploads go to Supabase Storage (avatars/<id>.jpg) once connected.");
+      setNotice(t.avatarPreview);
       return;
     }
 
@@ -115,7 +121,7 @@ export function ProfileView({
 
     if (uploadErr) {
       setUploadingAvatar(false);
-      setError("Could not upload photo. Try a JPEG or PNG under 2 MB.");
+      setError(t.avatarFailed);
       return;
     }
 
@@ -128,7 +134,7 @@ export function ProfileView({
       avatarUrl: data.publicUrl,
     });
     setUploadingAvatar(false);
-    setNotice("Profile photo updated.");
+    setNotice(t.avatarUpdated);
     router.refresh();
   }
 
@@ -136,23 +142,23 @@ export function ProfileView({
     e.preventDefault();
     setPwMsg(null);
     if (!isPasswordValid(newPassword)) {
-      setPwMsg("Choose a password that meets all three rules.");
+      setPwMsg(t.passwordRulesUnmet);
       return;
     }
     const supabase = createBrowserSupabaseClient();
     if (!supabase) {
-      setPwMsg("Preview mode: password updates run against Supabase Auth once connected.");
+      setPwMsg(t.passwordPreview);
       return;
     }
     setPwBusy(true);
     const { error: pwErr } = await supabase.auth.updateUser({ password: newPassword });
     setPwBusy(false);
     if (pwErr) {
-      setPwMsg(friendlyAuthError(pwErr.message));
+      setPwMsg(friendlyAuthError(pwErr.message, messages.authErrors));
       return;
     }
     setNewPassword("");
-    setPwMsg("Password updated.");
+    setPwMsg(t.passwordUpdated);
   }
 
   async function handleReportSubmit(e: FormEvent<HTMLFormElement>) {
@@ -163,9 +169,9 @@ export function ProfileView({
     setReportBusy(false);
     if (res.ok) {
       setReportText("");
-      setNotice("Report sent to Rasa moderators.");
+      setNotice(t.reportSent);
     } else {
-      setError(res.error ?? "Could not send report.");
+      setError(res.error ?? t.reportFailed);
     }
   }
 
@@ -189,13 +195,13 @@ export function ProfileView({
             )}
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="truncate text-h1 text-ink">{fullName || "Your profile"}</h1>
-                <span className="inline-flex h-7 items-center rounded-tag bg-chip px-2.5 text-cap font-semibold capitalize text-ink">
-                  {session.role}
+                <h1 className="truncate text-h1 text-ink">{fullName || t.fallbackTitle}</h1>
+                <span className="inline-flex h-7 items-center rounded-tag bg-chip px-2.5 text-cap font-semibold text-ink">
+                  {t.roles[session.role as keyof typeof t.roles] ?? session.role}
                 </span>
               </div>
               <p className="truncate text-sm text-mute">
-                {session.email ?? "Signed in"}
+                {session.email ?? t.signedIn}
                 {city ? ` · ${city}` : ""}
               </p>
             </div>
@@ -208,11 +214,11 @@ export function ProfileView({
                 className="inline-flex h-11 items-center gap-2 rounded-btn bg-leaf px-4 text-sm font-semibold text-on-dark hover:bg-leaf-deep"
               >
                 <ChefHatIcon className="size-4" />
-                Open Chef studio
+                {t.openStudio}
               </Link>
             ) : null}
             <label className="inline-flex h-11 cursor-pointer items-center rounded-btn border border-line bg-sand px-4 text-sm font-semibold text-ink hover:bg-chip">
-              {uploadingAvatar ? "Uploading…" : "Change photo"}
+              {uploadingAvatar ? t.uploading : t.changePhoto}
               <input
                 type="file"
                 accept="image/jpeg,image/png,image/webp"
@@ -270,11 +276,11 @@ export function ProfileView({
       <div className="grid gap-6 desk:grid-cols-2 desk:items-start">
         {/* Profile details & caption settings */}
         <section className="shadow-card rounded-r2 border border-line bg-card p-5">
-          <h2 className="text-h2 text-ink">Details &amp; settings</h2>
+          <h2 className="text-h2 text-ink">{t.detailsSettings}</h2>
           <form onSubmit={handleSaveProfile} className="mt-4 space-y-4">
             <div>
               <label htmlFor="profile-name" className="block text-sm font-semibold text-ink">
-                Full name
+                {t.fullName}
               </label>
               <input
                 id="profile-name"
@@ -288,21 +294,21 @@ export function ProfileView({
 
             <div>
               <label htmlFor="profile-city" className="block text-sm font-semibold text-ink">
-                City
+                {t.city}
               </label>
               <input
                 id="profile-city"
                 type="text"
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
-                placeholder="Colombo"
+                placeholder={t.cityPlaceholder}
                 className="mt-1.5 h-13 w-full rounded-r1 border border-line bg-sand px-4 text-base text-ink placeholder:text-mute"
               />
             </div>
 
             <div>
               <label htmlFor="profile-lang" className="block text-sm font-semibold text-ink">
-                Live caption language
+                {t.captionLanguage}
               </label>
               <select
                 id="profile-lang"
@@ -320,7 +326,7 @@ export function ProfileView({
 
             {session.email ? (
               <div>
-                <span className="block text-sm font-semibold text-ink">Email</span>
+                <span className="block text-sm font-semibold text-ink">{t.email}</span>
                 <p className="mt-1 text-base text-mute">{session.email}</p>
               </div>
             ) : null}
@@ -330,24 +336,24 @@ export function ProfileView({
               disabled={saving}
               className="inline-flex h-12 w-full items-center justify-center rounded-btn bg-leaf px-5 text-base font-semibold text-on-dark hover:bg-leaf-deep disabled:opacity-60"
             >
-              {saving ? "Saving…" : "Save changes"}
+              {saving ? t.saving : t.saveChanges}
             </button>
           </form>
 
           <form onSubmit={handleChangePassword} className="mt-6 border-t border-line pt-5 space-y-3">
-            <h3 className="text-base font-semibold text-ink">Change password</h3>
+            <h3 className="text-base font-semibold text-ink">{t.changePassword}</h3>
             <input
               type="password"
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
-              placeholder="New password"
-              aria-label="New password"
+              placeholder={t.newPassword}
+              aria-label={t.newPassword}
               className="h-13 w-full rounded-r1 border border-line bg-sand px-4 text-base text-ink placeholder:text-mute"
             />
             {newPassword ? (
               <p className="text-cap text-mute">
                 {evaluatePassword(newPassword)
-                  .map((r) => `${r.met ? "✓" : "○"} ${r.label}`)
+                  .map((r) => `${r.met ? "✓" : "○"} ${messages.passwordRules[r.id]}`)
                   .join(" · ")}
               </p>
             ) : null}
@@ -357,7 +363,7 @@ export function ProfileView({
               disabled={pwBusy}
               className="inline-flex h-11 items-center rounded-btn border border-line bg-card px-4 text-sm font-semibold text-ink hover:bg-chip disabled:opacity-60"
             >
-              {pwBusy ? "Updating…" : "Update password"}
+              {pwBusy ? t.updating : t.updatePassword}
             </button>
           </form>
 
@@ -371,7 +377,7 @@ export function ProfileView({
               type="submit"
               className="inline-flex h-11 w-full items-center justify-center rounded-btn border border-line bg-sand px-4 text-sm font-semibold text-ink hover:bg-chip"
             >
-              Sign out
+              {t.signOut}
             </button>
           </form>
         </section>
@@ -382,27 +388,43 @@ export function ProfileView({
 
           <section id="my-classes" className="shadow-card rounded-r2 border border-line bg-card p-5">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-h2 text-ink">My classes</h2>
+              <h2 className="text-h2 text-ink">{t.myClasses}</h2>
               <Link href="/classes" className="text-sm font-semibold text-leaf underline underline-offset-2">
-                Browse classes
+                {t.browseClasses}
               </Link>
             </div>
             {bookings.length === 0 ? (
-              <p className="mt-3 text-sm text-mute">No booked classes yet.</p>
+              <p className="mt-3 text-sm text-mute">{t.noBookings}</p>
             ) : (
               <ul className="mt-3 space-y-2.5">
                 {bookings.map((b) => (
                   <li key={b.id} className="rounded-r1 border border-line bg-sand p-3.5">
-                    <p className="text-base font-semibold text-ink">{b.classTitle}</p>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="text-base font-semibold text-ink">{b.classTitle}</p>
+                      {b.isLive ? (
+                        <span className="inline-flex h-6 items-center gap-1.5 rounded-badge bg-alert px-2 text-cap font-semibold text-on-dark">
+                          <span aria-hidden="true" className="size-1.5 rounded-full bg-on-dark" />
+                          LIVE
+                        </span>
+                      ) : null}
+                    </div>
                     <p className="mt-0.5 text-sm text-mute">
-                      {new Date(b.startsAt).toLocaleString("en-US", {
+                      {new Date(b.startsAt).toLocaleString(lang, {
                         month: "short",
                         day: "numeric",
                         hour: "2-digit",
                         minute: "2-digit",
                       })}{" "}
-                      · <span className="capitalize">{b.status}</span>
+                      · <span>{t.statuses[b.status as keyof typeof t.statuses] ?? b.status}</span>
                     </p>
+                    <div className="mt-3">
+                      <Link
+                        href={`/live/${b.classId}`}
+                        className="inline-flex h-11 items-center justify-center rounded-btn bg-cinnamon px-4 text-sm font-semibold text-on-dark hover:opacity-95"
+                      >
+                        {b.isLive ? "Join live class now" : "Join live class"}
+                      </Link>
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -411,13 +433,13 @@ export function ProfileView({
 
           <section className="shadow-card rounded-r2 border border-line bg-card p-5">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-h2 text-ink">Saved recipes</h2>
+              <h2 className="text-h2 text-ink">{t.savedRecipes}</h2>
               <Link href="/recipes" className="text-sm font-semibold text-leaf underline underline-offset-2">
-                All recipes
+                {t.allRecipes}
               </Link>
             </div>
             {savedList.length === 0 ? (
-              <p className="mt-3 text-sm text-mute">Tap the heart on any recipe to save it here.</p>
+              <p className="mt-3 text-sm text-mute">{t.noSaved}</p>
             ) : (
               <ul className="mt-3 space-y-2">
                 {savedList.map((recipe) => (
@@ -436,17 +458,17 @@ export function ProfileView({
           </section>
 
           <section className="shadow-card rounded-r2 border border-line bg-card p-5 space-y-4">
-            <h2 className="text-h2 text-ink">Help &amp; policies</h2>
+            <h2 className="text-h2 text-ink">{t.helpPolicies}</h2>
             <form onSubmit={handleReportSubmit} className="space-y-2.5">
               <label htmlFor="report-problem" className="block text-sm font-semibold text-ink">
-                Report a problem
+                {t.reportProblem}
               </label>
               <textarea
                 id="report-problem"
                 rows={2}
                 value={reportText}
                 onChange={(e) => setReportText(e.target.value)}
-                placeholder="Tell our moderation team if something went wrong in a class…"
+                placeholder={t.reportPlaceholder}
                 className="w-full rounded-r1 border border-line bg-sand p-3 text-base text-ink placeholder:text-mute"
               />
               <button
@@ -454,24 +476,24 @@ export function ProfileView({
                 disabled={reportBusy || !reportText.trim()}
                 className="inline-flex h-11 items-center rounded-btn border border-line bg-card px-4 text-sm font-semibold text-ink hover:bg-chip disabled:opacity-60"
               >
-                {reportBusy ? "Sending…" : "Send report"}
+                {reportBusy ? t.sending : t.sendReport}
               </button>
             </form>
 
             <div className="flex flex-wrap gap-3 border-t border-line pt-3 text-sm">
               <Link href="/legal/refunds" className="font-semibold text-leaf underline underline-offset-2">
-                Refund policy
+                {t.refundPolicy}
               </Link>
               <Link href="/legal/privacy" className="font-semibold text-leaf underline underline-offset-2">
-                Privacy
+                {t.privacy}
               </Link>
               <Link href="/staff/login" className="font-semibold text-mute underline underline-offset-2 hover:text-ink">
-                Staff sign-in
+                {t.staffSignIn}
               </Link>
             </div>
 
             {!supabaseReady ? (
-              <p className="text-cap text-mute">Preview mode active (local cookies).</p>
+              <p className="text-cap text-mute">{t.previewMode}</p>
             ) : null}
           </section>
         </div>
@@ -482,12 +504,17 @@ export function ProfileView({
 
 /** "Your plan": plan name, renewal, scans used this month, and the next step. */
 function PlanSection({ session, scanQuota }: { session: Session; scanQuota: ScanQuota | null }) {
+  const messages = useMessages();
+  const t = messages.profile.plan;
+  const lang = useLang();
   const plan = session.plan ?? "free";
+  // A renewal failed: Pro ended straight away, and updating the card brings it back.
+  const paymentFailed = plan === "free" && session.planStatus === "on_hold";
   const limit = scanQuota?.limit ?? SCANS_PER_MONTH[plan];
   const used = scanQuota ? Math.max(0, limit - scanQuota.remaining) : null;
-  const discount = `${Math.round(PLUS_CLASS_DISCOUNT * 100)}%`;
+  const discount = new Intl.NumberFormat(lang, { style: "percent" }).format(PRO_CLASS_DISCOUNT);
   const renews = session.planRenewsAt
-    ? new Date(session.planRenewsAt).toLocaleDateString("en-US", {
+    ? new Date(session.planRenewsAt).toLocaleDateString(lang, {
         month: "short",
         day: "numeric",
         year: "numeric",
@@ -502,27 +529,35 @@ function PlanSection({ session, scanQuota }: { session: Session; scanQuota: Scan
     >
       <div className="flex items-center justify-between gap-2">
         <h2 id="plan-title" className="text-h2 text-ink">
-          Your plan
+          {t.title}
         </h2>
         <span className="inline-flex h-7 items-center rounded-tag bg-chip px-2.5 text-cap font-semibold text-ink">
-          {PLAN_NAMES[plan]}
+          {messages.plans.names[plan]}
         </span>
       </div>
 
       <p className="mt-2 text-sm text-mute">
-        {plan === "plus"
-          ? `${formatPrice(PLUS_PRICE_USD)} a month · ${SCANS_PER_MONTH.plus} scans a month and ${discount} off live classes.`
-          : `${SCANS_PER_MONTH.free} scans a month. Plus gives you ${SCANS_PER_MONTH.plus} and ${discount} off live classes.`}
-        {plan === "plus" && renews ? ` Renews ${renews}.` : ""}
+        {fill(plan === "pro" ? t.proSummary : t.freeSummary, {
+          price: formatPrice(PRO_PRICE_USD),
+          freeScans: SCANS_PER_MONTH.free,
+          proScans: SCANS_PER_MONTH.pro,
+          discount,
+        })}
+        {plan === "pro" && renews
+          ? ` ${fill(session.planCancelAtPeriodEnd ? t.ends : t.renews, { date: renews })}`
+          : ""}
       </p>
+      {paymentFailed ? (
+        <p role="status" className="mt-2 text-sm text-alert">
+          {t.paymentFailed}
+        </p>
+      ) : null}
 
       {used !== null ? (
         <div className="mt-4">
           <p className="flex justify-between gap-4 text-sm text-ink">
-            <span>Scans this month</span>
-            <span className="tabular-nums">
-              {used} of {limit}
-            </span>
+            <span>{t.scansThisMonth}</span>
+            <span className="tabular-nums">{fill(t.usedOf, { used, limit })}</span>
           </p>
           {/* The figures above carry the value; the bar is decoration. */}
           <div aria-hidden="true" className="mt-2 h-1.5 overflow-hidden rounded-full bg-chip">
@@ -531,29 +566,27 @@ function PlanSection({ session, scanQuota }: { session: Session; scanQuota: Scan
               style={{ width: `${Math.min(100, (used / limit) * 100)}%` }}
             />
           </div>
-          <p className="mt-2 text-cap text-mute">Scans come back on the 1st of each month.</p>
+          <p className="mt-2 text-cap text-mute">{t.scansReturn}</p>
         </div>
       ) : null}
 
       <div className="mt-4">
-        {plan === "plus" ? (
-          <>
-            {/* TODO(payments): open the provider's billing portal (change card, cancel). */}
+        {plan === "pro" || paymentFailed ? (
+          // Dodo's billing page: change card (which also brings back an on-hold plan), invoices, cancel.
+          <form method="post" action="/api/billing/portal">
             <button
-              type="button"
-              disabled
-              className="inline-flex h-11 items-center rounded-btn border border-line bg-card px-4 text-sm font-semibold text-ink disabled:opacity-60"
+              type="submit"
+              className="inline-flex h-11 items-center rounded-btn border border-line bg-card px-4 text-sm font-semibold text-ink hover:bg-chip"
             >
-              Manage plan
+              {paymentFailed ? t.updateCard : t.manage}
             </button>
-            <p className="mt-2 text-cap text-mute">Payments aren&rsquo;t connected yet.</p>
-          </>
-        ) : (
+          </form>
+        ) : session.role !== "learner" ? null : (
           <Link
             href="/plans"
             className="inline-flex h-11 items-center rounded-btn bg-leaf px-4 text-sm font-semibold text-on-dark hover:bg-leaf-deep"
           >
-            See Plus
+            {t.seePro}
           </Link>
         )}
       </div>

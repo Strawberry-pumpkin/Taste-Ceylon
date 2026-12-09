@@ -1,0 +1,684 @@
+{
+  "meta": {
+    "description": "斯里兰卡美食：食谱、菜品扫描，以及由斯里兰卡厨师用你的语言授课的直播课程。"
+  },
+  "common": {
+    "homeLabel": "Rasa 首页",
+    "back": "返回",
+    "close": "关闭",
+    "opensInNewTab": "（在新标签页中打开）",
+    "logIn": "登录",
+    "signOut": "退出登录"
+  },
+  "nav": {
+    "main": "主菜单",
+    "home": "首页",
+    "recipes": "食谱",
+    "liveClasses": "直播课程",
+    "myClasses": "我的课程",
+    "about": "关于我们",
+    "scan": "扫描",
+    "classes": "课程",
+    "profile": "个人资料",
+    "chefStudio": "厨师工作室",
+    "newClass": "新课程",
+    "teachOnRasa": "在 Rasa 授课",
+    "scanADish": "扫描菜品",
+    "yourProfile": "{name} 的个人资料"
+  },
+  "language": {
+    "current": "语言：{name}",
+    "choose": "选择语言",
+    "title": "语言",
+    "captionLanguage": "字幕语言",
+    "captionCurrent": "字幕语言：{name}",
+    "captionDescription": "厨师说的话会由 AI 实时翻译成这种语言。",
+    "search": "搜索语言",
+    "noMatch": "没有与“{query}”匹配的语言。"
+  },
+  "footer": {
+    "tagline": "斯里兰卡美食：食谱、菜品扫描，以及由斯里兰卡厨师用你的语言授课的直播课程。",
+    "explore": "探索",
+    "company": "公司",
+    "legal": "法律信息",
+    "contact": "联系我们",
+    "recipes": "食谱",
+    "liveClasses": "直播课程",
+    "scanADish": "扫描菜品",
+    "teachOnRasa": "在 Rasa 授课",
+    "aboutRasa": "关于 Rasa",
+    "helpFaq": "帮助与常见问题",
+    "staffSignIn": "员工登录",
+    "privacy": "隐私政策",
+    "terms": "服务条款",
+    "refunds": "退款与取消",
+    "cookies": "Cookie 政策",
+    "address": "斯里兰卡科伦坡 03 区",
+    "hours": "周一至周六 9:00–18:00（斯里兰卡时间）",
+    "rights": "© {year} Rasa。保留所有权利。",
+    "pricesInUsd": "价格以美元计",
+    "sampleContact": "示例联系方式"
+  },
+  "homeMenu": {
+    "menu": "菜单",
+    "aboutTitle": "关于 Rasa",
+    "aboutBody": "我们的故事和课程的运作方式",
+    "teachTitle": "在 Rasa 授课",
+    "teachBody": "用你自己的语言开设付费课程",
+    "helpTitle": "帮助与联系",
+    "helpBody": "常见问题、电子邮件、电话和 WhatsApp",
+    "profileTitle": "个人资料",
+    "profileBody": "课程、收藏的食谱、设置",
+    "installTitle": "安装应用",
+    "installBody": "将 Rasa 添加到主屏幕",
+    "legal": "法律信息",
+    "installSheetTitle": "安装 Rasa",
+    "installStep1": "点按浏览器工具栏中的 <share/> 分享",
+    "installStep2": "选择<b>添加到主屏幕</b>。你可能需要先点按<b>查看更多</b>。",
+    "installStep3": "保持<b>作为网页应用打开</b>为开启状态，然后点按<b>添加</b>",
+    "installAfter": "之后 Rasa 会从主屏幕全屏打开，访问过的页面也能离线使用。"
+  },
+  "notFound": {
+    "title": "找不到页面",
+    "goHome": "返回首页"
+  },
+  "offline": {
+    "title": "你已离线",
+    "body": "请检查网络连接后重试。之前打开过的页面仍可离线使用。",
+    "tryAgain": "重试",
+    "goHome": "前往首页"
+  },
+  "home": {
+    "heroAlt": "深色石板桌上摆着米饭咖喱、鸡蛋 hopper、豆子咖喱和椰丝参巴",
+    "title": "今天做点什么？",
+    "intro": "来自全岛各地的食谱、能从照片认出任何菜品的扫描功能，以及斯里兰卡厨师用你的语言授课的直播课程。",
+    "search": "搜索菜品或食材",
+    "identifyTitle": "识别菜品",
+    "identifyBody": "拍下任意一盘菜，就能知道它是什么、有哪些食材以及怎么做。",
+    "scanADish": "扫描菜品",
+    "greeting": "Ayubowan（你好），",
+    "welcome": "欢迎来到 Rasa，{name}",
+    "viewProfile": "查看个人资料",
+    "popularDishes": "热门菜品",
+    "classesThisWeek": "本周直播课程",
+    "seeAll": "查看全部",
+    "seeAllRecipes": "食谱",
+    "seeAllClasses": "直播课程"
+  },
+  "cards": {
+    "time": "时间：",
+    "spice": "辣度：",
+    "rated": "评分 {rating}（满分 5 分）",
+    "length": "时长：",
+    "nextSession": "下一节：",
+    "price": "价格："
+  },
+  "spice": {
+    "levels": [
+      "微辣",
+      "中辣",
+      "辣",
+      "特辣"
+    ]
+  },
+  "recipes": {
+    "metaTitle": "食谱",
+    "metaDescription": "斯里兰卡食谱：米饭咖喱、hopper、参巴、街头小吃和甜点。",
+    "title": "食谱",
+    "count": {
+      "other": "{count} 道菜"
+    },
+    "search": "搜索菜品或食材",
+    "filter": "筛选食谱",
+    "all": "全部",
+    "saved": "已收藏",
+    "scanned": "已扫描",
+    "categories": {
+      "rice": "米饭",
+      "curries": "咖喱",
+      "hoppers": "Hopper",
+      "street-food": "街头小吃",
+      "sambols": "参巴",
+      "sweets": "甜点"
+    },
+    "allRecipes": "全部食谱",
+    "removed": "已移除 {name}",
+    "removeFailed": "无法移除 {name}，请重试。",
+    "undo": "撤销",
+    "noSavedTitle": "还没有收藏的食谱",
+    "noSavedBody": "点按菜品上的爱心即可收藏到这里。",
+    "noMatchTitle": "没有匹配的菜品",
+    "noMatchBody": "换一道菜或一种食材试试。",
+    "showAll": "显示全部食谱",
+    "save": "收藏 {name}",
+    "unsave": "取消收藏 {name}",
+    "scannedTitle": "扫描过的菜品",
+    "loading": "加载中",
+    "scannedEmpty": "你扫描的菜品会在这里保留 30 天",
+    "scannedKept": "你扫描的每道菜都保存在这里",
+    "scanCount": {
+      "other": "{count} 次扫描"
+    },
+    "seeAll": "查看全部",
+    "seeAllScanned": "扫描过的菜品",
+    "scannedNoMatch": "没有与“{query}”匹配的扫描菜品。",
+    "scanADish": "扫描菜品",
+    "yourPhotoOf": "你拍的 {name} 照片",
+    "removeScan": "从扫描过的菜品中移除 {name}",
+    "remove": "移除"
+  },
+  "recipe": {
+    "tabsLabel": "食谱",
+    "ingredients": "食材",
+    "method": "做法",
+    "classes": "课程",
+    "classCount": {
+      "other": "{count} 节课程"
+    },
+    "servings": "份数",
+    "servingsLabel": "份数",
+    "fewerServings": "减少份数",
+    "moreServings": "增加份数",
+    "gathered": "已备齐 {done}/{total}",
+    "serves": "{count} 人份",
+    "dietAllergens": "饮食与过敏原",
+    "learnLive": "跟厨师直播学做",
+    "findClass": "查找直播课程",
+    "loading": "正在加载食谱",
+    "noClassesTitle": "暂时还没有{dish}的直播课程",
+    "noClassesBody": "厨师每周都会新增课程。看看现在有哪些。",
+    "seeAllClasses": "查看全部直播课程",
+    "classesIntro": "跟着斯里兰卡厨师做{dish}，并以你的语言显示实时字幕。",
+    "step": "第 {number} 步：标记为已完成",
+    "stepDone": "第 {number} 步，已完成：标记为未完成",
+    "startTimer": "开始 {minutes} 分钟计时",
+    "timesUp": "时间到",
+    "reset": "重置",
+    "pause": "暂停",
+    "resume": "继续",
+    "stepTimer": "第 {number} 步计时，",
+    "timerFinished": "第 {number} 步计时结束"
+  },
+  "scan": {
+    "title": "扫描菜品",
+    "newScan": "重新扫描",
+    "yourPhoto": "你的菜品照片",
+    "pointAtPlate": "对准一盘菜",
+    "goodLight": "光线充足并拍下整盘菜效果最好",
+    "scanning": "正在扫描…",
+    "takePhoto": "拍照",
+    "upload": "上传",
+    "noPhoto": "手边没有照片？试试这些",
+    "samples": {
+      "rice": "米饭咖喱",
+      "fishAmbul": "酸鱼咖喱（ambul thiyal）",
+      "dhal": "豆子咖喱",
+      "stringHoppers": "米线饼（string hopper）"
+    },
+    "scanSample": "扫描示例照片：{dish}",
+    "scanningYourPhoto": "正在扫描你的照片",
+    "found": "识别为 {name}",
+    "tryAgain": "重试",
+    "hint": "Rasa 的模型能识别斯里兰卡菜品及其地方做法，并列出可能的食材和过敏原。",
+    "freeLeft": {
+      "other": "本月还剩 <count/> 次免费扫描。<pro>Pro</pro> 每月可用 {proLimit} 次。"
+    },
+    "proLeft": {
+      "other": "本月还剩 <count/> 次 Pro 扫描。"
+    },
+    "countOf": "{remaining}/{limit}",
+    "freeUsedTitle": "本月的 {limit} 次免费扫描已用完",
+    "freeUsedBody": "Pro 每月提供 {proLimit} 次扫描，直播课程还能打折。免费扫描次数每月 1 日恢复。",
+    "seePro": "了解 Pro",
+    "proUsedTitle": "本月的 {limit} 次 Pro 扫描已用完",
+    "proUsedBody": "扫描次数将于下月 1 日恢复。",
+    "looksLike": "看起来像",
+    "match": "匹配度",
+    "whatsInIt": "主要食材",
+    "allergensAndSpice": "过敏原与辣度",
+    "contains": "含有{allergen}",
+    "noAllergens": "未发现常见过敏原",
+    "spiceLevel": "辣度：",
+    "couldAlsoBe": "也可能是",
+    "aiWarning": "AI 结果可能有误。食用前请确认过敏原。",
+    "errors": {
+      "notConnected": "扫描功能尚未接通。",
+      "generic": "出了点问题。请检查网络连接后重试。",
+      "unreadable": "无法读取这张照片。请使用 JPEG 或 PNG。",
+      "sample": "无法加载这个示例。",
+      "choosePhoto": "请选择一张照片。",
+      "fileType": "不支持该文件类型。请使用 JPEG 或 PNG。",
+      "tooLarge": "照片太大了。请换一张小一点的。",
+      "signIn": "请登录后再扫描菜品。",
+      "suspended": "你的账户已被暂停，扫描功能已关闭。",
+      "unavailable": "扫描功能暂时无法使用。请稍后再试。",
+      "proUsed": "本月的 Pro 扫描次数已用完，将于 1 日恢复。",
+      "freeUsed": "本月的免费扫描次数已用完。升级到 Pro 可获得更多次数。",
+      "notRecognised": "无法识别菜品。请在光线充足的地方拍一盘菜再试。"
+    }
+  },
+  "plans": {
+    "title": "方案",
+    "intro": "扫描需要一个免费账户。",
+    "names": {
+      "free": "免费版",
+      "pro": "Pro"
+    },
+    "perMonth": "每月 {price}",
+    "yourPlan": "你的方案",
+    "scansPerMonth": "每月 {count} 次菜品扫描",
+    "everyRecipe": "全部食谱，附步骤计时器",
+    "fullPrice": "按原价预订直播课程",
+    "discount": "每节直播课程享 {percent} 折扣",
+    "upgrade": "升级到 Pro",
+    "paymentsNotConnected": "支付功能尚未接通。",
+    "signInToUpgrade": "登录后升级",
+    "learnersOnly": "Pro 仅适用于学员账户。",
+    "manage": "管理订阅",
+    "status": {
+      "welcome": "欢迎使用 Pro。额外的扫描次数和课程折扣已可使用。",
+      "confirming": "正在确认你的付款，可能需要一分钟。请刷新页面查看。",
+      "alreadyPro": "你已经是 Pro 用户。",
+      "checkoutError": "无法开始付款，请重试。",
+      "billingError": "无法打开你的账单页面，请重试。",
+      "noSubscription": "此账户还没有可管理的订阅。"
+    }
+  },
+  "pages": {
+    "liveClasses": "直播课程",
+    "class": "课程",
+    "checkout": "结账",
+    "bookingConfirmed": "预订成功"
+  },
+  "authErrors": {
+    "generic": "出了点问题，请重试。",
+    "credentials": "邮箱或密码错误。请检查填写的信息，或重置密码。",
+    "notConfirmed": "请先用我们发给你的 6 位验证码确认邮箱。",
+    "exists": "该邮箱已注册账户。请直接登录。",
+    "expired": "该验证码已过期。请重新获取 6 位验证码。",
+    "codeMismatch": "验证码不正确。请核对 6 位数字后重试。",
+    "totpMismatch": "6 位身份验证码不正确。请等待下一个验证码后重试。",
+    "rateLimit": "尝试次数过多。请等一分钟后重试。",
+    "weakPassword": "请设置一个符合下方三条规则的更强密码。",
+    "network": "无法连接服务器。请检查网络连接后重试。",
+    "fallback": "这一步没能完成。请检查填写的信息后重试。"
+  },
+  "passwordRules": {
+    "length": "至少 8 个字符",
+    "number": "包含数字",
+    "mixed": "包含大小写字母或符号"
+  },
+  "profile": {
+    "fallbackTitle": "个人资料",
+    "signedIn": "已登录",
+    "roles": {
+      "learner": "学员",
+      "cook": "厨师",
+      "moderator": "审核员",
+      "support": "客服",
+      "admin": "管理员"
+    },
+    "openStudio": "打开厨师工作室",
+    "uploading": "正在上传…",
+    "changePhoto": "更换照片",
+    "detailsSettings": "资料与设置",
+    "fullName": "姓名",
+    "city": "城市",
+    "cityPlaceholder": "科伦坡",
+    "captionLanguage": "直播字幕语言",
+    "email": "邮箱",
+    "saving": "正在保存…",
+    "saveChanges": "保存更改",
+    "changePassword": "修改密码",
+    "newPassword": "新密码",
+    "updating": "正在更新…",
+    "updatePassword": "更新密码",
+    "signOut": "退出登录",
+    "myClasses": "我的课程",
+    "browseClasses": "浏览课程",
+    "noBookings": "还没有预订课程。",
+    "liveClass": "直播课程",
+    "statuses": {
+      "paid": "已支付",
+      "pending": "待处理",
+      "cancelled": "已取消",
+      "refunded": "已退款",
+      "confirmed": "已确认"
+    },
+    "savedRecipes": "收藏的食谱",
+    "allRecipes": "全部食谱",
+    "noSaved": "点按任意食谱上的爱心即可收藏到这里。",
+    "helpPolicies": "帮助与政策",
+    "reportProblem": "报告问题",
+    "reportPlaceholder": "如果课程中出现问题，请告诉我们的审核团队…",
+    "sending": "正在发送…",
+    "sendReport": "发送报告",
+    "refundPolicy": "退款政策",
+    "privacy": "隐私",
+    "staffSignIn": "员工登录",
+    "previewMode": "预览模式已开启（本地 Cookie）。",
+    "saved": "个人资料已保存。",
+    "saveFailed": "无法保存个人资料。",
+    "avatarPreview": "预览模式：接通后，头像将上传到 Supabase Storage（avatars/<id>.jpg）。",
+    "avatarFailed": "无法上传照片。请使用小于 2 MB 的 JPEG 或 PNG。",
+    "avatarUpdated": "头像已更新。",
+    "passwordRulesUnmet": "请设置符合全部三条规则的密码。",
+    "passwordPreview": "预览模式：接通后，密码修改将通过 Supabase Auth 进行。",
+    "passwordUpdated": "密码已更新。",
+    "reportSent": "报告已发送给 Rasa 审核员。",
+    "reportFailed": "无法发送报告。",
+    "plan": {
+      "title": "你的方案",
+      "proSummary": "每月 {price} · 每月 {proScans} 次扫描，直播课程享 {discount} 折扣。",
+      "freeSummary": "每月 {freeScans} 次扫描。Pro 每月 {proScans} 次，直播课程享 {discount} 折扣。",
+      "renews": "将于 {date} 续订。",
+      "ends": "将于 {date} 结束，不会续订。",
+      "paymentFailed": "你最近一次付款未成功，因此已转为免费版。更新银行卡即可恢复 Pro。",
+      "updateCard": "更新银行卡",
+      "scansThisMonth": "本月扫描次数",
+      "usedOf": "{used}/{limit}",
+      "scansReturn": "扫描次数每月 1 日恢复。",
+      "manage": "管理方案",
+      "seePro": "了解 Pro"
+    },
+    "errors": {
+      "signInRequired": "需要登录。",
+      "nameEmpty": "姓名不能为空。",
+      "unavailable": "服务暂不可用。请稍后再试。",
+      "saveFailed": "无法保存个人资料的更改。",
+      "describeProblem": "请先描述问题。",
+      "reportFailed": "无法发送报告。"
+    }
+  },
+  "auth": {
+    "frame": {
+      "photoAlt": "深色石板上摆满的斯里兰卡米饭咖喱",
+      "caption": "和斯里兰卡的家庭厨师一起做菜，实时翻译成你的语言。",
+      "back": "返回 Rasa",
+      "facts": "12 种语言的实时字幕 · 厨师获得 85%"
+    },
+    "login": {
+      "title": "欢迎回来",
+      "subtitle": "登录后即可预订直播课程、收藏食谱或打开厨师工作室。",
+      "photoAlt": "配参巴的斯里兰卡米饭咖喱",
+      "callbackFailed": "无法完成登录，请重试。",
+      "enterEmailPassword": "请输入邮箱和密码。",
+      "failed": "无法登录。",
+      "previewTitle": "本地预览模式",
+      "previewBody": "尚未设置 Supabase 环境密钥。请在下方选择一个角色，或提交任意邮箱，即可预览登录后的体验。",
+      "learner": "学员",
+      "cook": "厨师",
+      "orEmail": "或使用邮箱",
+      "email": "邮箱地址",
+      "emailPlaceholder": "you@example.com",
+      "password": "密码",
+      "forgot": "忘记密码？",
+      "passwordPlaceholder": "输入密码",
+      "show": "显示",
+      "hide": "隐藏",
+      "loggingIn": "正在登录…",
+      "logIn": "登录",
+      "newToRasa": "第一次使用 Rasa？",
+      "createAccount": "创建账户",
+      "teamMember": "你是 Rasa 团队成员？",
+      "staffSignIn": "员工登录"
+    },
+    "signup": {
+      "title": "加入 Rasa",
+      "subtitle": "创建学员或厨师账户。你的个人资料会保存你的角色和语言。",
+      "completeTitle": "还差一步",
+      "completeSubtitle": "告诉我们你是来学习斯里兰卡菜，还是来开设自己的课程。",
+      "photoAlt": "配参巴的香脆斯里兰卡鸡蛋 hopper",
+      "caption": "学习地道的斯里兰卡菜，或向全世界的学员敞开你的厨房。",
+      "setupFailed": "无法完成厨师资料的设置。",
+      "enterName": "请输入你的姓名。",
+      "enterEmail": "请输入你的邮箱地址。",
+      "passwordRules": "请确保密码符合下方三条规则。",
+      "failed": "无法创建账户。",
+      "howUse": "你打算如何使用 Rasa？",
+      "learnTitle": "学做菜",
+      "learnBody": "食谱、扫描和课程",
+      "teachTitle": "以厨师身份授课",
+      "teachBody": "开课并获得 85%",
+      "saving": "正在保存…",
+      "continueStudio": "前往厨师工作室",
+      "startExploring": "开始探索 Rasa",
+      "previewNote": "本地预览模式：在接通 Supabase 密钥之前，创建账户会把你的学员或厨师角色保存在本地会话 Cookie 中。",
+      "orEmail": "或使用邮箱注册",
+      "fullName": "姓名",
+      "namePlaceholder": "Amaya Perera",
+      "captionLanguage": "字幕语言",
+      "city": "城市",
+      "optional": "（选填）",
+      "cityTeach": "康提",
+      "cityLearn": "上海",
+      "passwordPlaceholder": "设置密码",
+      "passwordRulesLabel": "密码规则",
+      "creating": "正在创建账户…",
+      "createCook": "创建厨师账户",
+      "createLearner": "创建学员账户",
+      "haveAccount": "已有账户？",
+      "logIn": "登录"
+    },
+    "verify": {
+      "title": "查收邮件",
+      "subtitleEmail": "请输入我们发送到 {email} 的 6 位验证码。",
+      "subtitle": "请输入我们发送到你邮箱的 6 位验证码。",
+      "photoAlt": "陶碗中放着咖喱叶的斯里兰卡豆子咖喱",
+      "back": "返回注册",
+      "friend": "朋友",
+      "previewResend": "预览模式：输入任意 6 位数字（例如 123456）即可继续。",
+      "missingEmail": "缺少邮箱地址。请返回注册页面。",
+      "resent": "我们已向你的邮箱发送了新的 6 位验证码。",
+      "enterAll": "请输入邮件中的全部 6 位数字。",
+      "previewNote": "本地预览模式：输入任意 6 位数字（例如 <b>123456</b>）即可完成验证。",
+      "code": "6 位验证码",
+      "digit": "第 {number} 位",
+      "checking": "正在验证…",
+      "submit": "验证邮箱",
+      "noEmail": "没有收到邮件？",
+      "sending": "正在发送…",
+      "resend": "重新发送验证码"
+    },
+    "reset": {
+      "title": "重置密码",
+      "subtitle": "输入你的 Rasa 账户邮箱，我们会发送一个设置新密码的链接。",
+      "photoAlt": "斯里兰卡蔬菜炒饼丝（kottu roti）",
+      "back": "返回登录",
+      "newTitle": "设置新密码",
+      "newSubtitle": "请选择一个你没有在其他地方用过的强密码。",
+      "enterEmail": "请输入你的邮箱地址。",
+      "inboxTitle": "查看收件箱",
+      "inboxBody": "如果 <b>{email}</b> 已注册账户，我们已发送密码重置链接。",
+      "sendingLink": "正在发送链接…",
+      "sendLink": "发送重置链接",
+      "rulesUnmet": "请确保新密码符合下方三条规则。",
+      "newPassword": "新密码",
+      "newPlaceholder": "设置新密码",
+      "savingPassword": "正在保存密码…",
+      "saveNew": "保存新密码"
+    }
+  },
+  "suspended": {
+    "badge": "账户已暂停",
+    "title": "你的账户已暂停使用",
+    "body": "暂停期间，你无法浏览课程、授课或访问个人资料。",
+    "reason": "原因",
+    "defaultReason": "违反了 Rasa 社区或课程准则。",
+    "appeal": "申诉",
+    "home": "返回首页"
+  },
+  "live": {
+    "title": "直播课程：{title}",
+    "tabs": {
+      "transcript": "文字记录",
+      "ingredients": "食材",
+      "ask": "向厨师提问"
+    },
+    "panels": "课程面板",
+    "raiseHand": "举手",
+    "leave": "离开课程",
+    "callControls": "通话控制",
+    "noIngredients": "这节课还没有食材清单。",
+    "video": "课程视频",
+    "standInAlt": "厨师往一锅陶罐鱼咖喱里加咖喱叶",
+    "cameraOff": "摄像头已关闭",
+    "live": "直播中",
+    "timeInClass": "上课时长：",
+    "watching": {
+      "other": "{count} 人在看"
+    },
+    "status": {
+      "connecting": "正在连接…",
+      "waiting": "等待厨师",
+      "ended": "课程已结束",
+      "failed": "无法加入"
+    },
+    "micOff": "麦克风已关闭",
+    "speaking": "正在说{language}",
+    "speaks": "讲{language}",
+    "tapToHear": "点按收听课程",
+    "notices": {
+      "media": "摄像头或麦克风被阻止或不可用。请允许访问，然后点按对应按钮。",
+      "reconnecting": "连接已断开。正在重新连接…",
+      "failed": "无法加入课程。请检查网络连接并刷新页面。",
+      "duplicate": "你已在其他地方加入了这节课。",
+      "lost": "连接已断开。请刷新页面重新加入。",
+      "signed-out": "请登录后加入课程。",
+      "not-allowed": "你无法加入这节课。",
+      "unavailable": "直播视频暂时不可用。"
+    },
+    "ask": {
+      "label": "你想问 {name} 的问题",
+      "placeholder": "用{language}输入",
+      "sending": "正在发送…",
+      "send": "发送问题",
+      "translatedInto": "厨师看到的会是翻译成{language}的内容。",
+      "failed": "问题未发送。请检查网络连接后重试。",
+      "sentList": "你发送的问题",
+      "sent": "已发送"
+    },
+    "transcript": {
+      "waiting": "等待厨师开口。",
+      "label": "文字记录，最新的在前",
+      "showOriginal": "在视频上显示{language}原文",
+      "hideOriginal": "隐藏视频上的{language}原文",
+      "aiWarning": "字幕由 AI 生成，可能有误。"
+    }
+  },
+  "about": {
+    "metaTitle": "关于我们",
+    "headline": "斯里兰卡家常菜，由做这些菜的人亲自来教。",
+    "figures": {
+      "languages": "种字幕语言",
+      "cookShare": "的课程费归厨师",
+      "replay": "可回看每节课",
+      "replayValue": {
+        "other": "{count} 天"
+      }
+    },
+    "cities": {
+      "jaffna": "贾夫纳",
+      "kandy": "康提",
+      "colombo": "科伦坡",
+      "galle": "加勒",
+      "batticaloa": "拜蒂克洛"
+    },
+    "mapLabel": "标有{cities}的斯里兰卡地图",
+    "ways": {
+      "title": "走进斯里兰卡菜的三种方式",
+      "intro": "从一份食谱、一张吃过的菜的照片，或一节厨师的课开始。",
+      "recipesTitle": "跟着真正的食谱做菜",
+      "recipesBody": "按人数自动调整的用量、步骤计时器，以及每道菜的僧伽罗语名称。",
+      "recipesCta": "浏览食谱",
+      "recipesAlt": "芭蕉叶上的红米饭、豆子咖喱、mallung、椰丝参巴和鸡肉咖喱",
+      "recipeCount": {
+        "other": "{count} 份食谱"
+      },
+      "scanTitle": "拍张照就能认出任何菜",
+      "scanBody": "在餐厅或市场摊位拍下一盘菜，就能知道它是什么、有哪些食材以及怎么做。",
+      "scanCta": "试试扫描",
+      "scanAlt": "石板桌上的一盘鸡肉炒饼丝（kottu roti）",
+      "scanBadge": "炒饼丝 · 匹配度 {percent}",
+      "liveTitle": "直播学，用你的语言",
+      "liveBody": "厨师用僧伽罗语或泰米尔语授课。他们说出每一步时，你就能用自己的语言读到。",
+      "liveCta": "查看直播课程",
+      "liveAlt": "厨师往灶上的陶锅里加咖喱叶，旁边的小碗里放着香料",
+      "sampleCaption": "现在把胡椒、大蒜和姜一起捣碎。"
+    },
+    "regions": {
+      "title": "每个地区，都有自己的味道",
+      "intro": "向从小做这些菜长大的人，学习岛上各地的招牌菜。",
+      "label": "地区",
+      "areas": {
+        "north": "北部",
+        "hill": "山区",
+        "west": "西部",
+        "south": "南部",
+        "east": "东部"
+      },
+      "dishes": {
+        "jaffna": "螃蟹咖喱、odiyal kool、hopper",
+        "kandy": "Kiribath、kavum、节庆甜点",
+        "colombo": "Kottu、小吃、lamprais",
+        "galle": "Ambul thiyal、椰丝参巴",
+        "batticaloa": "泰米尔家常菜、海鲜"
+      },
+      "alts": {
+        "jaffna": "边缘酥脆如蕾丝的鸡蛋 hopper",
+        "kandy": "配 lunu miris 的菱形 kiribath（椰奶饭）",
+        "colombo": "一盘鸡肉炒饼丝（kottu roti）",
+        "galle": "陶罐里颜色深、味道酸的鱼 ambul thiyal",
+        "batticaloa": "编织托盘上的一团团米线饼（string hopper）"
+      }
+    },
+    "fair": {
+      "badge": "对厨师公平",
+      "title": "大部分收入归授课的人",
+      "body": "厨师自己定价、自己定时间，用自己思考时的语言授课，每节课获得 {share}。",
+      "cta": "在 Rasa 授课",
+      "whereTitle": "一节 {price} 的课程费用去向",
+      "cook": "厨师",
+      "rasa": "Rasa（平台、字幕、支付）",
+      "note": "学员结账时还需支付 {fee} 的服务费（{amount}）。Pro 会员可少付 {discount}；厨师的分成不变。"
+    },
+    "plans": {
+      "title": "免费开始，常做菜就选 Pro",
+      "intro": "免费注册即可开始扫描菜品。",
+      "compare": "比较方案"
+    },
+    "languages": {
+      "title": "{count} 种语言字幕",
+      "body": "预订时选择你的语言，上课时也可随时切换。"
+    }
+  },
+  "legal": {
+    "policies": {
+      "privacy": {
+        "title": "隐私政策",
+        "navLabel": "隐私政策",
+        "summary": "我们收集什么、为什么收集，以及你有哪些选择。"
+      },
+      "terms": {
+        "title": "服务条款",
+        "navLabel": "服务条款",
+        "summary": "使用 Rasa、预订课程和在平台授课的规则。"
+      },
+      "refunds": {
+        "title": "退款与取消政策",
+        "navLabel": "退款与取消",
+        "summary": "你或厨师无法参加时会怎样。"
+      },
+      "cookies": {
+        "title": "Cookie 政策",
+        "navLabel": "Cookie 政策",
+        "summary": "Rasa 使用的小文件和本地存储。"
+      }
+    },
+    "nav": "政策",
+    "lastUpdated": "最后更新：<date/>",
+    "sampleNote": "这是为本原型编写的示例政策。上线前请由合格的律师审阅。",
+    "englishOnly": "本政策目前仅提供英文版。以英文文本为准。",
+    "questions": "对本政策有疑问？请发邮件至 <email/>。"
+  }
+}

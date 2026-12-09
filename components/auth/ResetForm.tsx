@@ -7,8 +7,13 @@ import { CheckIcon } from "@/components/layout/icons";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
 import { friendlyAuthError } from "@/lib/supabase/errors";
 import { evaluatePassword, isPasswordValid } from "@/lib/supabase/password";
+import { useMessages } from "@/lib/i18n/client";
+import { fill } from "@/lib/i18n/format";
+import { rich } from "@/lib/i18n/rich";
 
 export function ResetRequestForm() {
+  const messages = useMessages();
+  const t = messages.auth.reset;
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
@@ -18,7 +23,7 @@ export function ResetRequestForm() {
     event.preventDefault();
     setError(null);
     if (!email.trim()) {
-      setError("Enter your email address.");
+      setError(t.enterEmail);
       return;
     }
 
@@ -35,7 +40,7 @@ export function ResetRequestForm() {
     setBusy(false);
 
     if (resetErr) {
-      setError(friendlyAuthError(resetErr.message));
+      setError(friendlyAuthError(resetErr.message, messages.authErrors));
       return;
     }
     setSent(true);
@@ -44,15 +49,17 @@ export function ResetRequestForm() {
   if (sent) {
     return (
       <div className="space-y-4 rounded-r2 border border-line bg-card p-5 shadow-card">
-        <h2 className="text-h2 text-ink">Check your inbox</h2>
+        <h2 className="text-h2 text-ink">{t.inboxTitle}</h2>
         <p className="text-base text-mute">
-          If an account exists for <span className="font-semibold text-ink">{email}</span>, we sent a password reset link.
+          {rich(fill(t.inboxBody, { email }), {
+            b: (c) => <span className="font-semibold text-ink">{c}</span>,
+          })}
         </p>
         <Link
           href="/login"
           className="inline-flex h-11 w-full items-center justify-center rounded-btn border border-line bg-sand px-4 text-base font-semibold text-ink hover:bg-chip"
         >
-          Back to log in
+          {t.back}
         </Link>
       </div>
     );
@@ -62,7 +69,7 @@ export function ResetRequestForm() {
     <form onSubmit={handleSubmit} noValidate className="space-y-4">
       <div>
         <label htmlFor="reset-email" className="block text-sm font-semibold text-ink">
-          Email address
+          {messages.auth.login.email}
         </label>
         <input
           id="reset-email"
@@ -71,7 +78,7 @@ export function ResetRequestForm() {
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="you@example.com"
+          placeholder={messages.auth.login.emailPlaceholder}
           className="mt-1.5 h-13 w-full rounded-r1 border border-line bg-card px-4 text-base text-ink placeholder:text-mute"
         />
       </div>
@@ -87,13 +94,15 @@ export function ResetRequestForm() {
         disabled={busy}
         className="inline-flex h-13 w-full items-center justify-center rounded-btn bg-leaf px-6 text-base font-semibold text-on-dark transition-colors duration-150 hover:bg-leaf-deep disabled:opacity-60"
       >
-        {busy ? "Sending link…" : "Send reset link"}
+        {busy ? t.sendingLink : t.sendLink}
       </button>
     </form>
   );
 }
 
 export function NewPasswordForm() {
+  const messages = useMessages();
+  const t = messages.auth.reset;
   const router = useRouter();
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -106,7 +115,7 @@ export function NewPasswordForm() {
     event.preventDefault();
     setError(null);
     if (!valid) {
-      setError("Make sure your new password meets all three rules below.");
+      setError(t.rulesUnmet);
       return;
     }
 
@@ -120,7 +129,7 @@ export function NewPasswordForm() {
     const { error: updateErr } = await supabase.auth.updateUser({ password });
     setBusy(false);
     if (updateErr) {
-      setError(friendlyAuthError(updateErr.message));
+      setError(friendlyAuthError(updateErr.message, messages.authErrors));
       return;
     }
 
@@ -132,7 +141,7 @@ export function NewPasswordForm() {
     <form onSubmit={handleSubmit} noValidate className="space-y-4">
       <div>
         <label htmlFor="new-password" className="block text-sm font-semibold text-ink">
-          New password
+          {t.newPassword}
         </label>
         <input
           id="new-password"
@@ -141,10 +150,10 @@ export function NewPasswordForm() {
           required
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          placeholder="Choose a new password"
+          placeholder={t.newPlaceholder}
           className="mt-1.5 h-13 w-full rounded-r1 border border-line bg-card px-4 text-base text-ink placeholder:text-mute"
         />
-        <ul aria-label="Password rules" className="mt-2.5 space-y-1.5">
+        <ul aria-label={messages.auth.signup.passwordRulesLabel} className="mt-2.5 space-y-1.5">
           {rules.map((rule) => (
             <li
               key={rule.id}
@@ -160,7 +169,7 @@ export function NewPasswordForm() {
               >
                 {rule.met ? <CheckIcon className="size-3" /> : null}
               </span>
-              <span>{rule.label}</span>
+              <span>{messages.passwordRules[rule.id]}</span>
             </li>
           ))}
         </ul>
@@ -177,7 +186,7 @@ export function NewPasswordForm() {
         disabled={busy}
         className="inline-flex h-13 w-full items-center justify-center rounded-btn bg-leaf px-6 text-base font-semibold text-on-dark transition-colors duration-150 hover:bg-leaf-deep disabled:opacity-60"
       >
-        {busy ? "Saving password…" : "Save new password"}
+        {busy ? t.savingPassword : t.saveNew}
       </button>
     </form>
   );

@@ -14,7 +14,11 @@ If using the **Supabase Dashboard -> SQL Editor**, copy and run each file in `su
 8. `supabase/migrations/20261201000008_plans.sql` (Free and Plus plans: `profiles.plan`, monthly scan allowance, booking discount columns)
 9. `supabase/migrations/20261201000009_drop_guest_scans.sql` (scanning needs an account: drops the guest scan table, functions and cleanup job)
 10. `supabase/migrations/20261201000010_scan_limits.sql` (monthly scan allowance: Free 10, Plus 50)
-11. `supabase/seed.sql` (optional sample cooks, classes, cases, refunds, and staff)
+11. `supabase/migrations/20261202000001_set_class_live.sql` (cooks mark their own published class live)
+12. `supabase/migrations/20261204000001_remove_staff_aal2_requirement.sql` (staff no longer need 2-step verification)
+13. `supabase/migrations/20261209000001_rename_plus_to_pro.sql` (renames the paid plan Plus to Pro; same price and limits)
+14. `supabase/migrations/20261209000002_billing.sql` (Pro billing: subscription columns on `profiles`, `billing_events` log, `apply_billing_event()` for the Dodo webhook)
+15. `supabase/seed.sql` (optional sample cooks, classes, cases, refunds, and staff)
 
 If using the **Supabase CLI**:
 ```bash
@@ -22,6 +26,25 @@ supabase init
 supabase link --project-ref <your-ref>
 supabase db reset
 ```
+
+### Pro payments webhook (Edge Function)
+
+Dodo Payments tells Rasa about Pro subscriptions through `supabase/functions/dodo-webhook`.
+It needs migration 14 (`apply_billing_event()`).
+
+1. **Deploy it with JWT verification off** (Dodo signs its own requests and sends no Supabase token):
+   - CLI: `supabase functions deploy dodo-webhook --no-verify-jwt`
+   - or Dashboard -> **Edge Functions -> Deploy a new function -> Via editor**, name it `dodo-webhook`,
+     paste `index.ts`, deploy, then turn off **Verify JWT** in the function's settings.
+2. **Add secrets** (Dashboard -> **Edge Functions -> Secrets**): `DODO_PAYMENTS_API_KEY`,
+   `DODO_PRO_PRODUCT_ID`, `DODO_PAYMENTS_ENVIRONMENT` (`test_mode` or `live_mode`) and, after step 3,
+   `DODO_PAYMENTS_WEBHOOK_KEY`. `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are provided automatically.
+3. **In Dodo** -> Developer -> Webhooks -> Add endpoint:
+   `https://<project-ref>.supabase.co/functions/v1/dodo-webhook`, `subscription.*` events. Copy the
+   endpoint's signing secret (`whsec_…`) into the `DODO_PAYMENTS_WEBHOOK_KEY` secret.
+4. Check: the endpoint's **Testing -> Send example** should show up in the function's **Logs**
+   (as "subscription not found, skipped", since the example is made up). A real test checkout's
+   result is in the `billing_events` table (`outcome` column).
 
 ## 2. Enable Auth settings in the Supabase Dashboard
 

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CONTACT } from "@/content/contact";
 import { RasaMark } from "@/components/layout/icons";
+import { getMessages } from "@/lib/i18n/server";
 
 type SuspendedNoticeProps = {
   reason: string | null | undefined;
@@ -11,7 +12,9 @@ type SuspendedNoticeProps = {
  * Full-screen suspended notice (PDF p.10): shows the reason and an Appeal button
  * (emails support). Nothing else loads when profiles.status = 'suspended'.
  */
-export function SuspendedNotice({ reason, userEmail }: SuspendedNoticeProps) {
+export async function SuspendedNotice({ reason, userEmail }: SuspendedNoticeProps) {
+  const t = (await getMessages()).suspended;
+  // The appeal email goes to the support team, so it stays in English.
   const subject = encodeURIComponent("Account suspension appeal — Rasa");
   const body = encodeURIComponent(
     `Hello Rasa support,\n\nI would like to appeal the suspension on my account${
@@ -28,18 +31,18 @@ export function SuspendedNotice({ reason, userEmail }: SuspendedNoticeProps) {
         </div>
 
         <span className="mt-6 inline-flex h-7 items-center rounded-tag bg-red-tint px-2.5 text-cap font-semibold text-alert">
-          Account suspended
+          {t.badge}
         </span>
 
-        <h1 className="mt-3 text-h1 text-ink">Your account is paused</h1>
+        <h1 className="mt-3 text-h1 text-ink">{t.title}</h1>
         <p className="mt-2 text-base text-mute">
-          You can&rsquo;t browse classes, teach, or access your profile while this suspension is active.
+          {t.body}
         </p>
 
         <div className="mt-5 rounded-r2 border border-line bg-sand p-4">
-          <p className="text-cap font-semibold text-mute">Reason</p>
+          <p className="text-cap font-semibold text-mute">{t.reason}</p>
           <p className="mt-1 text-base text-ink">
-            {reason?.trim() || "Violation of Rasa community or class guidelines."}
+            {reason?.trim() || t.defaultReason}
           </p>
         </div>
 
@@ -48,13 +51,13 @@ export function SuspendedNotice({ reason, userEmail }: SuspendedNoticeProps) {
             href={`mailto:${CONTACT.email}?subject=${subject}&body=${body}`}
             className="inline-flex h-13 w-full items-center justify-center rounded-btn bg-leaf px-5 text-base font-semibold text-on-dark transition-colors duration-150 hover:bg-leaf-deep"
           >
-            Appeal decision
+            {t.appeal}
           </a>
           <Link
             href="/"
             className="inline-flex h-11 w-full items-center justify-center rounded-btn border border-line bg-card px-5 text-base font-semibold text-ink transition-colors duration-150 hover:bg-chip"
           >
-            Return home
+            {t.home}
           </Link>
         </div>
       </div>

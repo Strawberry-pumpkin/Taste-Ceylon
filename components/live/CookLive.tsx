@@ -20,6 +20,7 @@ import type { Question } from "@/lib/services/live-questions";
 import { useCaptions, useLiveRoom } from "./hooks";
 import { LiveScreen } from "./LiveScreen";
 import { LiveStage } from "./LiveStage";
+import { useMessages } from "@/lib/i18n/client";
 
 // TODO(i18n): strings go through the i18n layer once it exists.
 
@@ -28,6 +29,8 @@ type CookPhase = "preview" | "countdown" | "live";
 const COUNTDOWN_SECONDS = 3;
 
 export function CookLive({ liveClass }: { liveClass: LiveClass }) {
+  // The cook screen is still English; room notices are shared with the learner screen.
+  const notices = useMessages().live.notices;
   const router = useRouter();
   const [phase, setPhase] = useState<CookPhase>("preview");
   const [previewMic, setPreviewMic] = useState(true);
@@ -288,7 +291,7 @@ export function CookLive({ liveClass }: { liveClass: LiveClass }) {
                   {over
                     ? "Students can no longer see or hear you."
                     : failed
-                      ? (state.notice ?? "Reload the page to try again.")
+                      ? (state.notice ? notices[state.notice] : "Reload the page to try again.")
                       : !ready
                         ? "Setting up your camera and microphone."
                         : !state.microphoneOn

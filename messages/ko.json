@@ -1,0 +1,684 @@
+{
+  "meta": {
+    "description": "스리랑카 요리: 레시피, 음식 스캐너, 스리랑카 요리사의 라이브 클래스를 내 언어로."
+  },
+  "common": {
+    "homeLabel": "Rasa 홈",
+    "back": "뒤로",
+    "close": "닫기",
+    "opensInNewTab": "(새 탭에서 열림)",
+    "logIn": "로그인",
+    "signOut": "로그아웃"
+  },
+  "nav": {
+    "main": "메인",
+    "home": "홈",
+    "recipes": "레시피",
+    "liveClasses": "라이브 클래스",
+    "myClasses": "내 클래스",
+    "about": "소개",
+    "scan": "스캔",
+    "classes": "클래스",
+    "profile": "프로필",
+    "chefStudio": "셰프 스튜디오",
+    "newClass": "새 클래스",
+    "teachOnRasa": "Rasa에서 가르치기",
+    "scanADish": "음식 스캔",
+    "yourProfile": "{name} 님의 프로필"
+  },
+  "language": {
+    "current": "언어: {name}",
+    "choose": "언어 선택",
+    "title": "언어",
+    "captionLanguage": "자막 언어",
+    "captionCurrent": "자막 언어: {name}",
+    "captionDescription": "셰프의 말이 AI를 통해 이 언어로 실시간 번역돼요.",
+    "search": "언어 검색",
+    "noMatch": "‘{query}’와(과) 일치하는 언어가 없어요."
+  },
+  "footer": {
+    "tagline": "스리랑카 요리: 레시피, 음식 스캐너, 스리랑카 요리사의 라이브 클래스를 내 언어로.",
+    "explore": "둘러보기",
+    "company": "회사",
+    "legal": "법적 고지",
+    "contact": "문의",
+    "recipes": "레시피",
+    "liveClasses": "라이브 클래스",
+    "scanADish": "음식 스캔",
+    "teachOnRasa": "Rasa에서 가르치기",
+    "aboutRasa": "Rasa 소개",
+    "helpFaq": "도움말 및 FAQ",
+    "staffSignIn": "직원 로그인",
+    "privacy": "개인정보 처리방침",
+    "terms": "서비스 약관",
+    "refunds": "환불 및 취소",
+    "cookies": "쿠키 정책",
+    "address": "스리랑카 콜롬보 03",
+    "hours": "월~토 오전 9시~오후 6시(스리랑카 시간)",
+    "rights": "© {year} Rasa. All rights reserved.",
+    "pricesInUsd": "가격은 미국 달러 기준이에요",
+    "sampleContact": "예시 연락처예요"
+  },
+  "homeMenu": {
+    "menu": "메뉴",
+    "aboutTitle": "Rasa 소개",
+    "aboutBody": "우리 이야기와 클래스 진행 방식",
+    "teachTitle": "Rasa에서 가르치기",
+    "teachBody": "내 언어로 유료 클래스를 열어 보세요",
+    "helpTitle": "도움말 및 문의",
+    "helpBody": "FAQ, 이메일, 전화, WhatsApp",
+    "profileTitle": "내 프로필",
+    "profileBody": "클래스, 저장한 레시피, 설정",
+    "installTitle": "앱 설치",
+    "installBody": "홈 화면에 Rasa 추가",
+    "legal": "법적 고지",
+    "installSheetTitle": "Rasa 설치",
+    "installStep1": "브라우저 도구 막대에서 <share/> 공유를 탭하세요",
+    "installStep2": "<b>홈 화면에 추가</b>를 선택하세요. 먼저 <b>더 보기</b>를 탭해야 할 수도 있어요.",
+    "installStep3": "<b>웹 앱으로 열기</b>를 켠 채로 <b>추가</b>를 탭하세요",
+    "installAfter": "이제 홈 화면에서 Rasa가 전체 화면으로 열리고, 방문한 페이지는 오프라인에서도 볼 수 있어요."
+  },
+  "notFound": {
+    "title": "페이지를 찾을 수 없어요",
+    "goHome": "홈으로"
+  },
+  "offline": {
+    "title": "오프라인 상태예요",
+    "body": "연결을 확인하고 다시 시도해 주세요. 전에 열었던 페이지는 오프라인에서도 볼 수 있어요.",
+    "tryAgain": "다시 시도",
+    "goHome": "홈으로 가기"
+  },
+  "home": {
+    "heroAlt": "어두운 슬레이트 테이블 위에 차려진 라이스 앤 커리, 에그 호퍼, 달, 폴 삼볼",
+    "title": "오늘은 뭘 만들어 볼까요?",
+    "intro": "섬 곳곳의 레시피, 사진만으로 어떤 음식인지 알려 주는 스캐너, 그리고 스리랑카 셰프가 내 언어로 진행하는 라이브 클래스.",
+    "search": "음식이나 재료 검색",
+    "identifyTitle": "음식 알아보기",
+    "identifyBody": "어떤 음식이든 찍으면 무엇인지, 어떤 재료가 들어갔는지, 어떻게 만드는지 알 수 있어요.",
+    "scanADish": "음식 스캔",
+    "greeting": "아유보완,",
+    "welcome": "Rasa에 오신 걸 환영해요, {name} 님",
+    "viewProfile": "프로필 보기",
+    "popularDishes": "인기 음식",
+    "classesThisWeek": "이번 주 라이브 클래스",
+    "seeAll": "모두 보기",
+    "seeAllRecipes": "레시피",
+    "seeAllClasses": "라이브 클래스"
+  },
+  "cards": {
+    "time": "시간:",
+    "spice": "매운 정도:",
+    "rated": "평점 5점 만점에 {rating}점",
+    "length": "길이:",
+    "nextSession": "다음 수업:",
+    "price": "가격:"
+  },
+  "spice": {
+    "levels": [
+      "순한 맛",
+      "보통 맛",
+      "매운맛",
+      "아주 매운맛"
+    ]
+  },
+  "recipes": {
+    "metaTitle": "레시피",
+    "metaDescription": "스리랑카 레시피: 라이스 앤 커리, 호퍼, 삼볼, 길거리 음식, 디저트.",
+    "title": "레시피",
+    "count": {
+      "other": "음식 {count}개"
+    },
+    "search": "음식이나 재료 검색",
+    "filter": "레시피 필터",
+    "all": "전체",
+    "saved": "저장됨",
+    "scanned": "스캔함",
+    "categories": {
+      "rice": "밥",
+      "curries": "커리",
+      "hoppers": "호퍼",
+      "street-food": "길거리 음식",
+      "sambols": "삼볼",
+      "sweets": "디저트"
+    },
+    "allRecipes": "모든 레시피",
+    "removed": "{name}을(를) 삭제했어요",
+    "removeFailed": "{name}을(를) 삭제하지 못했어요. 다시 시도해 주세요.",
+    "undo": "실행 취소",
+    "noSavedTitle": "아직 저장한 레시피가 없어요",
+    "noSavedBody": "음식의 하트를 탭하면 여기에 저장돼요.",
+    "noMatchTitle": "일치하는 음식이 없어요",
+    "noMatchBody": "다른 음식이나 재료로 검색해 보세요.",
+    "showAll": "모든 레시피 보기",
+    "save": "{name} 저장",
+    "unsave": "저장한 항목에서 {name} 삭제",
+    "scannedTitle": "스캔한 음식",
+    "loading": "불러오는 중",
+    "scannedEmpty": "스캔한 음식은 여기에 30일 동안 보관돼요",
+    "scannedKept": "스캔한 모든 음식이 여기에 보관돼요",
+    "scanCount": {
+      "other": "스캔 {count}회"
+    },
+    "seeAll": "모두 보기",
+    "seeAllScanned": "스캔한 음식",
+    "scannedNoMatch": "‘{query}’와(과) 일치하는 스캔한 음식이 없어요.",
+    "scanADish": "음식 스캔",
+    "yourPhotoOf": "내가 찍은 {name} 사진",
+    "removeScan": "스캔한 음식에서 {name} 삭제",
+    "remove": "삭제"
+  },
+  "recipe": {
+    "tabsLabel": "레시피",
+    "ingredients": "재료",
+    "method": "만드는 법",
+    "classes": "클래스",
+    "classCount": {
+      "other": "클래스 {count}개"
+    },
+    "servings": "인분",
+    "servingsLabel": "인분",
+    "fewerServings": "인분 줄이기",
+    "moreServings": "인분 늘리기",
+    "gathered": "{total}개 중 {done}개 준비됨",
+    "serves": "{count}인분",
+    "dietAllergens": "식단 및 알레르기 유발 성분",
+    "learnLive": "셰프와 라이브로 배우기",
+    "findClass": "라이브 클래스 찾기",
+    "loading": "레시피 불러오는 중",
+    "noClassesTitle": "아직 {dish} 라이브 클래스가 없어요",
+    "noClassesBody": "요리사들이 매주 새 클래스를 열어요. 지금 열린 클래스를 둘러보세요.",
+    "seeAllClasses": "라이브 클래스 모두 보기",
+    "classesIntro": "스리랑카 요리사와 함께 {dish}을(를) 만들어 보세요. 자막은 내 언어로 실시간 제공돼요.",
+    "step": "{number}단계: 완료로 표시",
+    "stepDone": "{number}단계, 완료됨: 미완료로 표시",
+    "startTimer": "{minutes}분 타이머 시작",
+    "timesUp": "시간이 다 됐어요",
+    "reset": "초기화",
+    "pause": "일시정지",
+    "resume": "계속",
+    "stepTimer": "{number}단계 타이머,",
+    "timerFinished": "{number}단계 타이머가 끝났어요"
+  },
+  "scan": {
+    "title": "음식 스캔",
+    "newScan": "새로 스캔",
+    "yourPhoto": "내 음식 사진",
+    "pointAtPlate": "접시를 비춰 주세요",
+    "goodLight": "밝은 곳에서 음식 전체가 화면에 들어오게 찍으면 가장 좋아요",
+    "scanning": "스캔 중…",
+    "takePhoto": "사진 찍기",
+    "upload": "업로드",
+    "noPhoto": "사진이 없나요? 이 중 하나로 해 보세요",
+    "samples": {
+      "rice": "라이스 앤 커리",
+      "fishAmbul": "피시 암불 티얄",
+      "dhal": "달 커리",
+      "stringHoppers": "스트링 호퍼"
+    },
+    "scanSample": "예시 사진 스캔: {dish}",
+    "scanningYourPhoto": "사진을 스캔하고 있어요",
+    "found": "{name}을(를) 찾았어요",
+    "tryAgain": "다시 시도",
+    "hint": "Rasa의 모델은 스리랑카 음식과 지역별 변형을 알아보고, 들어갔을 법한 재료와 알레르기 유발 성분을 알려 줘요.",
+    "freeLeft": {
+      "other": "이번 달 무료 스캔이 <count/>회 남았어요. <pro>Pro</pro>는 {proLimit}회를 제공해요."
+    },
+    "proLeft": {
+      "other": "이번 달 Pro 스캔이 <count/>회 남았어요."
+    },
+    "countOf": "{limit}회 중 {remaining}",
+    "freeUsedTitle": "이번 달 무료 스캔 {limit}회를 모두 사용했어요",
+    "freeUsedBody": "Pro는 매달 {proLimit}회 스캔과 라이브 클래스 할인을 제공해요. 무료 스캔은 매달 1일에 다시 생겨요.",
+    "seePro": "Pro 보기",
+    "proUsedTitle": "이번 달 Pro 스캔 {limit}회를 모두 사용했어요",
+    "proUsedBody": "스캔은 다음 달 1일에 다시 생겨요.",
+    "looksLike": "이 음식 같아요",
+    "match": "일치",
+    "whatsInIt": "들어간 재료",
+    "allergensAndSpice": "알레르기 유발 성분과 매운 정도",
+    "contains": "{allergen} 포함",
+    "noAllergens": "흔한 알레르기 유발 성분은 발견되지 않았어요",
+    "spiceLevel": "매운 정도:",
+    "couldAlsoBe": "다른 후보",
+    "aiWarning": "AI 결과는 틀릴 수 있어요. 먹기 전에 알레르기 유발 성분을 확인하세요.",
+    "errors": {
+      "notConnected": "스캔 기능이 아직 연결되지 않았어요.",
+      "generic": "문제가 생겼어요. 연결을 확인하고 다시 시도해 주세요.",
+      "unreadable": "이 사진을 읽을 수 없어요. JPEG나 PNG로 시도해 주세요.",
+      "sample": "이 예시를 불러올 수 없어요.",
+      "choosePhoto": "사진을 선택해 주세요.",
+      "fileType": "지원하지 않는 파일 형식이에요. JPEG나 PNG로 시도해 주세요.",
+      "tooLarge": "사진이 너무 커요. 더 작은 사진으로 시도해 주세요.",
+      "signIn": "음식을 스캔하려면 로그인해 주세요.",
+      "suspended": "계정이 정지되어 스캔을 사용할 수 없어요.",
+      "unavailable": "지금은 스캔을 사용할 수 없어요. 잠시 후 다시 시도해 주세요.",
+      "proUsed": "이번 달 Pro 스캔을 모두 사용했어요. 1일에 다시 생겨요.",
+      "freeUsed": "이번 달 무료 스캔을 모두 사용했어요. Pro로 업그레이드하면 더 쓸 수 있어요.",
+      "notRecognised": "음식을 알아볼 수 없어요. 밝은 곳에서 찍은 음식 사진으로 시도해 주세요."
+    }
+  },
+  "plans": {
+    "title": "요금제",
+    "intro": "스캔하려면 무료 계정이 필요해요.",
+    "names": {
+      "free": "무료",
+      "pro": "Pro"
+    },
+    "perMonth": "월 {price}",
+    "yourPlan": "내 요금제",
+    "scansPerMonth": "매달 음식 스캔 {count}회",
+    "everyRecipe": "모든 레시피와 단계별 타이머",
+    "fullPrice": "라이브 클래스 정가로 예약",
+    "discount": "모든 라이브 클래스 {percent} 할인",
+    "upgrade": "Pro로 업그레이드",
+    "paymentsNotConnected": "결제 기능이 아직 연결되지 않았어요.",
+    "signInToUpgrade": "로그인하고 업그레이드",
+    "learnersOnly": "Pro는 학습자 계정에서만 이용할 수 있어요.",
+    "manage": "구독 관리",
+    "status": {
+      "welcome": "Pro에 오신 걸 환영해요. 추가 스캔과 클래스 할인을 바로 이용할 수 있어요.",
+      "confirming": "결제를 확인하고 있어요. 1분 정도 걸릴 수 있으니 페이지를 새로고침해서 확인해 주세요.",
+      "alreadyPro": "이미 Pro를 이용 중이에요.",
+      "checkoutError": "결제를 시작하지 못했어요. 다시 시도해 주세요.",
+      "billingError": "결제 관리 페이지를 열지 못했어요. 다시 시도해 주세요.",
+      "noSubscription": "이 계정에는 아직 관리할 구독이 없어요."
+    }
+  },
+  "pages": {
+    "liveClasses": "라이브 클래스",
+    "class": "클래스",
+    "checkout": "결제",
+    "bookingConfirmed": "예약 완료"
+  },
+  "authErrors": {
+    "generic": "문제가 생겼어요. 다시 시도해 주세요.",
+    "credentials": "이메일이나 비밀번호가 틀렸어요. 입력한 정보를 확인하거나 비밀번호를 재설정하세요.",
+    "notConfirmed": "먼저 보내 드린 6자리 코드로 이메일을 인증해 주세요.",
+    "exists": "이 이메일로 가입된 계정이 이미 있어요. 로그인해 주세요.",
+    "expired": "코드가 만료됐어요. 새 6자리 코드를 요청하세요.",
+    "codeMismatch": "코드가 일치하지 않아요. 6자리를 확인하고 다시 시도해 주세요.",
+    "totpMismatch": "인증 앱의 6자리 코드가 일치하지 않아요. 다음 코드가 나오면 다시 시도해 주세요.",
+    "rateLimit": "시도 횟수가 너무 많아요. 1분 후에 다시 시도해 주세요.",
+    "weakPassword": "아래 세 가지 규칙을 모두 충족하는 더 강력한 비밀번호를 정해 주세요.",
+    "network": "서버에 연결할 수 없어요. 인터넷 연결을 확인하고 다시 시도해 주세요.",
+    "fallback": "이 단계를 완료하지 못했어요. 입력한 정보를 확인하고 다시 시도해 주세요."
+  },
+  "passwordRules": {
+    "length": "8자 이상",
+    "number": "숫자 포함",
+    "mixed": "대소문자 혼합 또는 기호 포함"
+  },
+  "profile": {
+    "fallbackTitle": "내 프로필",
+    "signedIn": "로그인됨",
+    "roles": {
+      "learner": "수강생",
+      "cook": "요리사",
+      "moderator": "운영자",
+      "support": "고객 지원",
+      "admin": "관리자"
+    },
+    "openStudio": "셰프 스튜디오 열기",
+    "uploading": "업로드 중…",
+    "changePhoto": "사진 변경",
+    "detailsSettings": "정보 및 설정",
+    "fullName": "이름",
+    "city": "도시",
+    "cityPlaceholder": "콜롬보",
+    "captionLanguage": "라이브 자막 언어",
+    "email": "이메일",
+    "saving": "저장 중…",
+    "saveChanges": "변경사항 저장",
+    "changePassword": "비밀번호 변경",
+    "newPassword": "새 비밀번호",
+    "updating": "업데이트 중…",
+    "updatePassword": "비밀번호 업데이트",
+    "signOut": "로그아웃",
+    "myClasses": "내 클래스",
+    "browseClasses": "클래스 둘러보기",
+    "noBookings": "아직 예약한 클래스가 없어요.",
+    "liveClass": "라이브 클래스",
+    "statuses": {
+      "paid": "결제 완료",
+      "pending": "대기 중",
+      "cancelled": "취소됨",
+      "refunded": "환불됨",
+      "confirmed": "확정됨"
+    },
+    "savedRecipes": "저장한 레시피",
+    "allRecipes": "모든 레시피",
+    "noSaved": "레시피의 하트를 탭하면 여기에 저장돼요.",
+    "helpPolicies": "도움말 및 정책",
+    "reportProblem": "문제 신고",
+    "reportPlaceholder": "클래스에서 문제가 있었다면 운영팀에 알려 주세요…",
+    "sending": "보내는 중…",
+    "sendReport": "신고 보내기",
+    "refundPolicy": "환불 정책",
+    "privacy": "개인정보",
+    "staffSignIn": "직원 로그인",
+    "previewMode": "미리보기 모드 사용 중(로컬 쿠키).",
+    "saved": "프로필 정보를 저장했어요.",
+    "saveFailed": "프로필을 저장하지 못했어요.",
+    "avatarPreview": "미리보기 모드: 연결되면 프로필 사진이 Supabase Storage(avatars/<id>.jpg)에 저장돼요.",
+    "avatarFailed": "사진을 업로드하지 못했어요. 2MB 미만의 JPEG나 PNG로 시도해 주세요.",
+    "avatarUpdated": "프로필 사진을 업데이트했어요.",
+    "passwordRulesUnmet": "세 가지 규칙을 모두 충족하는 비밀번호를 정해 주세요.",
+    "passwordPreview": "미리보기 모드: 연결되면 비밀번호 변경은 Supabase Auth로 처리돼요.",
+    "passwordUpdated": "비밀번호를 업데이트했어요.",
+    "reportSent": "Rasa 운영자에게 신고를 보냈어요.",
+    "reportFailed": "신고를 보내지 못했어요.",
+    "plan": {
+      "title": "내 요금제",
+      "proSummary": "월 {price} · 매달 스캔 {proScans}회, 라이브 클래스 {discount} 할인.",
+      "freeSummary": "매달 스캔 {freeScans}회. Pro는 {proScans}회와 라이브 클래스 {discount} 할인을 제공해요.",
+      "renews": "{date}에 갱신돼요.",
+      "ends": "{date}에 종료돼요. 갱신되지 않아요.",
+      "paymentFailed": "최근 결제가 완료되지 않아 무료 요금제로 바뀌었어요. 카드를 업데이트하면 Pro를 다시 이용할 수 있어요.",
+      "updateCard": "카드 업데이트",
+      "scansThisMonth": "이번 달 스캔",
+      "usedOf": "{limit}회 중 {used}회",
+      "scansReturn": "스캔은 매달 1일에 다시 생겨요.",
+      "manage": "요금제 관리",
+      "seePro": "Pro 보기"
+    },
+    "errors": {
+      "signInRequired": "로그인이 필요해요.",
+      "nameEmpty": "이름을 입력해 주세요.",
+      "unavailable": "서비스를 사용할 수 없어요. 나중에 다시 시도해 주세요.",
+      "saveFailed": "프로필 변경사항을 저장하지 못했어요.",
+      "describeProblem": "먼저 문제를 설명해 주세요.",
+      "reportFailed": "신고를 보내지 못했어요."
+    }
+  },
+  "auth": {
+    "frame": {
+      "photoAlt": "어두운 슬레이트 위에 차려진 스리랑카 라이스 앤 커리",
+      "caption": "스리랑카 가정 요리사와 함께 요리하고, 내 언어로 실시간 번역을 받아 보세요.",
+      "back": "Rasa로 돌아가기",
+      "facts": "12개 언어 실시간 자막 · 요리사가 85%를 받아요"
+    },
+    "login": {
+      "title": "다시 오셨네요",
+      "subtitle": "로그인하면 라이브 클래스를 예약하고, 레시피를 저장하고, 셰프 스튜디오를 열 수 있어요.",
+      "photoAlt": "삼볼을 곁들인 스리랑카 라이스 앤 커리",
+      "callbackFailed": "로그인을 완료하지 못했어요. 다시 시도해 주세요.",
+      "enterEmailPassword": "이메일과 비밀번호를 입력하세요.",
+      "failed": "로그인하지 못했어요.",
+      "previewTitle": "로컬 미리보기 모드",
+      "previewBody": "Supabase 환경 키가 아직 설정되지 않았어요. 아래에서 역할을 고르거나 아무 이메일이나 입력하면 로그인한 화면을 미리 볼 수 있어요.",
+      "learner": "수강생",
+      "cook": "요리사",
+      "orEmail": "또는 이메일로",
+      "email": "이메일 주소",
+      "emailPlaceholder": "you@example.com",
+      "password": "비밀번호",
+      "forgot": "비밀번호를 잊으셨나요?",
+      "passwordPlaceholder": "비밀번호를 입력하세요",
+      "show": "보기",
+      "hide": "숨기기",
+      "loggingIn": "로그인 중…",
+      "logIn": "로그인",
+      "newToRasa": "Rasa가 처음이신가요?",
+      "createAccount": "계정 만들기",
+      "teamMember": "Rasa 팀원이신가요?",
+      "staffSignIn": "직원 로그인"
+    },
+    "signup": {
+      "title": "Rasa 가입하기",
+      "subtitle": "수강생 또는 요리사 계정을 만드세요. 프로필에 역할과 언어가 저장돼요.",
+      "completeTitle": "한 단계만 더",
+      "completeSubtitle": "스리랑카 요리를 배우러 오셨는지, 직접 클래스를 열려고 오셨는지 알려 주세요.",
+      "photoAlt": "삼볼을 곁들인 바삭한 스리랑카 에그 호퍼",
+      "caption": "정통 스리랑카 음식을 배우거나, 전 세계 수강생에게 내 부엌을 열어 보세요.",
+      "setupFailed": "요리사 프로필 설정을 완료하지 못했어요.",
+      "enterName": "이름을 입력하세요.",
+      "enterEmail": "이메일 주소를 입력하세요.",
+      "passwordRules": "비밀번호가 아래 세 가지 규칙을 모두 충족하는지 확인하세요.",
+      "failed": "계정을 만들지 못했어요.",
+      "howUse": "Rasa를 어떻게 사용하실 건가요?",
+      "learnTitle": "요리 배우기",
+      "learnBody": "레시피, 스캔, 클래스",
+      "teachTitle": "요리사로 가르치기",
+      "teachBody": "클래스를 열고 85%를 받으세요",
+      "saving": "저장 중…",
+      "continueStudio": "셰프 스튜디오로 계속",
+      "startExploring": "Rasa 둘러보기",
+      "previewNote": "로컬 미리보기 모드: Supabase 키가 연결될 때까지 계정을 만들면 수강생 또는 요리사 역할이 로컬 세션 쿠키에 저장돼요.",
+      "orEmail": "또는 이메일로 가입",
+      "fullName": "이름",
+      "namePlaceholder": "Amaya Perera",
+      "captionLanguage": "자막 언어",
+      "city": "도시",
+      "optional": "(선택)",
+      "cityTeach": "캔디",
+      "cityLearn": "서울",
+      "passwordPlaceholder": "비밀번호 만들기",
+      "passwordRulesLabel": "비밀번호 규칙",
+      "creating": "계정 만드는 중…",
+      "createCook": "요리사 계정 만들기",
+      "createLearner": "수강생 계정 만들기",
+      "haveAccount": "이미 계정이 있으신가요?",
+      "logIn": "로그인"
+    },
+    "verify": {
+      "title": "이메일을 확인하세요",
+      "subtitleEmail": "{email}(으)로 보내 드린 6자리 코드를 입력하세요.",
+      "subtitle": "이메일로 보내 드린 6자리 인증 코드를 입력하세요.",
+      "photoAlt": "커리 잎을 올린 스리랑카 달 커리 토기 그릇",
+      "back": "가입으로 돌아가기",
+      "friend": "친구",
+      "previewResend": "미리보기 모드: 아무 숫자 6자리(예: 123456)를 입력하면 계속할 수 있어요.",
+      "missingEmail": "이메일 주소가 없어요. 가입 화면으로 돌아가세요.",
+      "resent": "새 6자리 코드를 이메일로 보내 드렸어요.",
+      "enterAll": "이메일에 있는 6자리를 모두 입력하세요.",
+      "previewNote": "로컬 미리보기 모드: 아무 숫자 6자리(예: <b>123456</b>)를 입력하면 인증돼요.",
+      "code": "6자리 코드",
+      "digit": "{number}번째 숫자",
+      "checking": "코드 확인 중…",
+      "submit": "이메일 인증",
+      "noEmail": "이메일을 받지 못하셨나요?",
+      "sending": "보내는 중…",
+      "resend": "새 코드 보내기"
+    },
+    "reset": {
+      "title": "비밀번호 재설정",
+      "subtitle": "Rasa 계정 이메일을 입력하시면 새 비밀번호를 설정할 수 있는 링크를 보내 드려요.",
+      "photoAlt": "채소를 넣은 스리랑카 코투 로티",
+      "back": "로그인으로 돌아가기",
+      "newTitle": "새 비밀번호 정하기",
+      "newSubtitle": "다른 곳에서 쓰지 않는 강력한 비밀번호를 정하세요.",
+      "enterEmail": "이메일 주소를 입력하세요.",
+      "inboxTitle": "받은편지함을 확인하세요",
+      "inboxBody": "<b>{email}</b> 계정이 있다면 비밀번호 재설정 링크를 보내 드렸어요.",
+      "sendingLink": "링크 보내는 중…",
+      "sendLink": "재설정 링크 보내기",
+      "rulesUnmet": "새 비밀번호가 아래 세 가지 규칙을 모두 충족하는지 확인하세요.",
+      "newPassword": "새 비밀번호",
+      "newPlaceholder": "새 비밀번호 정하기",
+      "savingPassword": "비밀번호 저장 중…",
+      "saveNew": "새 비밀번호 저장"
+    }
+  },
+  "suspended": {
+    "badge": "계정 정지됨",
+    "title": "계정이 일시 정지됐어요",
+    "body": "정지 기간에는 클래스 둘러보기, 가르치기, 프로필 접근을 할 수 없어요.",
+    "reason": "사유",
+    "defaultReason": "Rasa 커뮤니티 또는 클래스 가이드라인 위반.",
+    "appeal": "이의 제기",
+    "home": "홈으로 돌아가기"
+  },
+  "live": {
+    "title": "라이브 클래스: {title}",
+    "tabs": {
+      "transcript": "스크립트",
+      "ingredients": "재료",
+      "ask": "셰프에게 질문"
+    },
+    "panels": "클래스 패널",
+    "raiseHand": "손 들기",
+    "leave": "클래스 나가기",
+    "callControls": "통화 컨트롤",
+    "noIngredients": "이 클래스에는 아직 재료 목록이 없어요.",
+    "video": "클래스 영상",
+    "standInAlt": "생선 커리가 담긴 토기 냄비에 커리 잎을 넣는 요리사",
+    "cameraOff": "카메라가 꺼져 있어요",
+    "live": "라이브",
+    "timeInClass": "진행 시간:",
+    "watching": {
+      "other": "{count}명 시청 중"
+    },
+    "status": {
+      "connecting": "연결 중…",
+      "waiting": "요리사를 기다리는 중",
+      "ended": "클래스가 끝났어요",
+      "failed": "참여할 수 없어요"
+    },
+    "micOff": "마이크 꺼짐",
+    "speaking": "{language}로 말하는 중",
+    "speaks": "{language} 사용",
+    "tapToHear": "탭해서 클래스 듣기",
+    "notices": {
+      "media": "카메라나 마이크가 차단되었거나 없어요. 접근을 허용한 다음 해당 버튼을 탭하세요.",
+      "reconnecting": "연결이 끊겼어요. 다시 연결하는 중…",
+      "failed": "클래스에 참여하지 못했어요. 연결을 확인하고 페이지를 새로고침하세요.",
+      "duplicate": "다른 곳에서 이 클래스에 참여했어요.",
+      "lost": "연결이 끊겼어요. 다시 참여하려면 페이지를 새로고침하세요.",
+      "signed-out": "클래스에 참여하려면 로그인하세요.",
+      "not-allowed": "이 클래스에는 참여할 수 없어요.",
+      "unavailable": "지금은 라이브 영상을 볼 수 없어요."
+    },
+    "ask": {
+      "label": "{name} 님에게 할 질문",
+      "placeholder": "{language}로 입력하세요",
+      "sending": "보내는 중…",
+      "send": "질문 보내기",
+      "translatedInto": "셰프는 {language}로 번역된 질문을 읽어요.",
+      "failed": "질문을 보내지 못했어요. 연결을 확인하고 다시 시도해 주세요.",
+      "sentList": "보낸 질문",
+      "sent": "보냄"
+    },
+    "transcript": {
+      "waiting": "요리사가 말하기를 기다리는 중이에요.",
+      "label": "스크립트, 최신순",
+      "showOriginal": "영상에 {language} 원문 표시",
+      "hideOriginal": "영상에서 {language} 원문 숨기기",
+      "aiWarning": "자막은 AI가 만들어서 틀릴 수 있어요."
+    }
+  },
+  "about": {
+    "metaTitle": "소개",
+    "headline": "스리랑카 가정식을, 그 음식을 만드는 사람들에게 배워요.",
+    "figures": {
+      "languages": "자막 언어",
+      "cookShare": "클래스 수익 중 요리사 몫",
+      "replay": "각 클래스 다시 보기 기간",
+      "replayValue": {
+        "other": "{count}일"
+      }
+    },
+    "cities": {
+      "jaffna": "자프나",
+      "kandy": "캔디",
+      "colombo": "콜롬보",
+      "galle": "골",
+      "batticaloa": "바티칼로아"
+    },
+    "mapLabel": "{cities}이(가) 표시된 스리랑카 지도",
+    "ways": {
+      "title": "스리랑카 요리에 다가가는 세 가지 방법",
+      "intro": "레시피, 먹어 본 음식 사진, 또는 요리사의 클래스로 시작해 보세요.",
+      "recipesTitle": "진짜 레시피로 요리하기",
+      "recipesBody": "인원수에 맞춰 바뀌는 재료 양, 단계별 타이머, 그리고 모든 음식의 싱할라어 이름.",
+      "recipesCta": "레시피 둘러보기",
+      "recipesAlt": "바나나 잎 위의 붉은 쌀밥, 달, 말룽, 폴 삼볼, 치킨 커리",
+      "recipeCount": {
+        "other": "레시피 {count}개"
+      },
+      "scanTitle": "사진으로 어떤 음식이든 알아보기",
+      "scanBody": "식당이나 시장 노점에서 음식을 찍으면 무엇인지, 어떤 재료가 들어갔는지, 어떻게 만드는지 알 수 있어요.",
+      "scanCta": "스캐너 써 보기",
+      "scanAlt": "슬레이트 테이블 위의 치킨 코투 로티 한 접시",
+      "scanBadge": "코투 로티 · {percent} 일치",
+      "liveTitle": "라이브로, 내 언어로 배우기",
+      "liveBody": "요리사는 싱할라어나 타밀어로 가르쳐요. 요리사가 말하는 순간 모든 단계를 내 언어로 읽을 수 있어요.",
+      "liveCta": "라이브 클래스 보기",
+      "liveAlt": "화로 위 토기 냄비에 커리 잎을 넣는 요리사, 옆에는 작은 그릇에 담긴 향신료",
+      "sampleCaption": "이제 후추, 마늘, 생강을 함께 빻으세요."
+    },
+    "regions": {
+      "title": "지역마다 다른 부엌",
+      "intro": "섬 곳곳에서 유명한 음식을, 그 음식을 만들며 자란 사람들에게 배워 보세요.",
+      "label": "지역",
+      "areas": {
+        "north": "북부",
+        "hill": "고원 지대",
+        "west": "서부",
+        "south": "남부",
+        "east": "동부"
+      },
+      "dishes": {
+        "jaffna": "게 커리, 오디얄 쿨, 호퍼",
+        "kandy": "키리바트, 카붐, 명절 과자",
+        "colombo": "코투, 쇼트 이츠, 람프라이스",
+        "galle": "암불 티얄, 폴 삼볼",
+        "batticaloa": "타밀 가정식, 해산물"
+      },
+      "alts": {
+        "jaffna": "가장자리가 레이스처럼 바삭한 에그 호퍼",
+        "kandy": "루누 미리스를 곁들인 마름모꼴 키리바트(우유 밥)",
+        "colombo": "치킨 코투 로티 한 접시",
+        "galle": "토기 냄비에 담긴 진하고 새콤한 생선 암불 티얄",
+        "batticaloa": "엮은 쟁반 위의 둥지 모양 스트링 호퍼"
+      }
+    },
+    "fair": {
+      "badge": "요리사에게 공정하게",
+      "title": "수익의 대부분은 가르치는 사람에게",
+      "body": "요리사는 가격과 시간을 직접 정하고, 생각하는 언어로 가르치며, 클래스마다 {share}를 받아요.",
+      "cta": "Rasa에서 가르치기",
+      "whereTitle": "{price} 클래스 금액의 행방",
+      "cook": "요리사",
+      "rasa": "Rasa(플랫폼, 자막, 결제)",
+      "note": "수강생은 결제할 때 {fee} 서비스 수수료({amount})도 내요. Pro 회원은 {discount} 덜 내지만, 요리사의 몫은 그대로예요."
+    },
+    "plans": {
+      "title": "무료로 시작하고, 자주 요리한다면 Pro",
+      "intro": "무료로 가입하고 음식 스캔을 시작하세요.",
+      "compare": "요금제 비교"
+    },
+    "languages": {
+      "title": "{count}개 언어 자막",
+      "body": "예약할 때 언어를 고르고, 클래스 중에도 언제든 바꿀 수 있어요."
+    }
+  },
+  "legal": {
+    "policies": {
+      "privacy": {
+        "title": "개인정보 처리방침",
+        "navLabel": "개인정보 처리방침",
+        "summary": "우리가 수집하는 정보, 그 이유, 그리고 선택할 수 있는 사항."
+      },
+      "terms": {
+        "title": "서비스 약관",
+        "navLabel": "서비스 약관",
+        "summary": "Rasa 이용, 클래스 예약, 가르치기에 관한 규칙."
+      },
+      "refunds": {
+        "title": "환불 및 취소 정책",
+        "navLabel": "환불 및 취소",
+        "summary": "나 또는 요리사가 참석하지 못할 때 어떻게 되는지."
+      },
+      "cookies": {
+        "title": "쿠키 정책",
+        "navLabel": "쿠키 정책",
+        "summary": "Rasa가 사용하는 작은 파일과 로컬 저장소."
+      }
+    },
+    "nav": "정책",
+    "lastUpdated": "최종 업데이트: <date/>",
+    "sampleNote": "이 프로토타입을 위해 작성한 예시 정책이에요. 출시 전에 자격을 갖춘 변호사의 검토를 받으세요.",
+    "englishOnly": "이 정책은 현재 영어로만 제공돼요. 영어 원문이 적용돼요.",
+    "questions": "이 정책에 대해 궁금한 점이 있으신가요? <email/>(으)로 문의하세요."
+  }
+}

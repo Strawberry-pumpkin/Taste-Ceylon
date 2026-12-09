@@ -10,6 +10,7 @@ import { createBrowserSupabaseClient } from "@/lib/supabase/client";
 import { safeNextPath } from "@/lib/supabase/config";
 import { friendlyAuthError } from "@/lib/supabase/errors";
 import { evaluatePassword, isPasswordValid } from "@/lib/supabase/password";
+import { useLang, useMessages } from "@/lib/i18n/client";
 
 type SignupFormProps = {
   initialWants: "learn" | "teach";
@@ -24,6 +25,10 @@ export function SignupForm({
   completeOAuth,
   supabaseReady,
 }: SignupFormProps) {
+  const messages = useMessages();
+  const t = messages.auth.signup;
+  const login = messages.auth.login;
+  const uiLang = useLang();
   const router = useRouter();
   const safeNext = safeNextPath(nextPath, "/");
 
@@ -31,7 +36,8 @@ export function SignupForm({
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [city, setCity] = useState("");
-  const [lang, setLang] = useState("en");
+  // Captions start in the interface language; people can pick another.
+  const [lang, setLang] = useState<string>(uiLang);
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -46,7 +52,7 @@ export function SignupForm({
     if (wants === "teach") {
       const res = await becomeCookAction("/studio");
       if (!res.ok) {
-        setError(res.error ?? "Could not finish setting up your cook profile.");
+        setError(res.error ?? t.setupFailed);
         setBusy(false);
       }
       return;
@@ -79,7 +85,7 @@ export function SignupForm({
       options: { redirectTo },
     });
     if (oauthErr) {
-      setError(friendlyAuthError(oauthErr.message));
+      setError(friendlyAuthError(oauthErr.message, messages.authErrors));
       setBusy(false);
     }
   }
@@ -89,15 +95,15 @@ export function SignupForm({
     setError(null);
 
     if (!fullName.trim()) {
-      setError("Enter your full name.");
+      setError(t.enterName);
       return;
     }
     if (!email.trim()) {
-      setError("Enter your email address.");
+      setError(t.enterEmail);
       return;
     }
     if (!passwordOk) {
-      setError("Make sure your password meets all three rules below.");
+      setError(t.passwordRules);
       return;
     }
 
@@ -111,7 +117,7 @@ export function SignupForm({
         lang,
       });
       if (!res.ok) {
-        setError(res.error ?? "Could not create account.");
+        setError(res.error ?? t.failed);
         setBusy(false);
         return;
       }
@@ -140,7 +146,7 @@ export function SignupForm({
     });
 
     if (signUpErr) {
-      setError(friendlyAuthError(signUpErr.message));
+      setError(friendlyAuthError(signUpErr.message, messages.authErrors));
       setBusy(false);
       return;
     }
@@ -162,36 +168,36 @@ export function SignupForm({
 
   const roleCards = (
     <fieldset className="space-y-2">
-      <legend className="text-sm font-semibold text-ink">How will you use Rasa?</legend>
+      <legend className="text-sm font-semibold text-ink">{t.howUse}</legend>
       <div className="grid grid-cols-2 gap-3">
         <button
           type="button"
           aria-pressed={wants === "learn"}
           onClick={() => setWants("learn")}
-          className={`flex min-h-20 flex-col items-start gap-1.5 rounded-r2 border p-3.5 text-left transition-colors duration-150 ${
+          className={`flex min-h-20 flex-col items-start gap-1.5 rounded-r2 border p-3.5 text-start transition-colors duration-150 ${
             wants === "learn"
               ? "border-leaf bg-card ring-2 ring-leaf"
               : "border-line bg-card hover:border-mute"
           }`}
         >
           <UserIcon className={`size-5 ${wants === "learn" ? "text-leaf" : "text-mute"}`} />
-          <span className="text-base font-semibold text-ink">Learn cooking</span>
-          <span className="text-cap text-mute">Recipes, scan &amp; classes</span>
+          <span className="text-base font-semibold text-ink">{t.learnTitle}</span>
+          <span className="text-cap text-mute">{t.learnBody}</span>
         </button>
 
         <button
           type="button"
           aria-pressed={wants === "teach"}
           onClick={() => setWants("teach")}
-          className={`flex min-h-20 flex-col items-start gap-1.5 rounded-r2 border p-3.5 text-left transition-colors duration-150 ${
+          className={`flex min-h-20 flex-col items-start gap-1.5 rounded-r2 border p-3.5 text-start transition-colors duration-150 ${
             wants === "teach"
               ? "border-leaf bg-card ring-2 ring-leaf"
               : "border-line bg-card hover:border-mute"
           }`}
         >
           <ChefHatIcon className={`size-5 ${wants === "teach" ? "text-leaf" : "text-mute"}`} />
-          <span className="text-base font-semibold text-ink">Teach as a cook</span>
-          <span className="text-cap text-mute">Host classes, keep 85%</span>
+          <span className="text-base font-semibold text-ink">{t.teachTitle}</span>
+          <span className="text-cap text-mute">{t.teachBody}</span>
         </button>
       </div>
     </fieldset>
@@ -213,7 +219,7 @@ export function SignupForm({
           onClick={handleCompleteOAuth}
           className="inline-flex h-13 w-full items-center justify-center rounded-btn bg-leaf px-6 text-base font-semibold text-on-dark transition-colors duration-150 hover:bg-leaf-deep disabled:opacity-60"
         >
-          {busy ? "Saving…" : wants === "teach" ? "Continue to Chef studio" : "Start exploring Rasa"}
+          {busy ? t.saving : wants === "teach" ? t.continueStudio : t.startExploring}
         </button>
       </div>
     );
@@ -223,7 +229,7 @@ export function SignupForm({
     <div className="space-y-5">
       {!supabaseReady ? (
         <div role="note" className="rounded-r2 border border-note-line bg-note p-3.5 text-sm text-note-ink">
-          Local preview mode: creating an account stores your Learner or Cook role in a local session cookie until Supabase keys are connected.
+          {t.previewNote}
         </div>
       ) : null}
 
@@ -260,7 +266,7 @@ export function SignupForm({
 
       <div className="flex items-center gap-3">
         <span className="h-px flex-1 bg-line" />
-        <span className="text-cap text-mute">or sign up with email</span>
+        <span className="text-cap text-mute">{t.orEmail}</span>
         <span className="h-px flex-1 bg-line" />
       </div>
 
@@ -269,7 +275,7 @@ export function SignupForm({
 
         <div>
           <label htmlFor="signup-name" className="block text-sm font-semibold text-ink">
-            Full name
+            {t.fullName}
           </label>
           <input
             id="signup-name"
@@ -278,14 +284,14 @@ export function SignupForm({
             required
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
-            placeholder="Amaya Perera"
+            placeholder={t.namePlaceholder}
             className="mt-1.5 h-13 w-full rounded-r1 border border-line bg-card px-4 text-base text-ink placeholder:text-mute"
           />
         </div>
 
         <div>
           <label htmlFor="signup-email" className="block text-sm font-semibold text-ink">
-            Email address
+            {login.email}
           </label>
           <input
             id="signup-email"
@@ -294,7 +300,7 @@ export function SignupForm({
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@example.com"
+            placeholder={login.emailPlaceholder}
             className="mt-1.5 h-13 w-full rounded-r1 border border-line bg-card px-4 text-base text-ink placeholder:text-mute"
           />
         </div>
@@ -302,7 +308,7 @@ export function SignupForm({
         <div className="grid grid-cols-1 gap-4 desk:grid-cols-2">
           <div>
             <label htmlFor="signup-lang" className="block text-sm font-semibold text-ink">
-              Caption language
+              {t.captionLanguage}
             </label>
             <select
               id="signup-lang"
@@ -320,7 +326,7 @@ export function SignupForm({
 
           <div>
             <label htmlFor="signup-city" className="block text-sm font-semibold text-ink">
-              City <span className="font-normal text-mute">(optional)</span>
+              {t.city} <span className="font-normal text-mute">{t.optional}</span>
             </label>
             <input
               id="signup-city"
@@ -328,7 +334,7 @@ export function SignupForm({
               autoComplete="address-level2"
               value={city}
               onChange={(e) => setCity(e.target.value)}
-              placeholder={wants === "teach" ? "Kandy" : "London"}
+              placeholder={wants === "teach" ? t.cityTeach : t.cityLearn}
               className="mt-1.5 h-13 w-full rounded-r1 border border-line bg-card px-4 text-base text-ink placeholder:text-mute"
             />
           </div>
@@ -336,7 +342,7 @@ export function SignupForm({
 
         <div>
           <label htmlFor="signup-password" className="block text-sm font-semibold text-ink">
-            Password
+            {login.password}
           </label>
           <div className="relative mt-1.5">
             <input
@@ -346,19 +352,19 @@ export function SignupForm({
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Create a password"
-              className="h-13 w-full rounded-r1 border border-line bg-card pl-4 pr-16 text-base text-ink placeholder:text-mute"
+              placeholder={t.passwordPlaceholder}
+              className="h-13 w-full rounded-r1 border border-line bg-card ps-4 pe-16 text-base text-ink placeholder:text-mute"
             />
             <button
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
-              className="absolute right-2 top-1/2 inline-flex h-9 -translate-y-1/2 items-center rounded-r1 px-2.5 text-sm font-semibold text-mute hover:text-ink"
+              className="absolute end-2 top-1/2 inline-flex h-9 -translate-y-1/2 items-center rounded-r1 px-2.5 text-sm font-semibold text-mute hover:text-ink"
             >
-              {showPassword ? "Hide" : "Show"}
+              {showPassword ? login.hide : login.show}
             </button>
           </div>
 
-          <ul aria-label="Password rules" className="mt-2.5 space-y-1.5">
+          <ul aria-label={t.passwordRulesLabel} className="mt-2.5 space-y-1.5">
             {passwordRules.map((rule) => (
               <li
                 key={rule.id}
@@ -374,7 +380,7 @@ export function SignupForm({
                 >
                   {rule.met ? <CheckIcon className="size-3" /> : null}
                 </span>
-                <span>{rule.label}</span>
+                <span>{messages.passwordRules[rule.id]}</span>
               </li>
             ))}
           </ul>
@@ -391,18 +397,14 @@ export function SignupForm({
           disabled={busy}
           className="inline-flex h-13 w-full items-center justify-center rounded-btn bg-leaf px-6 text-base font-semibold text-on-dark transition-colors duration-150 hover:bg-leaf-deep disabled:opacity-60"
         >
-          {busy
-            ? "Creating account…"
-            : wants === "teach"
-              ? "Create cook account"
-              : "Create learner account"}
+          {busy ? t.creating : wants === "teach" ? t.createCook : t.createLearner}
         </button>
       </form>
 
       <p className="border-t border-line pt-4 text-sm text-mute">
-        Already have an account?{" "}
+        {t.haveAccount}{" "}
         <Link href="/login" className="font-semibold text-leaf underline underline-offset-2 hover:no-underline">
-          Log in
+          {t.logIn}
         </Link>
       </p>
     </div>

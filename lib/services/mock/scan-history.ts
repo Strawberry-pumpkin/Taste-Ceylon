@@ -1,6 +1,7 @@
 import type { DishRecognition } from "../dish-recognizer";
 import { SCAN_RETENTION_DAYS, type ScanHistory, type ScanRecord } from "../scan-history";
 import { toThumbnail } from "../scan-thumbnail";
+import { randomUUID } from "@/lib/uuid";
 
 // Scans kept on this device: used when Supabase is not configured (local preview).
 // Starts empty: only real scans made on this device appear.
@@ -70,7 +71,7 @@ export const mockScanHistory: ScanHistory = {
 
   async add({ photo, result }: { photo: Blob; result: DishRecognition }) {
     const record: ScanRecord = {
-      id: crypto.randomUUID(),
+      id: randomUUID(),
       scannedAt: new Date().toISOString(),
       photoUrl: await toThumbnailDataUrl(photo),
       result,

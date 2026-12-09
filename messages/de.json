@@ -1,0 +1,692 @@
+{
+  "meta": {
+    "description": "Sri-lankische Küche: Rezepte, ein Gerichte-Scanner und Live-Kurse mit sri-lankischen Köchinnen und Köchen, in deiner Sprache."
+  },
+  "common": {
+    "homeLabel": "Rasa, Startseite",
+    "back": "Zurück",
+    "close": "Schließen",
+    "opensInNewTab": "(öffnet in einem neuen Tab)",
+    "logIn": "Anmelden",
+    "signOut": "Abmelden"
+  },
+  "nav": {
+    "main": "Hauptmenü",
+    "home": "Start",
+    "recipes": "Rezepte",
+    "liveClasses": "Live-Kurse",
+    "myClasses": "Meine Kurse",
+    "about": "Über uns",
+    "scan": "Scannen",
+    "classes": "Kurse",
+    "profile": "Profil",
+    "chefStudio": "Koch-Studio",
+    "newClass": "Neuer Kurs",
+    "teachOnRasa": "Auf Rasa unterrichten",
+    "scanADish": "Gericht scannen",
+    "yourProfile": "Dein Profil, {name}"
+  },
+  "language": {
+    "current": "Sprache: {name}",
+    "choose": "Sprache wählen",
+    "title": "Sprache",
+    "captionLanguage": "Untertitelsprache",
+    "captionCurrent": "Untertitelsprache: {name}",
+    "captionDescription": "Was die Köchin oder der Koch sagt, wird live per KI in diese Sprache übersetzt.",
+    "search": "Sprachen suchen",
+    "noMatch": "Keine Sprache passt zu „{query}“."
+  },
+  "footer": {
+    "tagline": "Sri-lankische Küche: Rezepte, ein Gerichte-Scanner und Live-Kurse mit sri-lankischen Köchinnen und Köchen, in deiner Sprache.",
+    "explore": "Entdecken",
+    "company": "Unternehmen",
+    "legal": "Rechtliches",
+    "contact": "Kontakt",
+    "recipes": "Rezepte",
+    "liveClasses": "Live-Kurse",
+    "scanADish": "Gericht scannen",
+    "teachOnRasa": "Auf Rasa unterrichten",
+    "aboutRasa": "Über Rasa",
+    "helpFaq": "Hilfe & FAQ",
+    "staffSignIn": "Team-Anmeldung",
+    "privacy": "Datenschutzerklärung",
+    "terms": "Nutzungsbedingungen",
+    "refunds": "Erstattungen & Stornierungen",
+    "cookies": "Cookie-Richtlinie",
+    "address": "Colombo 03, Sri Lanka",
+    "hours": "Mo. bis Sa., 9 bis 18 Uhr (Zeit in Sri Lanka)",
+    "rights": "© {year} Rasa. Alle Rechte vorbehalten.",
+    "pricesInUsd": "Preise in US-Dollar",
+    "sampleContact": "Beispiel-Kontaktdaten"
+  },
+  "homeMenu": {
+    "menu": "Menü",
+    "aboutTitle": "Über Rasa",
+    "aboutBody": "Unsere Geschichte und wie die Kurse funktionieren",
+    "teachTitle": "Auf Rasa unterrichten",
+    "teachBody": "Gib bezahlte Kurse in deiner eigenen Sprache",
+    "helpTitle": "Hilfe und Kontakt",
+    "helpBody": "FAQ, E-Mail, Telefon und WhatsApp",
+    "profileTitle": "Dein Profil",
+    "profileBody": "Kurse, gespeicherte Rezepte, Einstellungen",
+    "installTitle": "App installieren",
+    "installBody": "Rasa zum Home-Bildschirm hinzufügen",
+    "legal": "Rechtliches",
+    "installSheetTitle": "Rasa installieren",
+    "installStep1": "Tippe in der Browserleiste auf <share/> Teilen",
+    "installStep2": "Wähle <b>Zum Home-Bildschirm</b>. Eventuell musst du zuerst auf <b>Mehr anzeigen</b> tippen.",
+    "installStep3": "Lass <b>Als Web-App öffnen</b> aktiviert und tippe dann auf <b>Hinzufügen</b>",
+    "installAfter": "Rasa öffnet sich dann vom Home-Bildschirm aus im Vollbild, und besuchte Seiten funktionieren offline."
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "goHome": "Zur Startseite"
+  },
+  "offline": {
+    "title": "Du bist offline",
+    "body": "Prüfe deine Verbindung und versuche es erneut. Bereits geöffnete Seiten funktionieren weiterhin offline.",
+    "tryAgain": "Erneut versuchen",
+    "goHome": "Zur Startseite"
+  },
+  "home": {
+    "heroAlt": "Reis und Curry, Egg Hoppers, Dhal und Pol Sambol auf einem dunklen Schiefertisch",
+    "title": "Was kochen wir heute?",
+    "intro": "Rezepte aus allen Ecken der Insel, ein Scanner, der jedes Gericht auf einem Foto erkennt, und Live-Kurse mit sri-lankischen Köchinnen und Köchen in deiner Sprache.",
+    "search": "Gerichte oder Zutaten suchen",
+    "identifyTitle": "Gericht erkennen",
+    "identifyBody": "Fotografiere einen Teller und erfahre, was es ist, was drin ist und wie man es zubereitet.",
+    "scanADish": "Gericht scannen",
+    "greeting": "Ayubowan,",
+    "welcome": "Willkommen bei Rasa, {name}",
+    "viewProfile": "Profil ansehen",
+    "popularDishes": "Beliebte Gerichte",
+    "classesThisWeek": "Live-Kurse diese Woche",
+    "seeAll": "Alle ansehen",
+    "seeAllRecipes": "Rezepte",
+    "seeAllClasses": "Live-Kurse"
+  },
+  "cards": {
+    "time": "Zeit:",
+    "spice": "Schärfe:",
+    "rated": "Mit {rating} von 5 bewertet",
+    "length": "Dauer:",
+    "nextSession": "Nächster Termin:",
+    "price": "Preis:"
+  },
+  "spice": {
+    "levels": [
+      "Mild",
+      "Mittel",
+      "Scharf",
+      "Sehr scharf"
+    ]
+  },
+  "recipes": {
+    "metaTitle": "Rezepte",
+    "metaDescription": "Sri-lankische Rezepte: Reis & Curry, Hoppers, Sambols, Streetfood und Süßes.",
+    "title": "Rezepte",
+    "count": {
+      "one": "{count} Gericht",
+      "other": "{count} Gerichte"
+    },
+    "search": "Gerichte oder Zutaten suchen",
+    "filter": "Rezepte filtern",
+    "all": "Alle",
+    "saved": "Gespeichert",
+    "scanned": "Gescannt",
+    "categories": {
+      "rice": "Reis",
+      "curries": "Currys",
+      "hoppers": "Hoppers",
+      "street-food": "Streetfood",
+      "sambols": "Sambols",
+      "sweets": "Süßes"
+    },
+    "allRecipes": "Alle Rezepte",
+    "removed": "{name} entfernt",
+    "removeFailed": "{name} konnte nicht entfernt werden. Versuche es erneut.",
+    "undo": "Rückgängig",
+    "noSavedTitle": "Noch keine gespeicherten Rezepte",
+    "noSavedBody": "Tippe auf das Herz bei einem Gericht, um es hier zu behalten.",
+    "noMatchTitle": "Keine passenden Gerichte",
+    "noMatchBody": "Versuche es mit einem anderen Gericht oder einer anderen Zutat.",
+    "showAll": "Alle Rezepte anzeigen",
+    "save": "{name} speichern",
+    "unsave": "{name} aus Gespeichert entfernen",
+    "scannedTitle": "Gescannte Gerichte",
+    "loading": "Wird geladen",
+    "scannedEmpty": "Gescannte Gerichte werden hier 30 Tage lang aufbewahrt",
+    "scannedKept": "Jedes gescannte Gericht wird hier aufbewahrt",
+    "scanCount": {
+      "one": "{count} Scan",
+      "other": "{count} Scans"
+    },
+    "seeAll": "Alle ansehen",
+    "seeAllScanned": "gescannte Gerichte",
+    "scannedNoMatch": "Keine gescannten Gerichte passen zu „{query}“.",
+    "scanADish": "Gericht scannen",
+    "yourPhotoOf": "Dein Foto von {name}",
+    "removeScan": "{name} aus gescannten Gerichten entfernen",
+    "remove": "Entfernen"
+  },
+  "recipe": {
+    "tabsLabel": "Rezept",
+    "ingredients": "Zutaten",
+    "method": "Zubereitung",
+    "classes": "Kurse",
+    "classCount": {
+      "one": "{count} Kurs",
+      "other": "{count} Kurse"
+    },
+    "servings": "Portionen",
+    "servingsLabel": "Portionen",
+    "fewerServings": "Weniger Portionen",
+    "moreServings": "Mehr Portionen",
+    "gathered": "{done} von {total} bereit",
+    "serves": "Für {count} Personen",
+    "dietAllergens": "Ernährung und Allergene",
+    "learnLive": "Live mit einem Koch lernen",
+    "findClass": "Live-Kurs finden",
+    "loading": "Rezept wird geladen",
+    "noClassesTitle": "Noch keine Live-Kurse für {dish}",
+    "noClassesBody": "Jede Woche kommen neue Kurse dazu. Sieh dir an, was gerade läuft.",
+    "seeAllClasses": "Alle Live-Kurse ansehen",
+    "classesIntro": "Koche {dish} mit einer sri-lankischen Köchin oder einem Koch, mit Live-Untertiteln in deiner Sprache.",
+    "step": "Schritt {number}: als erledigt markieren",
+    "stepDone": "Schritt {number}, erledigt: als nicht erledigt markieren",
+    "startTimer": "{minutes}-Minuten-Timer starten",
+    "timesUp": "Zeit ist um",
+    "reset": "Zurücksetzen",
+    "pause": "Pause",
+    "resume": "Weiter",
+    "stepTimer": "Timer für Schritt {number},",
+    "timerFinished": "Timer für Schritt {number} abgelaufen"
+  },
+  "scan": {
+    "title": "Gericht scannen",
+    "newScan": "Neuer Scan",
+    "yourPhoto": "Dein Foto vom Gericht",
+    "pointAtPlate": "Auf einen Teller richten",
+    "goodLight": "Gutes Licht und das ganze Gericht im Bild funktionieren am besten",
+    "scanning": "Wird gescannt…",
+    "takePhoto": "Foto aufnehmen",
+    "upload": "Hochladen",
+    "noPhoto": "Kein Foto zur Hand? Probier eins von diesen",
+    "samples": {
+      "rice": "Reis und Curry",
+      "fishAmbul": "Fish Ambul Thiyal",
+      "dhal": "Dhal-Curry",
+      "stringHoppers": "String Hoppers"
+    },
+    "scanSample": "Beispielfoto scannen: {dish}",
+    "scanningYourPhoto": "Dein Foto wird gescannt",
+    "found": "{name} erkannt",
+    "tryAgain": "Erneut versuchen",
+    "hint": "Das Modell von Rasa erkennt sri-lankische Gerichte und ihre regionalen Varianten und nennt wahrscheinliche Zutaten und Allergene.",
+    "freeLeft": {
+      "one": "Noch <count/> kostenloser Scan diesen Monat. Mit <pro>Pro</pro> bekommst du {proLimit}.",
+      "other": "Noch <count/> kostenlose Scans diesen Monat. Mit <pro>Pro</pro> bekommst du {proLimit}."
+    },
+    "proLeft": {
+      "one": "Noch <count/> Pro-Scan diesen Monat.",
+      "other": "Noch <count/> Pro-Scans diesen Monat."
+    },
+    "countOf": "{remaining} von {limit}",
+    "freeUsedTitle": "Du hast deine {limit} kostenlosen Scans für diesen Monat verbraucht",
+    "freeUsedBody": "Mit Pro bekommst du {proLimit} Scans im Monat und Rabatt auf Live-Kurse. Kostenlose Scans gibt es am 1. wieder.",
+    "seePro": "Pro ansehen",
+    "proUsedTitle": "Du hast deine {limit} Pro-Scans für diesen Monat verbraucht",
+    "proUsedBody": "Deine Scans gibt es am 1. des nächsten Monats wieder.",
+    "looksLike": "Sieht aus wie",
+    "match": "Übereinstimmung",
+    "whatsInIt": "Was drin ist",
+    "allergensAndSpice": "Allergene und Schärfe",
+    "contains": "Enthält {allergen}",
+    "noAllergens": "Keine häufigen Allergene erkannt",
+    "spiceLevel": "Schärfegrad:",
+    "couldAlsoBe": "Könnte auch sein",
+    "aiWarning": "KI-Ergebnisse können falsch sein. Prüfe die Allergene, bevor du isst.",
+    "errors": {
+      "notConnected": "Das Scannen ist noch nicht verbunden.",
+      "generic": "Etwas ist schiefgelaufen. Prüfe deine Verbindung und versuche es erneut.",
+      "unreadable": "Dieses Foto konnten wir nicht lesen. Versuche es mit JPEG oder PNG.",
+      "sample": "Dieses Beispiel konnten wir nicht laden.",
+      "choosePhoto": "Bitte wähle ein Foto.",
+      "fileType": "Dieser Dateityp wird nicht unterstützt. Versuche es mit JPEG oder PNG.",
+      "tooLarge": "Dieses Foto ist zu groß. Versuche es mit einem kleineren.",
+      "signIn": "Bitte melde dich an, um ein Gericht zu scannen.",
+      "suspended": "Dein Konto ist gesperrt, daher ist das Scannen deaktiviert.",
+      "unavailable": "Das Scannen funktioniert gerade nicht. Bitte versuche es gleich noch einmal.",
+      "proUsed": "Du hast deine Pro-Scans für diesen Monat verbraucht. Am 1. gibt es neue.",
+      "freeUsed": "Du hast deine kostenlosen Scans für diesen Monat verbraucht. Mit Pro bekommst du mehr.",
+      "notRecognised": "Gericht nicht erkannt. Versuche es mit einem Foto eines Tellers bei gutem Licht."
+    }
+  },
+  "plans": {
+    "title": "Tarife",
+    "intro": "Zum Scannen brauchst du ein kostenloses Konto.",
+    "names": {
+      "free": "Kostenlos",
+      "pro": "Pro"
+    },
+    "perMonth": "{price} im Monat",
+    "yourPlan": "Dein Tarif",
+    "scansPerMonth": "{count} Gerichte-Scans im Monat",
+    "everyRecipe": "Alle Rezepte, mit Schritt-Timern",
+    "fullPrice": "Live-Kurse zum vollen Preis buchen",
+    "discount": "{percent} Rabatt auf jeden Live-Kurs",
+    "upgrade": "Auf Pro upgraden",
+    "paymentsNotConnected": "Zahlungen sind noch nicht verbunden.",
+    "signInToUpgrade": "Zum Upgraden anmelden",
+    "learnersOnly": "Pro gibt es nur für Lernenden-Konten.",
+    "manage": "Abo verwalten",
+    "status": {
+      "welcome": "Willkommen bei Pro. Deine zusätzlichen Scans und dein Kursrabatt sind bereit.",
+      "confirming": "Wir bestätigen gerade deine Zahlung. Das kann eine Minute dauern: Lade die Seite neu, um nachzusehen.",
+      "alreadyPro": "Du hast bereits Pro.",
+      "checkoutError": "Wir konnten die Zahlung nicht starten. Bitte versuch es noch einmal.",
+      "billingError": "Wir konnten deine Abrechnungsseite nicht öffnen. Bitte versuch es noch einmal.",
+      "noSubscription": "Für dieses Konto gibt es noch kein Abo zu verwalten."
+    }
+  },
+  "pages": {
+    "liveClasses": "Live-Kurse",
+    "class": "Kurs",
+    "checkout": "Kasse",
+    "bookingConfirmed": "Buchung bestätigt"
+  },
+  "authErrors": {
+    "generic": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+    "credentials": "Falsche E-Mail oder falsches Passwort. Prüfe deine Angaben oder setze dein Passwort zurück.",
+    "notConfirmed": "Bestätige zuerst deine E-Mail mit dem 6-stelligen Code, den wir dir geschickt haben.",
+    "exists": "Mit dieser E-Mail gibt es bereits ein Konto. Melde dich stattdessen an.",
+    "expired": "Dieser Code ist abgelaufen. Fordere einen neuen 6-stelligen Code an.",
+    "codeMismatch": "Dieser Code stimmt nicht. Prüfe die 6 Ziffern und versuche es erneut.",
+    "totpMismatch": "Dieser 6-stellige Authenticator-Code stimmt nicht. Warte auf den nächsten Code und versuche es erneut.",
+    "rateLimit": "Gerade zu viele Versuche. Warte eine Minute und versuche es erneut.",
+    "weakPassword": "Wähle ein stärkeres Passwort, das alle drei Regeln unten erfüllt.",
+    "network": "Der Server ist nicht erreichbar. Prüfe deine Internetverbindung und versuche es erneut.",
+    "fallback": "Dieser Schritt hat nicht geklappt. Bitte prüfe deine Angaben und versuche es erneut."
+  },
+  "passwordRules": {
+    "length": "Mindestens 8 Zeichen",
+    "number": "Enthält eine Zahl",
+    "mixed": "Groß- und Kleinbuchstaben oder ein Sonderzeichen"
+  },
+  "profile": {
+    "fallbackTitle": "Dein Profil",
+    "signedIn": "Angemeldet",
+    "roles": {
+      "learner": "Lernende Person",
+      "cook": "Koch",
+      "moderator": "Moderation",
+      "support": "Support",
+      "admin": "Admin"
+    },
+    "openStudio": "Koch-Studio öffnen",
+    "uploading": "Wird hochgeladen…",
+    "changePhoto": "Foto ändern",
+    "detailsSettings": "Angaben & Einstellungen",
+    "fullName": "Vollständiger Name",
+    "city": "Stadt",
+    "cityPlaceholder": "Colombo",
+    "captionLanguage": "Sprache der Live-Untertitel",
+    "email": "E-Mail",
+    "saving": "Wird gespeichert…",
+    "saveChanges": "Änderungen speichern",
+    "changePassword": "Passwort ändern",
+    "newPassword": "Neues Passwort",
+    "updating": "Wird aktualisiert…",
+    "updatePassword": "Passwort aktualisieren",
+    "signOut": "Abmelden",
+    "myClasses": "Meine Kurse",
+    "browseClasses": "Kurse durchsuchen",
+    "noBookings": "Noch keine gebuchten Kurse.",
+    "liveClass": "Live-Kurs",
+    "statuses": {
+      "paid": "Bezahlt",
+      "pending": "Ausstehend",
+      "cancelled": "Storniert",
+      "refunded": "Erstattet",
+      "confirmed": "Bestätigt"
+    },
+    "savedRecipes": "Gespeicherte Rezepte",
+    "allRecipes": "Alle Rezepte",
+    "noSaved": "Tippe bei einem Rezept auf das Herz, um es hier zu speichern.",
+    "helpPolicies": "Hilfe & Richtlinien",
+    "reportProblem": "Problem melden",
+    "reportPlaceholder": "Sag unserem Moderationsteam, wenn in einem Kurs etwas schiefgelaufen ist…",
+    "sending": "Wird gesendet…",
+    "sendReport": "Meldung senden",
+    "refundPolicy": "Erstattungsrichtlinie",
+    "privacy": "Datenschutz",
+    "staffSignIn": "Team-Anmeldung",
+    "previewMode": "Vorschaumodus aktiv (lokale Cookies).",
+    "saved": "Profilangaben gespeichert.",
+    "saveFailed": "Profil konnte nicht gespeichert werden.",
+    "avatarPreview": "Vorschaumodus: Profilfotos landen nach der Verbindung in Supabase Storage (avatars/<id>.jpg).",
+    "avatarFailed": "Foto konnte nicht hochgeladen werden. Versuche JPEG oder PNG unter 2 MB.",
+    "avatarUpdated": "Profilfoto aktualisiert.",
+    "passwordRulesUnmet": "Wähle ein Passwort, das alle drei Regeln erfüllt.",
+    "passwordPreview": "Vorschaumodus: Passwortänderungen laufen nach der Verbindung über Supabase Auth.",
+    "passwordUpdated": "Passwort aktualisiert.",
+    "reportSent": "Meldung an die Moderation von Rasa gesendet.",
+    "reportFailed": "Meldung konnte nicht gesendet werden.",
+    "plan": {
+      "title": "Dein Tarif",
+      "proSummary": "{price} im Monat · {proScans} Scans im Monat und {discount} Rabatt auf Live-Kurse.",
+      "freeSummary": "{freeScans} Scans im Monat. Mit Pro bekommst du {proScans} und {discount} Rabatt auf Live-Kurse.",
+      "renews": "Verlängert sich am {date}.",
+      "ends": "Endet am {date}. Es verlängert sich nicht.",
+      "paymentFailed": "Deine letzte Zahlung ist nicht durchgegangen, deshalb hast du jetzt Kostenlos. Aktualisiere deine Karte, um Pro zurückzubekommen.",
+      "updateCard": "Karte aktualisieren",
+      "scansThisMonth": "Scans diesen Monat",
+      "usedOf": "{used} von {limit}",
+      "scansReturn": "Scans gibt es am 1. jedes Monats wieder.",
+      "manage": "Tarif verwalten",
+      "seePro": "Pro ansehen"
+    },
+    "errors": {
+      "signInRequired": "Anmeldung erforderlich.",
+      "nameEmpty": "Der Name darf nicht leer sein.",
+      "unavailable": "Der Dienst ist nicht verfügbar. Bitte versuche es später erneut.",
+      "saveFailed": "Profiländerungen konnten nicht gespeichert werden.",
+      "describeProblem": "Beschreibe zuerst das Problem.",
+      "reportFailed": "Meldung konnte nicht gesendet werden."
+    }
+  },
+  "auth": {
+    "frame": {
+      "photoAlt": "Sri-lankisches Reis-und-Curry-Buffet auf dunklem Schiefer",
+      "caption": "Koche mit sri-lankischen Hobbyköchinnen und -köchen, live in deine Sprache übersetzt.",
+      "back": "Zurück zu Rasa",
+      "facts": "Live-Untertitel in 12 Sprachen · Köche behalten 85 %"
+    },
+    "login": {
+      "title": "Willkommen zurück",
+      "subtitle": "Melde dich an, um Live-Kurse zu buchen, Rezepte zu speichern oder das Koch-Studio zu öffnen.",
+      "photoAlt": "Sri-lankischer Reis mit Curry und Sambol",
+      "callbackFailed": "Die Anmeldung konnte nicht abgeschlossen werden. Bitte versuche es erneut.",
+      "enterEmailPassword": "Gib deine E-Mail und dein Passwort ein.",
+      "failed": "Anmeldung fehlgeschlagen.",
+      "previewTitle": "Lokaler Vorschaumodus",
+      "previewBody": "Die Supabase-Umgebungsschlüssel sind noch nicht gesetzt. Wähle unten eine Rolle oder gib eine beliebige E-Mail ein, um die angemeldete Ansicht auszuprobieren.",
+      "learner": "Lernende Person",
+      "cook": "Koch",
+      "orEmail": "oder mit E-Mail",
+      "email": "E-Mail-Adresse",
+      "emailPlaceholder": "du@beispiel.de",
+      "password": "Passwort",
+      "forgot": "Passwort vergessen?",
+      "passwordPlaceholder": "Gib dein Passwort ein",
+      "show": "Anzeigen",
+      "hide": "Verbergen",
+      "loggingIn": "Wird angemeldet…",
+      "logIn": "Anmelden",
+      "newToRasa": "Neu bei Rasa?",
+      "createAccount": "Konto erstellen",
+      "teamMember": "Teil des Rasa-Teams?",
+      "staffSignIn": "Team-Anmeldung"
+    },
+    "signup": {
+      "title": "Bei Rasa mitmachen",
+      "subtitle": "Erstelle dein Konto zum Lernen oder Unterrichten. Dein Profil speichert deine Rolle und Sprache.",
+      "completeTitle": "Noch ein kurzer Schritt",
+      "completeSubtitle": "Sag uns, ob du sri-lankisches Kochen lernen oder eigene Kurse geben möchtest.",
+      "photoAlt": "Knusprige sri-lankische Egg Hoppers mit Sambol",
+      "caption": "Lerne authentische sri-lankische Gerichte oder öffne deine Küche für Lernende weltweit.",
+      "setupFailed": "Dein Kochprofil konnte nicht fertig eingerichtet werden.",
+      "enterName": "Gib deinen vollständigen Namen ein.",
+      "enterEmail": "Gib deine E-Mail-Adresse ein.",
+      "passwordRules": "Achte darauf, dass dein Passwort alle drei Regeln unten erfüllt.",
+      "failed": "Konto konnte nicht erstellt werden.",
+      "howUse": "Wie möchtest du Rasa nutzen?",
+      "learnTitle": "Kochen lernen",
+      "learnBody": "Rezepte, Scannen & Kurse",
+      "teachTitle": "Als Koch unterrichten",
+      "teachBody": "Kurse geben, 85 % behalten",
+      "saving": "Wird gespeichert…",
+      "continueStudio": "Weiter zum Koch-Studio",
+      "startExploring": "Rasa entdecken",
+      "previewNote": "Lokaler Vorschaumodus: Beim Erstellen eines Kontos wird deine Rolle (Lernen oder Kochen) in einem lokalen Sitzungs-Cookie gespeichert, bis die Supabase-Schlüssel verbunden sind.",
+      "orEmail": "oder mit E-Mail registrieren",
+      "fullName": "Vollständiger Name",
+      "namePlaceholder": "Amaya Perera",
+      "captionLanguage": "Untertitelsprache",
+      "city": "Stadt",
+      "optional": "(optional)",
+      "cityTeach": "Kandy",
+      "cityLearn": "Berlin",
+      "passwordPlaceholder": "Passwort erstellen",
+      "passwordRulesLabel": "Passwortregeln",
+      "creating": "Konto wird erstellt…",
+      "createCook": "Kochkonto erstellen",
+      "createLearner": "Lernkonto erstellen",
+      "haveAccount": "Schon ein Konto?",
+      "logIn": "Anmelden"
+    },
+    "verify": {
+      "title": "Prüfe deine E-Mails",
+      "subtitleEmail": "Gib den 6-stelligen Code ein, den wir an {email} geschickt haben.",
+      "subtitle": "Gib den 6-stelligen Bestätigungscode ein, den wir dir per E-Mail geschickt haben.",
+      "photoAlt": "Tonschale mit sri-lankischem Dhal-Curry und Curryblättern",
+      "back": "Zurück zur Registrierung",
+      "friend": "Freund",
+      "previewResend": "Vorschaumodus: Gib beliebige 6 Ziffern ein (zum Beispiel 123456), um fortzufahren.",
+      "missingEmail": "E-Mail-Adresse fehlt. Geh zurück zur Registrierung.",
+      "resent": "Wir haben dir einen neuen 6-stelligen Code geschickt.",
+      "enterAll": "Gib alle 6 Ziffern aus deiner E-Mail ein.",
+      "previewNote": "Lokaler Vorschaumodus: Gib beliebige 6 Ziffern ein (zum Beispiel <b>123456</b>), um zu bestätigen.",
+      "code": "6-stelliger Code",
+      "digit": "Ziffer {number}",
+      "checking": "Code wird geprüft…",
+      "submit": "E-Mail bestätigen",
+      "noEmail": "Keine E-Mail bekommen?",
+      "sending": "Wird gesendet…",
+      "resend": "Neuen Code senden"
+    },
+    "reset": {
+      "title": "Passwort zurücksetzen",
+      "subtitle": "Gib die E-Mail deines Rasa-Kontos ein. Wir schicken dir einen Link, um ein neues Passwort festzulegen.",
+      "photoAlt": "Sri-lankisches Kottu Roti mit Gemüse",
+      "back": "Zurück zur Anmeldung",
+      "newTitle": "Neues Passwort wählen",
+      "newSubtitle": "Wähle ein starkes Passwort, das du nirgendwo sonst verwendest.",
+      "enterEmail": "Gib deine E-Mail-Adresse ein.",
+      "inboxTitle": "Prüfe deinen Posteingang",
+      "inboxBody": "Falls es ein Konto für <b>{email}</b> gibt, haben wir einen Link zum Zurücksetzen geschickt.",
+      "sendingLink": "Link wird gesendet…",
+      "sendLink": "Link senden",
+      "rulesUnmet": "Achte darauf, dass dein neues Passwort alle drei Regeln unten erfüllt.",
+      "newPassword": "Neues Passwort",
+      "newPlaceholder": "Neues Passwort wählen",
+      "savingPassword": "Passwort wird gespeichert…",
+      "saveNew": "Neues Passwort speichern"
+    }
+  },
+  "suspended": {
+    "badge": "Konto gesperrt",
+    "title": "Dein Konto ist pausiert",
+    "body": "Solange diese Sperre aktiv ist, kannst du keine Kurse durchsuchen, nicht unterrichten und nicht auf dein Profil zugreifen.",
+    "reason": "Grund",
+    "defaultReason": "Verstoß gegen die Community- oder Kursrichtlinien von Rasa.",
+    "appeal": "Einspruch einlegen",
+    "home": "Zur Startseite"
+  },
+  "live": {
+    "title": "Live-Kurs: {title}",
+    "tabs": {
+      "transcript": "Mitschrift",
+      "ingredients": "Zutaten",
+      "ask": "Frag den Koch"
+    },
+    "panels": "Kursbereiche",
+    "raiseHand": "Hand heben",
+    "leave": "Kurs verlassen",
+    "callControls": "Anrufsteuerung",
+    "noIngredients": "Für diesen Kurs gibt es noch keine Zutatenliste.",
+    "video": "Kursvideo",
+    "standInAlt": "Ein Koch gibt Curryblätter in einen Tontopf mit Fischcurry",
+    "cameraOff": "Kamera ist aus",
+    "live": "LIVE",
+    "timeInClass": "Zeit im Kurs:",
+    "watching": {
+      "one": "{count} schaut zu",
+      "other": "{count} schauen zu"
+    },
+    "status": {
+      "connecting": "Verbindung wird hergestellt…",
+      "waiting": "Warten auf den Koch",
+      "ended": "Kurs beendet",
+      "failed": "Beitreten nicht möglich"
+    },
+    "micOff": "Mikrofon aus",
+    "speaking": "Spricht {language}",
+    "speaks": "Spricht {language}",
+    "tapToHear": "Tippen, um den Kurs zu hören",
+    "notices": {
+      "media": "Kamera oder Mikrofon ist blockiert oder fehlt. Erlaube den Zugriff und tippe dann auf die Schaltfläche.",
+      "reconnecting": "Verbindung verloren. Neu verbinden…",
+      "failed": "Beitritt zum Kurs nicht möglich. Prüfe deine Verbindung und lade die Seite neu.",
+      "duplicate": "Du bist diesem Kurs woanders beigetreten.",
+      "lost": "Verbindung verloren. Lade die Seite neu, um wieder beizutreten.",
+      "signed-out": "Melde dich an, um dem Kurs beizutreten.",
+      "not-allowed": "Du kannst diesem Kurs nicht beitreten.",
+      "unavailable": "Live-Video ist gerade nicht verfügbar."
+    },
+    "ask": {
+      "label": "Deine Frage an {name}",
+      "placeholder": "Schreib auf {language}",
+      "sending": "Wird gesendet…",
+      "send": "Frage senden",
+      "translatedInto": "Der Koch liest sie übersetzt auf {language}.",
+      "failed": "Deine Frage wurde nicht gesendet. Prüfe deine Verbindung und versuche es erneut.",
+      "sentList": "Deine gesendeten Fragen",
+      "sent": "Gesendet"
+    },
+    "transcript": {
+      "waiting": "Warten, bis der Koch spricht.",
+      "label": "Mitschrift, neueste zuerst",
+      "showOriginal": "Original auf {language} im Video zeigen",
+      "hideOriginal": "Original auf {language} im Video ausblenden",
+      "aiWarning": "Untertitel werden von KI erstellt und können falsch sein."
+    }
+  },
+  "about": {
+    "metaTitle": "Über uns",
+    "headline": "Sri-lankische Hausmannskost, gelehrt von den Menschen, die sie kochen.",
+    "figures": {
+      "languages": "Untertitelsprachen",
+      "cookShare": "jedes Kurses gehen an den Koch",
+      "replay": "um jeden Kurs erneut anzusehen",
+      "replayValue": {
+        "one": "{count} Tag",
+        "other": "{count} Tage"
+      }
+    },
+    "cities": {
+      "jaffna": "Jaffna",
+      "kandy": "Kandy",
+      "colombo": "Colombo",
+      "galle": "Galle",
+      "batticaloa": "Batticaloa"
+    },
+    "mapLabel": "Karte von Sri Lanka mit {cities}",
+    "ways": {
+      "title": "Drei Wege in die sri-lankische Küche",
+      "intro": "Beginne mit einem Rezept, einem Foto von etwas, das du gegessen hast, oder einem Kurs mit einem Koch.",
+      "recipesTitle": "Mit echten Rezepten kochen",
+      "recipesBody": "Zutaten, die sich an deinen Tisch anpassen, Schritt-Timer und der singhalesische Name jedes Gerichts.",
+      "recipesCta": "Rezepte durchsuchen",
+      "recipesAlt": "Roter Reis mit Dhal, Mallung, Pol Sambol und Hühnercurry auf einem Bananenblatt",
+      "recipeCount": {
+        "one": "{count} Rezept",
+        "other": "{count} Rezepte"
+      },
+      "scanTitle": "Jedes Gericht per Foto erkennen",
+      "scanBody": "Fotografiere einen Teller im Restaurant oder am Marktstand und erfahre, was es ist, was drin ist und wie man es zubereitet.",
+      "scanCta": "Scanner ausprobieren",
+      "scanAlt": "Ein Teller Hühner-Kottu-Roti auf einem Schiefertisch",
+      "scanBadge": "Kottu Roti · {percent} Übereinstimmung",
+      "liveTitle": "Live lernen, in deiner Sprache",
+      "liveBody": "Die Köche unterrichten auf Singhalesisch oder Tamil. Du liest jeden Schritt in deiner Sprache, während sie ihn sagen.",
+      "liveCta": "Live-Kurse ansehen",
+      "liveAlt": "Ein Koch gibt Curryblätter in einen Tontopf auf dem Herd, daneben Gewürze in kleinen Schalen",
+      "sampleCaption": "Jetzt Pfeffer, Knoblauch und Ingwer zusammen zerstoßen."
+    },
+    "regions": {
+      "title": "Jede Region hat ihre eigene Küche",
+      "intro": "Lerne die Gerichte, für die jeder Teil der Insel bekannt ist, von den Menschen, die damit aufgewachsen sind.",
+      "label": "Regionen",
+      "areas": {
+        "north": "Norden",
+        "hill": "Hochland",
+        "west": "Westen",
+        "south": "Süden",
+        "east": "Osten"
+      },
+      "dishes": {
+        "jaffna": "Krabbencurry, Odiyal Kool, Hoppers",
+        "kandy": "Kiribath, Kavum, Festtagssüßes",
+        "colombo": "Kottu, Short Eats, Lamprais",
+        "galle": "Ambul Thiyal, Pol Sambol",
+        "batticaloa": "Tamilische Hausmannskost, Meeresfrüchte"
+      },
+      "alts": {
+        "jaffna": "Egg Hoppers mit knusprigem, spitzenartigem Rand",
+        "kandy": "Rauten aus Kiribath (Milchreis) mit Lunu Miris",
+        "colombo": "Ein Teller Hühner-Kottu-Roti",
+        "galle": "Dunkles, saures Fisch-Ambul-Thiyal in einem Tontopf",
+        "batticaloa": "Nester aus String Hoppers auf einem geflochtenen Tablett"
+      }
+    },
+    "fair": {
+      "badge": "Fair zu Köchen",
+      "title": "Das meiste Geld geht an die Person, die unterrichtet",
+      "body": "Köche legen ihre Preise und Zeiten selbst fest, unterrichten in der Sprache, in der sie denken, und behalten {share} jedes Kurses.",
+      "cta": "Auf Rasa unterrichten",
+      "whereTitle": "Wohin ein Kurs für {price} geht",
+      "cook": "Der Koch",
+      "rasa": "Rasa (Plattform, Untertitel, Zahlungen)",
+      "note": "Lernende zahlen an der Kasse außerdem eine Servicegebühr von {fee} ({amount}). Pro-Mitglieder zahlen {discount} weniger; der Anteil des Kochs bleibt gleich."
+    },
+    "plans": {
+      "title": "Kostenlos starten, Pro, wenn du viel kochst",
+      "intro": "Registriere dich kostenlos, um Gerichte zu scannen.",
+      "compare": "Tarife vergleichen"
+    },
+    "languages": {
+      "title": "Untertitel in {count} Sprachen",
+      "body": "Wähle deine beim Buchen oder wechsle jederzeit während eines Kurses."
+    }
+  },
+  "legal": {
+    "policies": {
+      "privacy": {
+        "title": "Datenschutzerklärung",
+        "navLabel": "Datenschutz",
+        "summary": "Was wir erheben, warum, und welche Wahl du hast."
+      },
+      "terms": {
+        "title": "Nutzungsbedingungen",
+        "navLabel": "Nutzungsbedingungen",
+        "summary": "Die Regeln für die Nutzung von Rasa, das Buchen von Kursen und das Unterrichten."
+      },
+      "refunds": {
+        "title": "Erstattungs- und Stornierungsrichtlinie",
+        "navLabel": "Erstattungen & Stornierungen",
+        "summary": "Was passiert, wenn du oder ein Koch nicht kann."
+      },
+      "cookies": {
+        "title": "Cookie-Richtlinie",
+        "navLabel": "Cookies",
+        "summary": "Die kleinen Dateien und der lokale Speicher, die Rasa nutzt."
+      }
+    },
+    "nav": "Richtlinien",
+    "lastUpdated": "Zuletzt aktualisiert: <date/>",
+    "sampleNote": "Beispielrichtlinie für diesen Prototyp. Lass sie vor dem Start von einer qualifizierten Anwältin oder einem Anwalt prüfen.",
+    "englishOnly": "Diese Richtlinie gibt es vorerst nur auf Englisch. Maßgeblich ist der englische Text.",
+    "questions": "Fragen zu dieser Richtlinie? Schreib an <email/>."
+  }
+}
