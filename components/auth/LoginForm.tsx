@@ -7,6 +7,7 @@ import { mockUserSessionAction } from "@/lib/actions/auth";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
 import { safeNextPath } from "@/lib/supabase/config";
 import { friendlyAuthError } from "@/lib/supabase/errors";
+import { useMessages } from "@/lib/i18n/client";
 
 type LoginFormProps = {
   nextPath: string;
@@ -15,6 +16,8 @@ type LoginFormProps = {
 };
 
 export function LoginForm({ nextPath, initialError, supabaseReady }: LoginFormProps) {
+  const messages = useMessages();
+  const t = messages.auth.login;
   const router = useRouter();
   const safeNext = safeNextPath(nextPath, "/profile");
 
@@ -23,7 +26,7 @@ export function LoginForm({ nextPath, initialError, supabaseReady }: LoginFormPr
   const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(
-    initialError ? "Could not finish signing in. Please try again." : null,
+    initialError ? t.callbackFailed : null,
   );
   const [demoRole, setDemoRole] = useState<"learner" | "cook">("learner");
 
@@ -45,7 +48,7 @@ export function LoginForm({ nextPath, initialError, supabaseReady }: LoginFormPr
       options: { redirectTo },
     });
     if (oauthErr) {
-      setError(friendlyAuthError(oauthErr.message));
+      setError(friendlyAuthError(oauthErr.message, messages.authErrors));
       setBusy(false);
     }
   }
@@ -55,7 +58,7 @@ export function LoginForm({ nextPath, initialError, supabaseReady }: LoginFormPr
     setError(null);
 
     if (!email.trim() || !password) {
-      setError("Enter your email and password.");
+      setError(t.enterEmailPassword);
       return;
     }
 
@@ -65,7 +68,7 @@ export function LoginForm({ nextPath, initialError, supabaseReady }: LoginFormPr
       const inferredRole = email.toLowerCase().includes("cook") ? "cook" : demoRole;
       const res = await mockUserSessionAction({ role: inferredRole });
       if (!res.ok) {
-        setError(res.error ?? "Could not log in.");
+        setError(res.error ?? t.failed);
         setBusy(false);
         return;
       }
@@ -81,7 +84,7 @@ export function LoginForm({ nextPath, initialError, supabaseReady }: LoginFormPr
     });
 
     if (signInErr) {
-      setError(friendlyAuthError(signInErr.message));
+      setError(friendlyAuthError(signInErr.message, messages.authErrors));
       setBusy(false);
       return;
     }
@@ -105,9 +108,9 @@ export function LoginForm({ nextPath, initialError, supabaseReady }: LoginFormPr
     <div className="space-y-5">
       {!supabaseReady ? (
         <div role="note" className="rounded-r2 border border-note-line bg-note p-3.5 text-sm text-note-ink">
-          <p className="font-semibold">Local preview mode</p>
+          <p className="font-semibold">{t.previewTitle}</p>
           <p className="mt-1">
-            Supabase environment keys are not set yet. Pick a role below or submit any email to preview the signed-in experience.
+            {t.previewBody}
           </p>
           <div className="mt-2.5 flex gap-2">
             {(["learner", "cook"] as const).map((r) => (
@@ -121,7 +124,7 @@ export function LoginForm({ nextPath, initialError, supabaseReady }: LoginFormPr
                     : "border-note-line bg-card text-ink"
                 }`}
               >
-                {r === "learner" ? "Learner" : "Cook"}
+                {r === "learner" ? t.learner : t.cook}
               </button>
             ))}
           </div>
@@ -162,14 +165,14 @@ export function LoginForm({ nextPath, initialError, supabaseReady }: LoginFormPr
 
       <div className="flex items-center gap-3">
         <span className="h-px flex-1 bg-line" />
-        <span className="text-cap text-mute">or with email</span>
+        <span className="text-cap text-mute">{t.orEmail}</span>
         <span className="h-px flex-1 bg-line" />
       </div>
 
       <form onSubmit={handleSubmit} noValidate className="space-y-4">
         <div>
           <label htmlFor="login-email" className="block text-sm font-semibold text-ink">
-            Email address
+            {t.email}
           </label>
           <input
             id="login-email"
@@ -178,7 +181,7 @@ export function LoginForm({ nextPath, initialError, supabaseReady }: LoginFormPr
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@example.com"
+            placeholder={t.emailPlaceholder}
             className="mt-1.5 h-13 w-full rounded-r1 border border-line bg-card px-4 text-base text-ink placeholder:text-mute"
           />
         </div>
@@ -186,13 +189,13 @@ export function LoginForm({ nextPath, initialError, supabaseReady }: LoginFormPr
         <div>
           <div className="flex items-center justify-between gap-2">
             <label htmlFor="login-password" className="block text-sm font-semibold text-ink">
-              Password
+              {t.password}
             </label>
             <Link
               href="/reset"
               className="text-sm font-semibold text-leaf underline underline-offset-2 hover:no-underline"
             >
-              Forgot password?
+              {t.forgot}
             </Link>
           </div>
           <div className="relative mt-1.5">
@@ -203,15 +206,15 @@ export function LoginForm({ nextPath, initialError, supabaseReady }: LoginFormPr
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Enter your password"
-              className="h-13 w-full rounded-r1 border border-line bg-card pl-4 pr-16 text-base text-ink placeholder:text-mute"
+              placeholder={t.passwordPlaceholder}
+              className="h-13 w-full rounded-r1 border border-line bg-card ps-4 pe-16 text-base text-ink placeholder:text-mute"
             />
             <button
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
-              className="absolute right-2 top-1/2 inline-flex h-9 -translate-y-1/2 items-center rounded-r1 px-2.5 text-sm font-semibold text-mute hover:text-ink"
+              className="absolute end-2 top-1/2 inline-flex h-9 -translate-y-1/2 items-center rounded-r1 px-2.5 text-sm font-semibold text-mute hover:text-ink"
             >
-              {showPassword ? "Hide" : "Show"}
+              {showPassword ? t.hide : t.show}
             </button>
           </div>
         </div>
@@ -227,27 +230,27 @@ export function LoginForm({ nextPath, initialError, supabaseReady }: LoginFormPr
           disabled={busy}
           className="inline-flex h-13 w-full items-center justify-center rounded-btn bg-leaf px-6 text-base font-semibold text-on-dark transition-colors duration-150 hover:bg-leaf-deep disabled:opacity-60"
         >
-          {busy ? "Logging in…" : "Log in"}
+          {busy ? t.loggingIn : t.logIn}
         </button>
       </form>
 
       <div className="flex flex-col gap-2 border-t border-line pt-4 text-sm text-mute">
         <p>
-          New to Rasa?{" "}
+          {t.newToRasa}{" "}
           <Link
             href={safeNext !== "/profile" ? `/signup?next=${encodeURIComponent(safeNext)}` : "/signup"}
             className="font-semibold text-leaf underline underline-offset-2 hover:no-underline"
           >
-            Create an account
+            {t.createAccount}
           </Link>
         </p>
         <p>
-          Rasa team member?{" "}
+          {t.teamMember}{" "}
           <Link
             href="/staff/login"
             className="font-semibold text-ink underline underline-offset-2 hover:no-underline"
           >
-            Staff sign-in
+            {t.staffSignIn}
           </Link>
         </p>
       </div>

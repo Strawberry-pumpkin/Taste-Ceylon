@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useMessages } from "@/lib/i18n/client";
 import { TOP_NAV_ITEMS, isActive } from "./nav-items";
 
 /** Pure view: `pathname={null}` renders no active link (used as the Suspense fallback). */
 export function NavLinksView({ pathname }: { pathname: string | null }) {
+  const t = useMessages().nav;
   return (
     <ul className="flex min-w-0 items-center gap-0.5 wide:gap-1">
       {TOP_NAV_ITEMS.map((item) => {
@@ -19,7 +21,7 @@ export function NavLinksView({ pathname }: { pathname: string | null }) {
                 active ? "bg-ink text-on-dark" : "text-mute hover:text-ink"
               }`}
             >
-              {item.label}
+              {t[item.label]}
             </Link>
           </li>
         );

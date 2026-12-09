@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { RasaMark } from "@/components/layout/icons";
+import { getMessages } from "@/lib/i18n/server";
 
 type AuthFrameProps = {
   title: string;
@@ -20,17 +21,21 @@ type AuthFrameProps = {
  * - Phones (393 x 852): photo banner over the form + 44 px round back button.
  * - Desktop (desk >= 900 px): form left, full-height photo panel right.
  */
-export function AuthFrame({
+export async function AuthFrame({
   title,
   subtitle,
   photoSrc = "/hero.jpg",
-  photoAlt = "Sri Lankan rice and curry spread on dark slate",
-  photoCaption = "Cook alongside Sri Lankan home chefs, translated live into your language.",
+  photoAlt,
+  photoCaption,
   backHref = "/",
-  backLabel = "Back to Rasa",
+  backLabel,
   badge,
   children,
 }: AuthFrameProps) {
+  const t = (await getMessages()).auth.frame;
+  photoAlt ??= t.photoAlt;
+  photoCaption ??= t.caption;
+  backLabel ??= t.back;
   return (
     <div className="grid min-h-dvh flex-1 bg-sand desk:grid-cols-2">
       {/* Left column (and full phone column) */}
@@ -52,13 +57,13 @@ export function AuthFrame({
           <Link
             href={backHref}
             aria-label={backLabel}
-            className="glass-card absolute left-4 top-[calc(env(safe-area-inset-top)+12px)] inline-flex size-11 items-center justify-center rounded-full border border-line text-ink shadow-card"
+            className="glass-card absolute start-4 top-[calc(env(safe-area-inset-top)+12px)] inline-flex size-11 items-center justify-center rounded-full border border-line text-ink shadow-card"
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} className="size-5" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} className="size-5 rtl:-scale-x-100" aria-hidden="true">
               <path d="m15 18-6-6 6-6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </Link>
-          <div className="absolute bottom-4 left-4 flex items-center gap-2.5 text-on-dark">
+          <div className="absolute bottom-4 start-4 flex items-center gap-2.5 text-on-dark">
             <RasaMark className="size-8" />
             <span className="text-h2 text-on-dark">Rasa</span>
           </div>
@@ -110,7 +115,7 @@ export function AuthFrame({
         <div className="absolute inset-x-10 bottom-10 max-w-md text-on-dark">
           <p className="text-h2 text-on-dark">{photoCaption}</p>
           <p className="mt-2 text-sm text-on-dark-mute">
-            Live captions in 12 languages · Cooks keep 85%
+            {t.facts}
           </p>
         </div>
       </aside>

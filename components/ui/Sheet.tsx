@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { CloseIcon } from "@/components/layout/icons";
+import { useMessages } from "@/lib/i18n/client";
 
 type SheetProps = {
   open: boolean;
@@ -20,6 +21,7 @@ type SheetProps = {
  * Built on a modal <dialog>, which traps focus, closes on Esc and makes the page inert.
  */
 export function Sheet({ open, onClose, title, description, tall, children }: SheetProps) {
+  const closeLabel = useMessages().common.close;
   const ref = useRef<HTMLDialogElement>(null);
   const openRef = useRef(open);
   const titleId = useId();
@@ -57,7 +59,7 @@ export function Sheet({ open, onClose, title, description, tall, children }: She
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close"
+            aria-label={closeLabel}
             className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-line text-ink transition-colors duration-150 hover:bg-chip active:bg-chip"
           >
             <CloseIcon className="size-6" />

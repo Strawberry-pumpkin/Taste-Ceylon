@@ -4,8 +4,8 @@ import { useState } from "react";
 import { CheckIcon } from "@/components/layout/icons";
 import { Sheet } from "@/components/ui/Sheet";
 import { CAPTION_LANGUAGES } from "@/content/languages";
-
-// TODO(i18n): strings go through the i18n layer once it exists.
+import { useMessages } from "@/lib/i18n/client";
+import { fill } from "@/lib/i18n/format";
 
 type CaptionLanguageSheetProps = {
   open: boolean;
@@ -20,6 +20,7 @@ export function CaptionLanguageSheet({
   value,
   onChange,
 }: CaptionLanguageSheetProps) {
+  const t = useMessages().language;
   const [query, setQuery] = useState("");
   const wanted = query.trim().toLocaleLowerCase();
   const matches = CAPTION_LANGUAGES.filter((l) =>
@@ -35,8 +36,8 @@ export function CaptionLanguageSheet({
     <Sheet
       open={open}
       onClose={close}
-      title="Caption language"
-      description="The chef's speech is translated live by AI into this language."
+      title={t.captionLanguage}
+      description={t.captionDescription}
       tall
     >
       {/* Stays in view while the list scrolls. The padding keeps its focus ring whole. */}
@@ -45,8 +46,8 @@ export function CaptionLanguageSheet({
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          aria-label="Search languages"
-          placeholder="Search languages"
+          aria-label={t.search}
+          placeholder={t.search}
           className="h-13 w-full rounded-r1 border border-line bg-card px-4 text-base placeholder:text-mute"
         />
       </div>
@@ -62,7 +63,7 @@ export function CaptionLanguageSheet({
                   onChange(language.code);
                   close();
                 }}
-                className="flex min-h-13 w-full items-center justify-between gap-3 rounded-r1 py-1.5 text-left"
+                className="flex min-h-13 w-full items-center justify-between gap-3 rounded-r1 py-1.5 text-start"
               >
                 <span className="min-w-0">
                   <span
@@ -82,7 +83,7 @@ export function CaptionLanguageSheet({
       </ul>
       {matches.length === 0 ? (
         <p role="status" className="py-4 text-sm text-mute">
-          No language matches “{query.trim()}”.
+          {fill(t.noMatch, { query: query.trim() })}
         </p>
       ) : null}
     </Sheet>

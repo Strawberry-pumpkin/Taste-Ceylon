@@ -1,6 +1,6 @@
 export type PasswordRuleResult = {
-  id: string;
-  label: string;
+  /** Key in messages.passwordRules, for the label. */
+  id: "length" | "number" | "mixed";
   met: boolean;
 };
 
@@ -17,9 +17,9 @@ export function evaluatePassword(password: string): PasswordRuleResult[] {
     (/[a-z]/.test(password) && /[A-Z]/.test(password)) || /[^A-Za-z0-9]/.test(password);
 
   return [
-    { id: "length", label: "At least 8 characters", met: hasMinLength },
-    { id: "number", label: "Includes a number", met: hasNumber },
-    { id: "mixed", label: "Mixed case or a symbol", met: hasMixedOrSymbol },
+    { id: "length", met: hasMinLength },
+    { id: "number", met: hasNumber },
+    { id: "mixed", met: hasMixedOrSymbol },
   ];
 }
 

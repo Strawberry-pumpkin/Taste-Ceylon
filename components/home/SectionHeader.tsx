@@ -4,6 +4,8 @@ type SectionHeaderProps = {
   id: string;
   title: string;
   seeAllHref: string;
+  /** Visible link text ("See all"). */
+  seeAll: string;
   /** Screen-reader context for "See all", e.g. "recipes". */
   seeAllLabel: string;
 };
@@ -13,6 +15,7 @@ export function SectionHeader({
   id,
   title,
   seeAllHref,
+  seeAll,
   seeAllLabel,
 }: SectionHeaderProps) {
   return (
@@ -24,7 +27,7 @@ export function SectionHeader({
         href={seeAllHref}
         className="inline-flex min-h-11 shrink-0 items-center text-base font-semibold text-leaf hover:underline"
       >
-        See all<span className="sr-only"> {seeAllLabel}</span>
+        {seeAll}<span className="sr-only"> {seeAllLabel}</span>
       </Link>
     </div>
   );

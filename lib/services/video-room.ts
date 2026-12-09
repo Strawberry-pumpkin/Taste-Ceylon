@@ -6,6 +6,17 @@ export type RoomRole = "cook" | "learner";
  */
 export type RoomStatus = "connecting" | "waiting" | "live" | "ended" | "failed";
 
+/** Problems worth telling the person about; worded by the screen (messages.live.notices). */
+export type RoomNotice =
+  | "media"
+  | "reconnecting"
+  | "failed"
+  | "duplicate"
+  | "lost"
+  | "signed-out"
+  | "not-allowed"
+  | "unavailable";
+
 export interface RoomState {
   status: RoomStatus;
   /** Learners watching. */
@@ -23,8 +34,11 @@ export interface RoomState {
   handRaised: boolean;
   /** Browsers block sound until a tap: show a button that calls `enableAudio`. */
   needsAudioTap: boolean;
-  /** A short message for the person, such as "Reconnecting…"; null when all is well. */
-  notice: string | null;
+  /**
+   * A short message for the person, as a code the screen words in the interface language
+   * (messages.live.notices); null when all is well.
+   */
+  notice: RoomNotice | null;
   /** Caption languages learners are using, as language codes. */
   captionLanguages: readonly string[];
 }

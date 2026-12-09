@@ -66,7 +66,7 @@ export function useScanHistory(enabled = true) {
           ? [...s.records, record].sort((a, b) => Date.parse(b.scannedAt) - Date.parse(a.scannedAt))
           : s.records,
       }));
-      setFailed(`Couldn't remove ${record.result.name}. Try again.`);
+      setFailed(record.result.name);
     });
   }, []);
 
@@ -104,7 +104,7 @@ export function useScanHistory(enabled = true) {
     /** The scan waiting to be deleted (show "Undo"), or null. */
     pendingRemoval: pending,
     undoRemove,
-    /** Set when a delete failed (the scan is back in the list). */
+    /** The dish name, when its delete failed (the scan is back in the list). */
     removeError: failed,
     clearRemoveError: () => setFailed(null),
   };

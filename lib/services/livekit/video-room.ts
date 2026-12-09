@@ -7,17 +7,6 @@ import { clearRoomCaptions, publishRoomCaption } from "./caption-bus";
 // Real video through LiveKit. Browser only: it loads livekit-client when a class is joined,
 // so the mock mode and every other page never download it.
 
-const MESSAGES = {
-  media: "Camera or microphone is blocked or missing. Allow access, then tap its button.",
-  reconnecting: "Connection lost. Reconnecting…",
-  failed: "Couldn't join the class. Check your connection and reload the page.",
-  duplicate: "You joined this class somewhere else.",
-  lost: "Connection lost. Reload the page to rejoin.",
-  "signed-out": "Sign in to join the class.",
-  "not-allowed": "You can't join this class.",
-  unavailable: "Live video isn't available right now.",
-} as const;
-
 export const livekitVideoRoom: VideoRoom = {
   join(classId, role, initialMedia) {
     const isCook = role === "cook";
@@ -97,9 +86,9 @@ export const livekitVideoRoom: VideoRoom = {
       try {
         if (kind === "microphone") await room.localParticipant.setMicrophoneEnabled(on);
         else await room.localParticipant.setCameraEnabled(on);
-        if (state.notice === MESSAGES.media) update({ notice: null });
+        if (state.notice === "media") update({ notice: null });
       } catch {
-        update({ notice: MESSAGES.media });
+        update({ notice: "media" });
       }
       syncLocal();
     }
@@ -131,7 +120,7 @@ export const livekitVideoRoom: VideoRoom = {
         .on(RoomEvent.AudioPlaybackStatusChanged, () =>
           update({ needsAudioTap: !connected.canPlaybackAudio }),
         )
-        .on(RoomEvent.Reconnecting, () => update({ notice: MESSAGES.reconnecting }))
+        .on(RoomEvent.Reconnecting, () => update({ notice: "reconnecting" }))
         .on(RoomEvent.Reconnected, () => {
           update({ notice: null });
           syncPeople();
@@ -146,9 +135,9 @@ export const livekitVideoRoom: VideoRoom = {
           if (reason === DisconnectReason.ROOM_DELETED || reason === DisconnectReason.PARTICIPANT_REMOVED) {
             update({ status: "ended", notice: null, speaking: false });
           } else if (reason === DisconnectReason.DUPLICATE_IDENTITY) {
-            update({ status: "failed", notice: MESSAGES.duplicate, speaking: false });
+            update({ status: "failed", notice: "duplicate", speaking: false });
           } else {
-            update({ status: "failed", notice: MESSAGES.lost, speaking: false });
+            update({ status: "failed", notice: "lost", speaking: false });
           }
         });
 
@@ -183,7 +172,7 @@ export const livekitVideoRoom: VideoRoom = {
       const grant = await getJoinTokenAction(classId, role);
       if (closed) return;
       if (!grant.ok) {
-        update({ status: "failed", notice: MESSAGES[grant.error] });
+        update({ status: "failed", notice: grant.error });
         return;
       }
 
@@ -204,7 +193,7 @@ export const livekitVideoRoom: VideoRoom = {
       try {
         await connected.connect(grant.url, grant.token);
       } catch {
-        if (!closed) update({ status: "failed", notice: MESSAGES.failed });
+        if (!closed) update({ status: "failed", notice: "failed" });
         return;
       }
       if (closed) {
@@ -232,7 +221,7 @@ export const livekitVideoRoom: VideoRoom = {
     }
 
     void connect().catch(() => {
-      if (!closed) update({ status: "failed", notice: MESSAGES.failed });
+      if (!closed) update({ status: "failed", notice: "failed" });
     });
 
     const connection: RoomConnection = {

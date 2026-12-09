@@ -3,6 +3,7 @@ import type { DishRecognition } from "../dish-recognizer";
 import { SCAN_RETENTION_DAYS, type ScanHistory, type ScanRecord } from "../scan-history";
 import { toThumbnail } from "../scan-thumbnail";
 import { currentUserId, supabase } from "./session";
+import { randomUUID } from "@/lib/uuid";
 
 // Scan history in Supabase (table public.scans + private bucket scan-photos; see
 // supabase/migrations/20261201000006_scans.sql). Browser only.
@@ -107,7 +108,7 @@ export const supabaseScanHistory: ScanHistory = {
     if (!userId) throw new Error("Sign in to save scans.");
 
     const db = supabase();
-    const id = crypto.randomUUID();
+    const id = randomUUID();
     const path = `${userId}/${id}.jpg`;
 
     const { error: uploadError } = await db.storage
@@ -166,7 +167,7 @@ export const supabaseScanHistory: ScanHistory = {
       const userId = await currentUserId();
       if (stopped || mine !== generation || !userId) return;
       channel = db
-        .channel(`scans:${userId}:${crypto.randomUUID()}`)
+        .channel(`scans:${userId}:${randomUUID()}`)
         .on(
           "postgres_changes",
           { event: "INSERT", schema: "public", table: TABLE, filter: `user_id=eq.${userId}` },

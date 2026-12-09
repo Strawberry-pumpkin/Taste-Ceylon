@@ -1,14 +1,17 @@
 import Link from "next/link";
 import { CheckIcon } from "@/components/layout/icons";
+import { fill } from "@/lib/i18n/format";
+import { getMessages } from "@/lib/i18n/server";
 
 export async function WelcomeBanner({
   searchParams,
 }: {
-  searchParams: PageProps<"/">["searchParams"];
+  searchParams: PageProps<"/[lang]">["searchParams"];
 }) {
   const params = await searchParams;
   const welcomeName = typeof params.welcome === "string" ? params.welcome.trim() : "";
   if (!welcomeName) return null;
+  const t = (await getMessages()).home;
 
   return (
     <div className="mx-auto mt-4 w-full max-w-content px-gutter">
@@ -21,14 +24,14 @@ export async function WelcomeBanner({
             <CheckIcon className="size-3.5" />
           </span>
           <p className="text-base font-semibold text-ink">
-            Welcome to Rasa, {welcomeName}
+            {fill(t.welcome, { name: welcomeName })}
           </p>
         </div>
         <Link
           href="/profile"
           className="text-sm font-semibold text-leaf underline underline-offset-2 hover:no-underline"
         >
-          View profile
+          {t.viewProfile}
         </Link>
       </div>
     </div>

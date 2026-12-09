@@ -18,16 +18,17 @@ import {
 } from "@/components/layout/icons";
 import { Sheet } from "@/components/ui/Sheet";
 import { promptInstall, useInstallMode } from "@/lib/install-prompt";
-import { LANGUAGES, useLanguage } from "@/lib/use-language";
-
-// TODO(i18n): strings go through the i18n layer once it exists.
+import { useMessages, useUiLanguage } from "@/lib/i18n/client";
+import { UI_LANGUAGES, isUiLang } from "@/lib/i18n/config";
+import { fill } from "@/lib/i18n/format";
+import { rich } from "@/lib/i18n/rich";
 
 const LEGAL = [
-  { href: "/legal/privacy", label: "Privacy policy" },
-  { href: "/legal/terms", label: "Terms of service" },
-  { href: "/legal/refunds", label: "Refunds & cancellations" },
-  { href: "/legal/cookies", label: "Cookie policy" },
-];
+  { href: "/legal/privacy", label: "privacy" },
+  { href: "/legal/terms", label: "terms" },
+  { href: "/legal/refunds", label: "refunds" },
+  { href: "/legal/cookies", label: "cookies" },
+] as const;
 
 const ROUND_BUTTON =
   "glass-dark inline-flex size-11 shrink-0 items-center justify-center rounded-full border text-on-dark";
@@ -39,10 +40,15 @@ type HomeMenuProps = {
   logInHref: string | null;
 };
 
-/** Phone Home hero: globe (language sheet) and menu (menu sheet) buttons. */
+/**
+ * Phone Home hero: globe (interface-language sheet) and menu (menu sheet) buttons. Captions
+ * have their own language setting, on the Live screen.
+ */
 export function HomeMenu({ logInHref }: HomeMenuProps) {
+  const messages = useMessages();
+  const t = messages.homeMenu;
   const [open, setOpen] = useState<Open>(null);
-  const [language, setLanguage] = useLanguage();
+  const [language, setLanguage] = useUiLanguage();
   const installMode = useInstallMode();
   const globeRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLButtonElement>(null);
@@ -69,7 +75,7 @@ export function HomeMenu({ logInHref }: HomeMenuProps) {
         ref={globeRef}
         type="button"
         aria-haspopup="dialog"
-        aria-label={`Language: ${language.name}`}
+        aria-label={fill(messages.language.current, { name: language.name })}
         onClick={() => openFrom(globeRef.current, "language")}
         className={ROUND_BUTTON}
       >
@@ -79,43 +85,43 @@ export function HomeMenu({ logInHref }: HomeMenuProps) {
         ref={menuRef}
         type="button"
         aria-haspopup="dialog"
-        aria-label="Menu"
+        aria-label={t.menu}
         onClick={() => openFrom(menuRef.current, "menu")}
         className={ROUND_BUTTON}
       >
         <MenuIcon className="size-6" />
       </button>
 
-      <Sheet open={open === "menu"} onClose={close} title="Menu">
+      <Sheet open={open === "menu"} onClose={close} title={t.menu}>
         <RowList>
-          <Row href="/about" icon={<SparkleIcon />} title="About Rasa" onNavigate={close}>
-            Our story and how classes work
+          <Row href="/about" icon={<SparkleIcon />} title={t.aboutTitle} onNavigate={close}>
+            {t.aboutBody}
           </Row>
           <Row
             href="/signup?role=cook"
             icon={<ChefHatIcon />}
-            title="Teach on Rasa"
+            title={t.teachTitle}
             onNavigate={close}
           >
-            Run paid classes in your own language
+            {t.teachBody}
           </Row>
           {/* TODO(product): no help/FAQ section exists yet; #help is a placeholder anchor on About. */}
-          <Row href="/about#help" icon={<SendIcon />} title="Help and contact" onNavigate={close}>
-            FAQ, email, phone and WhatsApp
+          <Row href="/about#help" icon={<SendIcon />} title={t.helpTitle} onNavigate={close}>
+            {t.helpBody}
           </Row>
-          <Row icon={<GlobeIcon />} title="Caption language" onClick={() => setOpen("language")}>
+          <Row icon={<GlobeIcon />} title={messages.language.title} onClick={() => setOpen("language")}>
             <span lang={language.code} dir={language.dir} className={language.font}>
               {language.name}
             </span>
           </Row>
-          <Row href="/profile" icon={<UserIcon />} title="Your profile" onNavigate={close}>
-            Classes, saved recipes, settings
+          <Row href="/profile" icon={<UserIcon />} title={t.profileTitle} onNavigate={close}>
+            {t.profileBody}
           </Row>
           {/* Hidden once installed, and in browsers that can't install. */}
           {installMode ? (
             <Row
               icon={<DownloadIcon />}
-              title="Install the app"
+              title={t.installTitle}
               onClick={() => {
                 if (installMode === "ios") {
                   setOpen("install");
@@ -125,13 +131,13 @@ export function HomeMenu({ logInHref }: HomeMenuProps) {
                 }
               }}
             >
-              Add Rasa to your home screen
+              {t.installBody}
             </Row>
           ) : null}
         </RowList>
 
         <h3 className="mt-6 mb-2 px-1 text-cap font-semibold tracking-wider text-mute uppercase">
-          Legal
+          {t.legal}
         </h3>
         <RowList>
           {LEGAL.map((item) => (
@@ -139,7 +145,7 @@ export function HomeMenu({ logInHref }: HomeMenuProps) {
               key={item.href}
               href={item.href}
               icon={<LockIcon />}
-              title={item.label}
+              title={messages.footer[item.label]}
               onNavigate={close}
             />
           ))}
@@ -148,32 +154,24 @@ export function HomeMenu({ logInHref }: HomeMenuProps) {
         <div className="mt-4">
           <RowList>
             {logInHref ? (
-              <Row href={logInHref} icon={<UserIcon />} title="Log in" onNavigate={close} />
+              <Row href={logInHref} icon={<UserIcon />} title={messages.common.logIn} onNavigate={close} />
             ) : (
               // TODO: Auth has no signOut() yet. This only goes to the login page.
-              <Row href="/login" icon={<ChevronLeftIcon />} title="Sign out" onNavigate={close} />
+              <Row href="/login" icon={<ChevronLeftIcon className="rtl:-scale-x-100" />} title={messages.common.signOut} onNavigate={close} />
             )}
           </RowList>
         </div>
       </Sheet>
 
       {/* iPhone/iPad have no install prompt API: walk people through Safari's Share menu. */}
-      <Sheet open={open === "install"} onClose={close} title="Install Rasa">
+      <Sheet open={open === "install"} onClose={close} title={t.installSheetTitle}>
         <ol className="divide-y divide-line overflow-hidden rounded-r2 border border-line bg-card shadow-card">
-          {[
-            <>
-              Tap <ShareIcon className="inline size-5 align-text-bottom" /> Share
-              in the browser toolbar
-            </>,
-            <>
-              Choose <strong className="font-semibold">Add to Home Screen</strong>. You may need to
-              tap <strong className="font-semibold">View more</strong> first.
-            </>,
-            <>
-              Keep <strong className="font-semibold">Open as Web App</strong> on, then tap{" "}
-              <strong className="font-semibold">Add</strong>
-            </>,
-          ].map((step, index) => (
+          {[t.installStep1, t.installStep2, t.installStep3].map((template) =>
+            rich(template, {
+              share: <ShareIcon className="inline size-5 align-text-bottom" />,
+              b: (c) => <strong className="font-semibold">{c}</strong>,
+            }),
+          ).map((step, index) => (
             <li key={index} className="flex items-start gap-4 px-4 py-3 text-base text-ink">
               <span
                 aria-hidden="true"
@@ -186,14 +184,13 @@ export function HomeMenu({ logInHref }: HomeMenuProps) {
           ))}
         </ol>
         <p className="mt-4 px-1 text-sm text-mute">
-          Rasa then opens full screen from your home screen, and pages you&rsquo;ve visited work
-          offline.
+          {t.installAfter}
         </p>
       </Sheet>
 
-      <Sheet open={open === "language"} onClose={close} title="Language">
+      <Sheet open={open === "language"} onClose={close} title={messages.language.title}>
         <RowList>
-          {LANGUAGES.map((lang) => {
+          {UI_LANGUAGES.map((lang) => {
             const selected = lang.code === language.code;
             return (
               <li key={lang.code}>
@@ -201,10 +198,10 @@ export function HomeMenu({ logInHref }: HomeMenuProps) {
                   type="button"
                   aria-pressed={selected}
                   onClick={() => {
-                    setLanguage(lang.code);
                     close();
+                    if (!selected && isUiLang(lang.code)) setLanguage(lang.code); // reloads
                   }}
-                  className="flex min-h-14 w-full items-center justify-between gap-4 px-4 py-3 text-left text-base text-ink transition-colors duration-150 hover:bg-chip active:bg-chip"
+                  className="flex min-h-14 w-full items-center justify-between gap-4 px-4 py-3 text-start text-base text-ink transition-colors duration-150 hover:bg-chip active:bg-chip"
                 >
                   <span
                     lang={lang.code}
@@ -243,7 +240,7 @@ type RowProps = {
 );
 
 const ROW =
-  "flex min-h-14 w-full items-center gap-4 px-4 py-3 text-left text-ink transition-colors duration-150 hover:bg-chip active:bg-chip";
+  "flex min-h-14 w-full items-center gap-4 px-4 py-3 text-start text-ink transition-colors duration-150 hover:bg-chip active:bg-chip";
 
 function Row({ icon, title, children, href, onNavigate, onClick }: RowProps) {
   const body = (
@@ -258,7 +255,7 @@ function Row({ icon, title, children, href, onNavigate, onClick }: RowProps) {
         <span className="block text-h2 font-semibold">{title}</span>
         {children ? <span className="mt-0.5 block text-sm text-mute">{children}</span> : null}
       </span>
-      <ChevronRightIcon className="size-5 shrink-0" />
+      <ChevronRightIcon className="size-5 shrink-0 rtl:-scale-x-100" />
     </>
   );
 

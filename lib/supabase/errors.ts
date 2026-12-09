@@ -1,37 +1,43 @@
+import type { Messages } from "@/lib/i18n/messages";
+
 /**
- * Translates raw Supabase Auth / Postgres error messages into plain, user-friendly copy.
- * Never expose raw vendor error strings in the UI (PDF p.9).
+ * Translates raw Supabase Auth / Postgres error messages into plain, user-friendly copy in the
+ * interface language (`t` = messages.authErrors). Never expose raw vendor error strings in the
+ * UI (PDF p.9).
  */
-export function friendlyAuthError(raw: string | null | undefined): string {
+export function friendlyAuthError(
+  raw: string | null | undefined,
+  t: Messages["authErrors"],
+): string {
   const msg = (raw ?? "").toLowerCase();
-  if (!msg) return "Something went wrong. Please try again.";
+  if (!msg) return t.generic;
 
   if (msg.includes("invalid login credentials") || msg.includes("invalid_credentials")) {
-    return "Wrong email or password. Check your details or reset your password.";
+    return t.credentials;
   }
   if (msg.includes("email not confirmed")) {
-    return "Confirm your email first using the 6-digit code we sent you.";
+    return t.notConfirmed;
   }
   if (msg.includes("already registered") || msg.includes("already exists") || msg.includes("user_already_exists")) {
-    return "An account with that email already exists. Try logging in instead.";
+    return t.exists;
   }
   if (msg.includes("expired") || msg.includes("otp_expired")) {
-    return "That code has expired. Request a new 6-digit code.";
+    return t.expired;
   }
   if (msg.includes("token") || msg.includes("otp") || msg.includes("invalid_grant")) {
-    return "That code didn't match. Check the 6 digits and try again.";
+    return t.codeMismatch;
   }
   if (msg.includes("totp") || msg.includes("mfa") || msg.includes("factor")) {
-    return "That 6-digit authenticator code didn't match. Wait for the next code and try again.";
+    return t.totpMismatch;
   }
   if (msg.includes("rate limit") || msg.includes("too many requests")) {
-    return "Too many attempts right now. Wait a minute and try again.";
+    return t.rateLimit;
   }
   if (msg.includes("weak_password") || msg.includes("password should be")) {
-    return "Choose a stronger password that meets all three rules below.";
+    return t.weakPassword;
   }
   if (msg.includes("network") || msg.includes("fetch")) {
-    return "Could not reach the server. Check your internet connection and try again.";
+    return t.network;
   }
-  return "We couldn't complete that step. Please check your details and try again.";
+  return t.fallback;
 }

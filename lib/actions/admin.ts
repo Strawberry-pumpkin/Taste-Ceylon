@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePage } from "@/lib/i18n/revalidate";
 import { auth } from "@/lib/services";
 import { isStaff } from "@/lib/services/auth";
 import type {
@@ -29,14 +29,14 @@ async function requireStaffActor() {
 }
 
 function revalidateAdmin() {
-  revalidatePath("/admin");
-  revalidatePath("/admin/cases");
-  revalidatePath("/admin/cooks");
-  revalidatePath("/admin/content");
-  revalidatePath("/admin/refunds");
-  revalidatePath("/admin/live");
-  revalidatePath("/admin/people");
-  revalidatePath("/admin/log");
+  revalidatePage("/admin");
+  revalidatePage("/admin/cases");
+  revalidatePage("/admin/cooks");
+  revalidatePage("/admin/content");
+  revalidatePage("/admin/refunds");
+  revalidatePage("/admin/live");
+  revalidatePage("/admin/people");
+  revalidatePage("/admin/log");
 }
 
 export async function decideCaseAction(input: {

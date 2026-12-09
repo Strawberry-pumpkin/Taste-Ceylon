@@ -1,0 +1,672 @@
+{
+  "meta": {
+    "description": "スリランカ料理：レシピ、料理スキャナー、スリランカの料理人によるライブ教室を、あなたの言語で。"
+  },
+  "common": {
+    "homeLabel": "Rasa ホーム",
+    "back": "戻る",
+    "close": "閉じる",
+    "opensInNewTab": "（新しいタブで開きます）",
+    "logIn": "ログイン",
+    "signOut": "ログアウト"
+  },
+  "nav": {
+    "main": "メイン",
+    "home": "ホーム",
+    "recipes": "レシピ",
+    "liveClasses": "ライブ教室",
+    "myClasses": "マイ教室",
+    "about": "Rasa について",
+    "scan": "スキャン",
+    "classes": "教室",
+    "profile": "プロフィール",
+    "chefStudio": "シェフスタジオ",
+    "newClass": "新しい教室",
+    "teachOnRasa": "Rasa で教える",
+    "scanADish": "料理をスキャン",
+    "yourProfile": "{name} さんのプロフィール"
+  },
+  "language": {
+    "current": "言語：{name}",
+    "choose": "言語を選択",
+    "title": "言語",
+    "captionLanguage": "字幕の言語",
+    "captionCurrent": "字幕の言語：{name}",
+    "captionDescription": "シェフの話す内容を AI がこの言語にリアルタイムで翻訳します。",
+    "search": "言語を検索",
+    "noMatch": "「{query}」に一致する言語はありません。"
+  },
+  "footer": {
+    "tagline": "スリランカ料理：レシピ、料理スキャナー、スリランカの料理人によるライブ教室を、あなたの言語で。",
+    "explore": "見つける",
+    "company": "会社情報",
+    "legal": "法的情報",
+    "contact": "お問い合わせ",
+    "recipes": "レシピ",
+    "liveClasses": "ライブ教室",
+    "scanADish": "料理をスキャン",
+    "teachOnRasa": "Rasa で教える",
+    "aboutRasa": "Rasa について",
+    "helpFaq": "ヘルプとよくある質問",
+    "staffSignIn": "スタッフログイン",
+    "privacy": "プライバシーポリシー",
+    "terms": "利用規約",
+    "refunds": "返金とキャンセル",
+    "cookies": "Cookie ポリシー",
+    "address": "スリランカ、コロンボ 03",
+    "hours": "月曜〜土曜、9:00〜18:00（スリランカ時間）",
+    "rights": "© {year} Rasa. All rights reserved.",
+    "pricesInUsd": "価格は米ドル表示です",
+    "sampleContact": "連絡先はサンプルです"
+  },
+  "homeMenu": {
+    "menu": "メニュー",
+    "aboutTitle": "Rasa について",
+    "aboutBody": "私たちのストーリーと教室のしくみ",
+    "teachTitle": "Rasa で教える",
+    "teachBody": "自分の言語で有料教室を開けます",
+    "helpTitle": "ヘルプとお問い合わせ",
+    "helpBody": "よくある質問、メール、電話、WhatsApp",
+    "profileTitle": "プロフィール",
+    "profileBody": "教室、保存したレシピ、設定",
+    "installTitle": "アプリをインストール",
+    "installBody": "Rasa をホーム画面に追加",
+    "legal": "法的情報",
+    "installSheetTitle": "Rasa をインストール",
+    "installStep1": "ブラウザのツールバーで <share/> 共有 をタップします",
+    "installStep2": "<b>ホーム画面に追加</b> を選びます。先に <b>さらに表示</b> をタップする必要がある場合もあります。",
+    "installStep3": "<b>Web アプリとして開く</b> をオンのままにして、<b>追加</b> をタップします",
+    "installAfter": "これで Rasa がホーム画面から全画面で開き、一度見たページはオフラインでも使えます。"
+  },
+  "notFound": {
+    "title": "ページが見つかりません",
+    "goHome": "ホームへ"
+  },
+  "offline": {
+    "title": "オフラインです",
+    "body": "接続を確認して、もう一度お試しください。一度開いたページはオフラインでも使えます。",
+    "tryAgain": "再試行",
+    "goHome": "ホームへ"
+  },
+  "home": {
+    "heroAlt": "暗いスレートのテーブルに並んだライス＆カレー、エッグホッパー、ダール、ポルサンボル",
+    "title": "今日は何を作りましょう？",
+    "intro": "島じゅうのレシピ、写真から料理を言い当てるスキャナー、そしてスリランカのシェフによるライブ教室を、あなたの言語で。",
+    "search": "料理や食材を検索",
+    "identifyTitle": "料理を調べる",
+    "identifyBody": "お皿を撮るだけで、料理名、使われている食材、作り方がわかります。",
+    "scanADish": "料理をスキャン",
+    "greeting": "アーユボーワン、",
+    "welcome": "Rasa へようこそ、{name} さん",
+    "viewProfile": "プロフィールを見る",
+    "popularDishes": "人気の料理",
+    "classesThisWeek": "今週のライブ教室",
+    "seeAll": "すべて見る",
+    "seeAllRecipes": "レシピ",
+    "seeAllClasses": "ライブ教室"
+  },
+  "cards": {
+    "time": "時間：",
+    "spice": "辛さ：",
+    "rated": "評価 {rating}（5 点満点）",
+    "length": "長さ：",
+    "nextSession": "次回：",
+    "price": "価格："
+  },
+  "spice": {
+    "levels": [
+      "マイルド",
+      "中辛",
+      "辛口",
+      "激辛"
+    ]
+  },
+  "recipes": {
+    "metaTitle": "レシピ",
+    "metaDescription": "スリランカのレシピ：ライス＆カレー、ホッパー、サンボル、屋台料理、スイーツ。",
+    "title": "レシピ",
+    "count": {
+      "other": "{count} 品"
+    },
+    "search": "料理や食材を検索",
+    "filter": "レシピを絞り込む",
+    "all": "すべて",
+    "saved": "保存済み",
+    "scanned": "スキャン済み",
+    "categories": {
+      "rice": "ご飯もの",
+      "curries": "カレー",
+      "hoppers": "ホッパー",
+      "street-food": "屋台料理",
+      "sambols": "サンボル",
+      "sweets": "スイーツ"
+    },
+    "allRecipes": "すべてのレシピ",
+    "removed": "{name} を削除しました",
+    "removeFailed": "{name} を削除できませんでした。もう一度お試しください。",
+    "undo": "元に戻す",
+    "noSavedTitle": "保存したレシピはまだありません",
+    "noSavedBody": "料理のハートをタップすると、ここに保存されます。",
+    "noMatchTitle": "一致する料理はありません",
+    "noMatchBody": "別の料理や食材で試してください。",
+    "showAll": "すべてのレシピを表示",
+    "save": "{name} を保存",
+    "unsave": "{name} を保存済みから外す",
+    "scannedTitle": "スキャンした料理",
+    "loading": "読み込み中",
+    "scannedEmpty": "スキャンした料理はここに 30 日間保存されます",
+    "scannedKept": "スキャンした料理はすべてここに保存されます",
+    "scanCount": {
+      "other": "{count} 件のスキャン"
+    },
+    "seeAll": "すべて見る",
+    "seeAllScanned": "スキャンした料理",
+    "scannedNoMatch": "「{query}」に一致するスキャン済みの料理はありません。",
+    "scanADish": "料理をスキャン",
+    "yourPhotoOf": "あなたが撮った {name} の写真",
+    "removeScan": "{name} をスキャンした料理から削除",
+    "remove": "削除"
+  },
+  "recipe": {
+    "tabsLabel": "レシピ",
+    "ingredients": "材料",
+    "method": "作り方",
+    "classes": "教室",
+    "classCount": {
+      "other": "{count} 件の教室"
+    },
+    "servings": "人数",
+    "servingsLabel": "人数",
+    "fewerServings": "人数を減らす",
+    "moreServings": "人数を増やす",
+    "gathered": "{total} 品中 {done} 品そろいました",
+    "serves": "{count} 人分",
+    "dietAllergens": "食事制限とアレルゲン",
+    "learnLive": "シェフとライブで学ぶ",
+    "findClass": "ライブ教室を探す",
+    "loading": "レシピを読み込み中",
+    "noClassesTitle": "{dish} のライブ教室はまだありません",
+    "noClassesBody": "毎週新しい教室が追加されます。今開催中の教室をご覧ください。",
+    "seeAllClasses": "すべてのライブ教室を見る",
+    "classesIntro": "スリランカの料理人と一緒に {dish} を作りましょう。字幕はあなたの言語でライブ表示されます。",
+    "step": "手順 {number}：完了にする",
+    "stepDone": "手順 {number}、完了：未完了に戻す",
+    "startTimer": "{minutes} 分タイマーを開始",
+    "timesUp": "時間です",
+    "reset": "リセット",
+    "pause": "一時停止",
+    "resume": "再開",
+    "stepTimer": "手順 {number} のタイマー、",
+    "timerFinished": "手順 {number} のタイマーが終了しました"
+  },
+  "scan": {
+    "title": "料理をスキャン",
+    "newScan": "新しくスキャン",
+    "yourPhoto": "あなたの料理の写真",
+    "pointAtPlate": "お皿に向けてください",
+    "goodLight": "明るい場所で、料理全体が写るようにするとうまくいきます",
+    "scanning": "スキャン中…",
+    "takePhoto": "写真を撮る",
+    "upload": "アップロード",
+    "noPhoto": "手元に写真がない場合は、こちらでお試しください",
+    "samples": {
+      "rice": "ライス＆カレー",
+      "fishAmbul": "フィッシュ・アンブル・ティヤル",
+      "dhal": "ダールカレー",
+      "stringHoppers": "ストリングホッパー"
+    },
+    "scanSample": "サンプル写真をスキャン：{dish}",
+    "scanningYourPhoto": "写真をスキャンしています",
+    "found": "{name} が見つかりました",
+    "tryAgain": "再試行",
+    "hint": "Rasa のモデルはスリランカ料理とその地方ごとのバリエーションを認識し、考えられる材料とアレルゲンを表示します。",
+    "freeLeft": {
+      "other": "今月の無料スキャンは残り <count/> 回です。<plus>Plus</plus> なら {plusLimit} 回使えます。"
+    },
+    "plusLeft": {
+      "other": "今月の Plus スキャンは残り <count/> 回です。"
+    },
+    "countOf": "{limit} 回中 {remaining} 回",
+    "freeUsedTitle": "今月の無料スキャン {limit} 回を使い切りました",
+    "freeUsedBody": "Plus なら毎月 {plusLimit} 回スキャンでき、ライブ教室も割引になります。無料スキャンは毎月 1 日に戻ります。",
+    "seePlus": "Plus を見る",
+    "plusUsedTitle": "今月の Plus スキャン {limit} 回を使い切りました",
+    "plusUsedBody": "スキャンは来月 1 日に戻ります。",
+    "looksLike": "この料理は",
+    "match": "一致",
+    "whatsInIt": "使われている食材",
+    "allergensAndSpice": "アレルゲンと辛さ",
+    "contains": "{allergen} を含む",
+    "noAllergens": "主なアレルゲンは見つかりませんでした",
+    "spiceLevel": "辛さ：",
+    "couldAlsoBe": "ほかの候補",
+    "aiWarning": "AI の結果は間違っていることがあります。食べる前にアレルゲンを確認してください。",
+    "errors": {
+      "notConnected": "スキャンはまだ接続されていません。",
+      "generic": "問題が発生しました。接続を確認して、もう一度お試しください。",
+      "unreadable": "この写真を読み込めませんでした。JPEG か PNG でお試しください。",
+      "sample": "このサンプルを読み込めませんでした。",
+      "choosePhoto": "写真を選んでください。",
+      "fileType": "このファイル形式には対応していません。JPEG か PNG でお試しください。",
+      "tooLarge": "写真のサイズが大きすぎます。小さい写真でお試しください。",
+      "signIn": "料理をスキャンするにはログインしてください。",
+      "suspended": "アカウントが停止中のため、スキャンは使えません。",
+      "unavailable": "現在スキャンが使えません。しばらくしてからもう一度お試しください。",
+      "plusUsed": "今月の Plus スキャンを使い切りました。1 日に戻ります。",
+      "freeUsed": "今月の無料スキャンを使い切りました。Plus にアップグレードすると、さらに使えます。",
+      "notRecognised": "料理を認識できません。明るい場所で撮った料理の写真でお試しください。"
+    }
+  },
+  "plans": {
+    "title": "プラン",
+    "intro": "スキャンには無料アカウントが必要です。",
+    "names": {
+      "free": "無料",
+      "plus": "Plus"
+    },
+    "perMonth": "月額 {price}",
+    "yourPlan": "現在のプラン",
+    "scansPerMonth": "料理スキャン 月 {count} 回",
+    "everyRecipe": "すべてのレシピと手順タイマー",
+    "fullPrice": "ライブ教室は通常価格で予約",
+    "discount": "すべてのライブ教室が {percent} オフ",
+    "upgrade": "Plus にアップグレード",
+    "paymentsNotConnected": "支払いはまだ接続されていません。",
+    "signInToUpgrade": "ログインしてアップグレード"
+  },
+  "pages": {
+    "liveClasses": "ライブ教室",
+    "class": "教室",
+    "checkout": "お支払い",
+    "bookingConfirmed": "予約が確定しました"
+  },
+  "authErrors": {
+    "generic": "問題が発生しました。もう一度お試しください。",
+    "credentials": "メールアドレスまたはパスワードが違います。入力内容を確認するか、パスワードを再設定してください。",
+    "notConfirmed": "まず、お送りした 6 桁のコードでメールアドレスを確認してください。",
+    "exists": "このメールアドレスのアカウントはすでにあります。ログインしてください。",
+    "expired": "このコードは期限切れです。新しい 6 桁のコードをリクエストしてください。",
+    "codeMismatch": "コードが一致しません。6 桁を確認して、もう一度お試しください。",
+    "totpMismatch": "認証アプリの 6 桁のコードが一致しません。次のコードが表示されるのを待って、もう一度お試しください。",
+    "rateLimit": "試行回数が多すぎます。1 分ほど待ってから、もう一度お試しください。",
+    "weakPassword": "下の 3 つのルールを満たす、より強いパスワードを選んでください。",
+    "network": "サーバーに接続できませんでした。インターネット接続を確認して、もう一度お試しください。",
+    "fallback": "この手順を完了できませんでした。入力内容を確認して、もう一度お試しください。"
+  },
+  "passwordRules": {
+    "length": "8 文字以上",
+    "number": "数字を含む",
+    "mixed": "大文字と小文字、または記号を含む"
+  },
+  "profile": {
+    "fallbackTitle": "プロフィール",
+    "signedIn": "ログイン中",
+    "roles": {
+      "learner": "学習者",
+      "cook": "料理人",
+      "moderator": "モデレーター",
+      "support": "サポート",
+      "admin": "管理者"
+    },
+    "openStudio": "シェフスタジオを開く",
+    "uploading": "アップロード中…",
+    "changePhoto": "写真を変更",
+    "detailsSettings": "基本情報と設定",
+    "fullName": "氏名",
+    "city": "都市",
+    "cityPlaceholder": "コロンボ",
+    "captionLanguage": "ライブ字幕の言語",
+    "email": "メールアドレス",
+    "saving": "保存中…",
+    "saveChanges": "変更を保存",
+    "changePassword": "パスワードを変更",
+    "newPassword": "新しいパスワード",
+    "updating": "更新中…",
+    "updatePassword": "パスワードを更新",
+    "signOut": "ログアウト",
+    "myClasses": "マイ教室",
+    "browseClasses": "教室を探す",
+    "noBookings": "予約した教室はまだありません。",
+    "liveClass": "ライブ教室",
+    "statuses": {
+      "paid": "支払い済み",
+      "pending": "保留中",
+      "cancelled": "キャンセル済み",
+      "refunded": "返金済み",
+      "confirmed": "確定"
+    },
+    "savedRecipes": "保存したレシピ",
+    "allRecipes": "すべてのレシピ",
+    "noSaved": "レシピのハートをタップすると、ここに保存されます。",
+    "helpPolicies": "ヘルプとポリシー",
+    "reportProblem": "問題を報告",
+    "reportPlaceholder": "教室で問題があった場合は、モデレーションチームにお知らせください…",
+    "sending": "送信中…",
+    "sendReport": "報告を送信",
+    "refundPolicy": "返金ポリシー",
+    "privacy": "プライバシー",
+    "staffSignIn": "スタッフログイン",
+    "previewMode": "プレビューモード中（ローカル Cookie）。",
+    "saved": "プロフィールを保存しました。",
+    "saveFailed": "プロフィールを保存できませんでした。",
+    "avatarPreview": "プレビューモード：接続後、プロフィール写真は Supabase Storage（avatars/<id>.jpg）に保存されます。",
+    "avatarFailed": "写真をアップロードできませんでした。2 MB 以下の JPEG か PNG でお試しください。",
+    "avatarUpdated": "プロフィール写真を更新しました。",
+    "passwordRulesUnmet": "3 つのルールをすべて満たすパスワードを選んでください。",
+    "passwordPreview": "プレビューモード：接続後、パスワードの変更は Supabase Auth で行われます。",
+    "passwordUpdated": "パスワードを更新しました。",
+    "reportSent": "Rasa のモデレーターに報告を送信しました。",
+    "reportFailed": "報告を送信できませんでした。",
+    "plan": {
+      "title": "現在のプラン",
+      "plusSummary": "月額 {price}・毎月 {plusScans} 回のスキャンとライブ教室 {discount} オフ。",
+      "freeSummary": "毎月 {freeScans} 回のスキャン。Plus なら {plusScans} 回とライブ教室 {discount} オフ。",
+      "renews": "{date} に更新されます。",
+      "scansThisMonth": "今月のスキャン",
+      "usedOf": "{limit} 回中 {used} 回",
+      "scansReturn": "スキャンは毎月 1 日に戻ります。",
+      "manage": "プランを管理",
+      "paymentsNotConnected": "支払いはまだ接続されていません。",
+      "seePlus": "Plus を見る"
+    },
+    "errors": {
+      "signInRequired": "ログインが必要です。",
+      "nameEmpty": "名前を入力してください。",
+      "unavailable": "サービスを利用できません。しばらくしてからもう一度お試しください。",
+      "saveFailed": "プロフィールの変更を保存できませんでした。",
+      "describeProblem": "まず問題の内容を入力してください。",
+      "reportFailed": "報告を送信できませんでした。"
+    }
+  },
+  "auth": {
+    "frame": {
+      "photoAlt": "暗いスレートに並んだスリランカのライス＆カレー",
+      "caption": "スリランカの家庭の料理人と一緒に料理。あなたの言語にライブで翻訳されます。",
+      "back": "Rasa に戻る",
+      "facts": "12 言語のライブ字幕・料理人の取り分 85%"
+    },
+    "login": {
+      "title": "おかえりなさい",
+      "subtitle": "ログインして、ライブ教室の予約、レシピの保存、シェフスタジオの利用ができます。",
+      "photoAlt": "サンボルを添えたスリランカのライス＆カレー",
+      "callbackFailed": "ログインを完了できませんでした。もう一度お試しください。",
+      "enterEmailPassword": "メールアドレスとパスワードを入力してください。",
+      "failed": "ログインできませんでした。",
+      "previewTitle": "ローカルプレビューモード",
+      "previewBody": "Supabase の環境キーがまだ設定されていません。下で役割を選ぶか、任意のメールアドレスを送信すると、ログイン後の画面を試せます。",
+      "learner": "学習者",
+      "cook": "料理人",
+      "orEmail": "またはメールで",
+      "email": "メールアドレス",
+      "emailPlaceholder": "you@example.com",
+      "password": "パスワード",
+      "forgot": "パスワードをお忘れですか？",
+      "passwordPlaceholder": "パスワードを入力",
+      "show": "表示",
+      "hide": "非表示",
+      "loggingIn": "ログイン中…",
+      "logIn": "ログイン",
+      "newToRasa": "Rasa は初めてですか？",
+      "createAccount": "アカウントを作成",
+      "teamMember": "Rasa のチームメンバーですか？",
+      "staffSignIn": "スタッフログイン"
+    },
+    "signup": {
+      "title": "Rasa に参加",
+      "subtitle": "学習者または料理人のアカウントを作成します。プロフィールには役割と言語が保存されます。",
+      "completeTitle": "あと少しです",
+      "completeSubtitle": "スリランカ料理を学びたいのか、自分の教室を開きたいのかを教えてください。",
+      "photoAlt": "サンボルを添えたカリカリのスリランカのエッグホッパー",
+      "caption": "本場のスリランカ料理を学ぶ、または世界中の学習者にあなたのキッチンを開きましょう。",
+      "setupFailed": "料理人プロフィールの設定を完了できませんでした。",
+      "enterName": "氏名を入力してください。",
+      "enterEmail": "メールアドレスを入力してください。",
+      "passwordRules": "パスワードが下の 3 つのルールを満たしているか確認してください。",
+      "failed": "アカウントを作成できませんでした。",
+      "howUse": "Rasa をどのように使いますか？",
+      "learnTitle": "料理を学ぶ",
+      "learnBody": "レシピ、スキャン、教室",
+      "teachTitle": "料理人として教える",
+      "teachBody": "教室を開いて 85% を受け取る",
+      "saving": "保存中…",
+      "continueStudio": "シェフスタジオへ進む",
+      "startExploring": "Rasa を見てみる",
+      "previewNote": "ローカルプレビューモード：Supabase のキーが接続されるまで、アカウントを作成すると学習者または料理人の役割がローカルのセッション Cookie に保存されます。",
+      "orEmail": "またはメールで登録",
+      "fullName": "氏名",
+      "namePlaceholder": "Amaya Perera",
+      "captionLanguage": "字幕の言語",
+      "city": "都市",
+      "optional": "（任意）",
+      "cityTeach": "キャンディ",
+      "cityLearn": "東京",
+      "passwordPlaceholder": "パスワードを作成",
+      "passwordRulesLabel": "パスワードのルール",
+      "creating": "アカウントを作成中…",
+      "createCook": "料理人アカウントを作成",
+      "createLearner": "学習者アカウントを作成",
+      "haveAccount": "すでにアカウントをお持ちですか？",
+      "logIn": "ログイン"
+    },
+    "verify": {
+      "title": "メールを確認してください",
+      "subtitleEmail": "{email} にお送りした 6 桁のコードを入力してください。",
+      "subtitle": "メールでお送りした 6 桁の確認コードを入力してください。",
+      "photoAlt": "カレーリーフを添えたスリランカのダールカレーの土鍋",
+      "back": "登録に戻る",
+      "friend": "ゲスト",
+      "previewResend": "プレビューモード：任意の 6 桁（例：123456）を入力して続けてください。",
+      "missingEmail": "メールアドレスがありません。登録画面に戻ってください。",
+      "resent": "新しい 6 桁のコードをメールでお送りしました。",
+      "enterAll": "メールに記載された 6 桁をすべて入力してください。",
+      "previewNote": "ローカルプレビューモード：任意の 6 桁（例：<b>123456</b>）を入力すると確認できます。",
+      "code": "6 桁のコード",
+      "digit": "{number} 桁目",
+      "checking": "コードを確認中…",
+      "submit": "メールを確認",
+      "noEmail": "メールが届きませんか？",
+      "sending": "送信中…",
+      "resend": "新しいコードを送信"
+    },
+    "reset": {
+      "title": "パスワードを再設定",
+      "subtitle": "Rasa アカウントのメールアドレスを入力してください。新しいパスワードを設定するリンクをお送りします。",
+      "photoAlt": "野菜入りのスリランカのコットゥロティ",
+      "back": "ログインに戻る",
+      "newTitle": "新しいパスワードを設定",
+      "newSubtitle": "ほかで使っていない、強いパスワードを選んでください。",
+      "enterEmail": "メールアドレスを入力してください。",
+      "inboxTitle": "受信トレイを確認してください",
+      "inboxBody": "<b>{email}</b> のアカウントがある場合は、パスワード再設定のリンクをお送りしました。",
+      "sendingLink": "リンクを送信中…",
+      "sendLink": "再設定リンクを送信",
+      "rulesUnmet": "新しいパスワードが下の 3 つのルールを満たしているか確認してください。",
+      "newPassword": "新しいパスワード",
+      "newPlaceholder": "新しいパスワードを入力",
+      "savingPassword": "パスワードを保存中…",
+      "saveNew": "新しいパスワードを保存"
+    }
+  },
+  "suspended": {
+    "badge": "アカウント停止中",
+    "title": "アカウントは一時停止中です",
+    "body": "停止期間中は、教室の閲覧、教えること、プロフィールへのアクセスができません。",
+    "reason": "理由",
+    "defaultReason": "Rasa のコミュニティまたは教室のガイドライン違反。",
+    "appeal": "異議を申し立てる",
+    "home": "ホームに戻る"
+  },
+  "live": {
+    "title": "ライブ教室：{title}",
+    "tabs": {
+      "transcript": "書き起こし",
+      "ingredients": "材料",
+      "ask": "シェフに質問"
+    },
+    "panels": "教室のパネル",
+    "raiseHand": "手を挙げる",
+    "leave": "教室を退出",
+    "callControls": "通話の操作",
+    "noIngredients": "この教室の材料リストはまだありません。",
+    "video": "教室の映像",
+    "standInAlt": "土鍋のフィッシュカレーにカレーリーフを加える料理人",
+    "cameraOff": "カメラはオフです",
+    "live": "ライブ",
+    "timeInClass": "経過時間：",
+    "watching": {
+      "other": "{count} 人が視聴中"
+    },
+    "status": {
+      "connecting": "接続中…",
+      "waiting": "料理人を待っています",
+      "ended": "教室は終了しました",
+      "failed": "参加できません"
+    },
+    "micOff": "マイクはオフです",
+    "speaking": "{language}で話しています",
+    "speaks": "{language}で話します",
+    "tapToHear": "タップして音声を聞く",
+    "notices": {
+      "media": "カメラまたはマイクがブロックされているか、見つかりません。アクセスを許可してから、そのボタンをタップしてください。",
+      "reconnecting": "接続が切れました。再接続しています…",
+      "failed": "教室に参加できませんでした。接続を確認して、ページを再読み込みしてください。",
+      "duplicate": "別の場所でこの教室に参加しました。",
+      "lost": "接続が切れました。ページを再読み込みして参加し直してください。",
+      "signed-out": "教室に参加するにはログインしてください。",
+      "not-allowed": "この教室には参加できません。",
+      "unavailable": "現在ライブ映像は利用できません。"
+    },
+    "ask": {
+      "label": "{name} さんへの質問",
+      "placeholder": "{language}で入力",
+      "sending": "送信中…",
+      "send": "質問を送信",
+      "translatedInto": "シェフには{language}に翻訳されて届きます。",
+      "failed": "質問を送信できませんでした。接続を確認して、もう一度お試しください。",
+      "sentList": "送信した質問",
+      "sent": "送信済み"
+    },
+    "transcript": {
+      "waiting": "料理人が話し始めるのを待っています。",
+      "label": "書き起こし（新しい順）",
+      "showOriginal": "映像に原文（{language}）を表示",
+      "hideOriginal": "映像の原文（{language}）を非表示",
+      "aiWarning": "字幕は AI が作成しているため、間違っていることがあります。"
+    }
+  },
+  "about": {
+    "metaTitle": "Rasa について",
+    "headline": "スリランカの家庭料理を、それを作る人たちから。",
+    "figures": {
+      "languages": "字幕の言語",
+      "cookShare": "教室料金のうち料理人の取り分",
+      "replay": "各教室を見直せる期間",
+      "replayValue": {
+        "other": "{count} 日間"
+      }
+    },
+    "cities": {
+      "jaffna": "ジャフナ",
+      "kandy": "キャンディ",
+      "colombo": "コロンボ",
+      "galle": "ゴール",
+      "batticaloa": "バッティカロア"
+    },
+    "mapLabel": "{cities}を示したスリランカの地図",
+    "ways": {
+      "title": "スリランカ料理への 3 つの入り口",
+      "intro": "レシピから、食べた料理の写真から、または料理人の教室から始めましょう。",
+      "recipesTitle": "本物のレシピで作る",
+      "recipesBody": "人数に合わせて変わる分量、手順タイマー、そしてすべての料理のシンハラ語名。",
+      "recipesCta": "レシピを見る",
+      "recipesAlt": "バナナの葉にのった赤米、ダール、マッルン、ポルサンボル、チキンカレー",
+      "recipeCount": {
+        "other": "{count} 品のレシピ"
+      },
+      "scanTitle": "写真からどんな料理も特定",
+      "scanBody": "レストランや市場の屋台でお皿を撮れば、料理名、使われている食材、作り方がわかります。",
+      "scanCta": "スキャナーを試す",
+      "scanAlt": "スレートのテーブルにのったチキンコットゥロティ",
+      "scanBadge": "コットゥロティ・一致 {percent}",
+      "liveTitle": "ライブで、あなたの言語で学ぶ",
+      "liveBody": "料理人はシンハラ語かタミル語で教えます。あなたは各手順を、話されたそのときに自分の言語で読めます。",
+      "liveCta": "ライブ教室を見る",
+      "liveAlt": "コンロの土鍋にカレーリーフを加える料理人。横の小鉢にはスパイス",
+      "sampleCaption": "では、こしょう、にんにく、しょうがを一緒にすりつぶしましょう。"
+    },
+    "regions": {
+      "title": "地域ごとに、それぞれの台所",
+      "intro": "島の各地で知られる料理を、それを作って育った人たちから学びましょう。",
+      "label": "地域",
+      "areas": {
+        "north": "北部",
+        "hill": "高原地方",
+        "west": "西部",
+        "south": "南部",
+        "east": "東部"
+      },
+      "dishes": {
+        "jaffna": "カニカレー、オディヤル・クール、ホッパー",
+        "kandy": "キリバット、カウム、祝い菓子",
+        "colombo": "コットゥ、ショートイーツ、ランプライス",
+        "galle": "アンブル・ティヤル、ポルサンボル",
+        "batticaloa": "タミルの家庭料理、シーフード"
+      },
+      "alts": {
+        "jaffna": "縁がレースのようにカリッとしたエッグホッパー",
+        "kandy": "ルヌミリスを添えたひし形のキリバット（ミルクライス）",
+        "colombo": "チキンコットゥロティのひと皿",
+        "galle": "土鍋に入った、色が濃く酸味のある魚のアンブル・ティヤル",
+        "batticaloa": "編みかごのトレーにのったストリングホッパー"
+      }
+    },
+    "fair": {
+      "badge": "料理人に公正に",
+      "title": "料金の大部分は教える人に",
+      "body": "料理人は価格と時間を自分で決め、考えるときの言語で教え、各教室の {share} を受け取ります。",
+      "cta": "Rasa で教える",
+      "whereTitle": "{price} の教室料金の内訳",
+      "cook": "料理人",
+      "rasa": "Rasa（プラットフォーム、字幕、決済）",
+      "note": "学習者はお支払い時に {fee} のサービス料（{amount}）も支払います。Plus 会員は {discount} 安くなりますが、料理人の取り分は変わりません。"
+    },
+    "plans": {
+      "title": "無料で始めて、よく料理するなら Plus",
+      "intro": "無料で登録して、料理のスキャンを始めましょう。",
+      "compare": "プランを比較"
+    },
+    "languages": {
+      "title": "{count} 言語の字幕",
+      "body": "予約時に選べて、教室の途中でいつでも切り替えられます。"
+    }
+  },
+  "legal": {
+    "policies": {
+      "privacy": {
+        "title": "プライバシーポリシー",
+        "navLabel": "プライバシー",
+        "summary": "収集する情報、その理由、あなたが選べること。"
+      },
+      "terms": {
+        "title": "利用規約",
+        "navLabel": "利用規約",
+        "summary": "Rasa の利用、教室の予約、教えることに関するルール。"
+      },
+      "refunds": {
+        "title": "返金・キャンセルポリシー",
+        "navLabel": "返金とキャンセル",
+        "summary": "あなたや料理人が参加できなくなった場合の対応。"
+      },
+      "cookies": {
+        "title": "Cookie ポリシー",
+        "navLabel": "Cookie",
+        "summary": "Rasa が使う小さなファイルとローカルストレージ。"
+      }
+    },
+    "nav": "ポリシー",
+    "lastUpdated": "最終更新日：<date/>",
+    "sampleNote": "このプロトタイプ用に作成したサンプルのポリシーです。公開前に資格のある弁護士の確認を受けてください。",
+    "englishOnly": "このポリシーは現在英語版のみです。適用されるのは英語の文面です。",
+    "questions": "このポリシーについてのご質問は <email/> までお送りください。"
+  }
+}
