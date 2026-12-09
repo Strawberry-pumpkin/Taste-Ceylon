@@ -2,14 +2,17 @@
 
 import { useSyncExternalStore } from "react";
 import { CAPTION_LANGUAGES, type Language } from "@/content/languages";
+import { useLang } from "@/lib/i18n/client";
 
-// TODO(product): the UI-language list is not defined. This reuses the minimum caption
-// languages from CLAUDE.md; confirm which languages the interface itself will ship in.
+// The caption language: what live classes are translated into. A separate setting from the
+// interface language (lib/i18n), which the header picker changes. Until someone picks a caption
+// language, captions follow the interface language.
+
 export const LANGUAGES = CAPTION_LANGUAGES;
 
-// TODO(i18n): replace this localStorage store with the i18n layer's locale once it exists.
-const STORAGE_KEY = "rasa.lang";
-const DEFAULT_CODE = "en";
+const STORAGE_KEY = "rasa.caption-lang";
+/** Before the split, the one shared language was saved here; still honoured as a caption choice. */
+const LEGACY_KEY = "rasa.lang";
 const listeners = new Set<() => void>();
 
 function subscribe(onChange: () => void) {
@@ -21,9 +24,10 @@ function subscribe(onChange: () => void) {
   };
 }
 
-function readCode() {
-  const saved = window.localStorage.getItem(STORAGE_KEY);
-  return saved && LANGUAGES.some((l) => l.code === saved) ? saved : DEFAULT_CODE;
+function readSaved(): string | null {
+  const saved =
+    window.localStorage.getItem(STORAGE_KEY) ?? window.localStorage.getItem(LEGACY_KEY);
+  return saved && LANGUAGES.some((l) => l.code === saved) ? saved : null;
 }
 
 function writeCode(code: string) {
@@ -31,12 +35,11 @@ function writeCode(code: string) {
   listeners.forEach((l) => l());
 }
 
-/**
- * The one saved language, shared by the desktop LanguageMenu and the phone language sheet
- * (globe button and Menu > Caption language). Every caller stays in sync.
- */
-export function useLanguage(): [Language, (code: string) => void] {
-  const code = useSyncExternalStore(subscribe, readCode, () => DEFAULT_CODE);
+/** The saved caption language (or the interface language) and a setter. */
+export function useCaptionLanguage(): [Language, (code: string) => void] {
+  const uiLang = useLang();
+  const saved = useSyncExternalStore(subscribe, readSaved, () => null);
+  const code = saved ?? uiLang;
   const current = LANGUAGES.find((l) => l.code === code) ?? LANGUAGES[0];
   return [current, writeCode];
 }

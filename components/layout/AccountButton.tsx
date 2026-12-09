@@ -2,6 +2,8 @@ import Link from "next/link";
 import { auth } from "@/lib/services";
 import { loginHref } from "@/components/auth/RequireSession";
 import { initials } from "@/lib/format";
+import { fill } from "@/lib/i18n/format";
+import { getMessages } from "@/lib/i18n/server";
 
 // Lives in lib/format so client components can use it without importing this server file.
 export { initials };
@@ -16,7 +18,7 @@ export function AccountButtonFallback() {
  * with <AccountButtonFallback /> (Cache Components).
  */
 export async function AccountButton({ profileHref = "/profile" }: { profileHref?: string }) {
-  const session = await auth.getSession();
+  const [session, t] = await Promise.all([auth.getSession(), getMessages()]);
 
   if (!session) {
     return (
@@ -24,7 +26,7 @@ export async function AccountButton({ profileHref = "/profile" }: { profileHref?
         href={loginHref(profileHref)}
         className="inline-flex h-11 shrink-0 items-center whitespace-nowrap rounded-full border border-line px-4 text-base font-semibold text-ink transition-colors duration-150 hover:bg-chip"
       >
-        Log in
+        {t.common.logIn}
       </Link>
     );
   }
@@ -32,7 +34,7 @@ export async function AccountButton({ profileHref = "/profile" }: { profileHref?
   return (
     <Link
       href={profileHref}
-      aria-label={`Your profile, ${session.name}`}
+      aria-label={fill(t.nav.yourProfile, { name: session.name })}
       className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-avatar text-base font-semibold text-ink"
     >
       <span aria-hidden="true">{initials(session.name)}</span>

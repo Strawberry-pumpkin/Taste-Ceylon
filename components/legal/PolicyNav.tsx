@@ -1,13 +1,12 @@
 import Link from "next/link";
-import { POLICIES, POLICY_SLUGS, type PolicySlug } from "@/content/policies";
+import { POLICY_SLUGS, type PolicySlug } from "@/content/policies";
+import { getMessages } from "@/lib/i18n/server";
 
-/**
- * Policy switcher: side-scrolling chips on phones, a sticky sidebar on desktop.
- * TODO(i18n): labels go through the i18n layer once it exists.
- */
-export function PolicyNav({ current }: { current: PolicySlug }) {
+/** Policy switcher: side-scrolling chips on phones, a sticky sidebar on desktop. */
+export async function PolicyNav({ current }: { current: PolicySlug }) {
+  const t = (await getMessages()).legal;
   return (
-    <nav aria-label="Policies" className="-mx-gutter min-w-0 desk:sticky desk:top-28 desk:mx-0">
+    <nav aria-label={t.nav} className="-mx-gutter min-w-0 desk:sticky desk:top-28 desk:mx-0">
       <ul className="flex snap-x snap-mandatory scroll-px-gutter gap-2 overflow-x-auto px-gutter scrollbar-none desk:snap-none desk:flex-col desk:gap-0.5 desk:overflow-visible desk:px-0">
         {POLICY_SLUGS.map((slug) => {
           const active = slug === current;
@@ -22,7 +21,7 @@ export function PolicyNav({ current }: { current: PolicySlug }) {
                     : "border-line text-ink desk:text-mute desk:hover:text-ink"
                 }`}
               >
-                {POLICIES[slug].navLabel}
+                {t.policies[slug].navLabel}
               </Link>
             </li>
           );

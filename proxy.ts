@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getSupabaseConfig } from "@/lib/supabase/config";
 import { MOCK_AAL_COOKIE, MOCK_ROLE_COOKIE } from "@/lib/services/mock/constants";
 import { STAFF_ROLES } from "@/lib/services/auth";
+import { LANG_COOKIE, isUiLang, pickLang, type UiLang } from "@/lib/i18n/config";
 
 // Home, Recipes and About stay public; scanning needs an account.
 const PROTECTED_USER_PREFIXES = ["/profile", "/studio", "/checkout", "/scan"];
@@ -20,9 +21,50 @@ function redirectWithCookies(source: NextResponse, url: URL): NextResponse {
   return redirect;
 }
 
+/**
+ * Requests that are not pages: route handlers, metadata files and anything with a file
+ * extension. They live outside app/[lang] and are never rewritten.
+ */
+function isPage(pathname: string): boolean {
+  if (/\.[a-z0-9]+$/i.test(pathname)) return false;
+  return !["/api", "/auth", "/icons", "/apple-icon", "/manifest"].some((p) => matchesPrefix(pathname, p));
+}
+
+/**
+ * Interface language. URLs carry no language: `/recipes` is rewritten to `/{lang}/recipes`
+ * (app/[lang]) from the `rasa.lang` cookie, else the browser's Accept-Language, else English.
+ * Every page is prerendered once per language, and links stay the same for everyone.
+ */
+function routeLanguage(request: NextRequest): { redirect?: NextResponse; lang: UiLang } {
+  const { pathname } = request.nextUrl;
+  const [, first, ...rest] = pathname.split("/");
+
+  // A shared `/fr/recipes` link: remember French, then show the plain URL.
+  if (isUiLang(first)) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/${rest.join("/")}`;
+    const redirect = NextResponse.redirect(url);
+    redirect.cookies.set(LANG_COOKIE, first, { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
+    return { redirect, lang: first };
+  }
+
+  const saved = request.cookies.get(LANG_COOKIE)?.value;
+  return { lang: isUiLang(saved) ? saved : pickLang(request.headers.get("accept-language")) };
+}
+
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
-  const response = NextResponse.next({ request });
+
+  let response: NextResponse;
+  if (isPage(pathname)) {
+    const { redirect, lang } = routeLanguage(request);
+    if (redirect) return redirect;
+    const url = request.nextUrl.clone();
+    url.pathname = pathname === "/" ? `/${lang}` : `/${lang}${pathname}`;
+    response = NextResponse.rewrite(url, { request });
+  } else {
+    response = NextResponse.next({ request });
+  }
 
   const config = getSupabaseConfig();
   if (!config) {

@@ -3,12 +3,12 @@
 import { useRouter } from "next/navigation";
 import { ChevronLeftIcon } from "@/components/layout/icons";
 import { SaveButton } from "@/components/recipes/SaveButton";
+import { useMessages } from "@/lib/i18n/client";
 import { useSavedRecipes } from "@/lib/saved-recipes";
-
-// TODO(i18n): strings go through the i18n layer once it exists.
 
 /** Back (left) and save (right) over the Recipe photo; clear of the status bar on phones. */
 export function RecipeHeroActions({ slug, name }: { slug: string; name: string }) {
+  const t = useMessages().common;
   const router = useRouter();
   const { saved, toggle } = useSavedRecipes();
 
@@ -27,10 +27,10 @@ export function RecipeHeroActions({ slug, name }: { slug: string; name: string }
       <button
         type="button"
         onClick={goBack}
-        aria-label="Back"
+        aria-label={t.back}
         className="grid size-11 place-items-center rounded-full bg-card text-ink shadow-card active:scale-90"
       >
-        <ChevronLeftIcon className="size-5" />
+        <ChevronLeftIcon className="size-5 rtl:-scale-x-100" />
       </button>
       <SaveButton
         recipeName={name}

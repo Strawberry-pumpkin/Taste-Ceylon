@@ -7,6 +7,7 @@ import { mockStaffSessionAction, validateStaffEmailAction } from "@/lib/actions/
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
 import { isStaffEmail, STAFF_EMAIL_DOMAIN } from "@/lib/supabase/config";
 import { friendlyAuthError } from "@/lib/supabase/errors";
+import { useMessages } from "@/lib/i18n/client";
 
 type StaffStep =
   | { stage: "credentials" }
@@ -23,6 +24,8 @@ type StaffLoginFormProps = {
  * 2. TOTP authenticator code (enroll QR code on first sign-in, challenge + verify thereafter) -> aal2.
  */
 export function StaffLoginForm({ supabaseReady }: StaffLoginFormProps) {
+  // The staff screen itself stays in English (staff only); shared auth errors follow the interface.
+  const authErrors = useMessages().authErrors;
   const router = useRouter();
   const [step, setStep] = useState<StaffStep>({ stage: "credentials" });
   const [email, setEmail] = useState("");
@@ -69,7 +72,7 @@ export function StaffLoginForm({ supabaseReady }: StaffLoginFormProps) {
         password,
       });
       if (signInErr) {
-        setError(friendlyAuthError(signInErr.message));
+        setError(friendlyAuthError(signInErr.message, authErrors));
         return;
       }
 
@@ -110,7 +113,7 @@ export function StaffLoginForm({ supabaseReady }: StaffLoginFormProps) {
       factorId: step.factorId,
     });
     if (challengeErr || !challengeData) {
-      setError(friendlyAuthError(challengeErr?.message));
+      setError(friendlyAuthError(challengeErr?.message, authErrors));
       setBusy(false);
       return;
     }
@@ -121,7 +124,7 @@ export function StaffLoginForm({ supabaseReady }: StaffLoginFormProps) {
       code: cleanCode,
     });
     if (verifyErr) {
-      setError(friendlyAuthError(verifyErr.message));
+      setError(friendlyAuthError(verifyErr.message, authErrors));
       setBusy(false);
       return;
     }

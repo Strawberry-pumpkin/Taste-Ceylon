@@ -6,9 +6,9 @@ import { StepRow } from "@/components/StepRow";
 import { Segmented } from "@/components/ui/Segmented";
 import { Stepper } from "@/components/ui/Stepper";
 import { scaleIngredient, type RecipeDetail } from "@/content/recipe-details";
+import { useLang, useMessages } from "@/lib/i18n/client";
+import { fill, plural } from "@/lib/i18n/format";
 import { RECIPE_TABS_ID, setRecipeTab, useRecipeTab, type RecipeTab } from "./recipe-tab";
-
-// TODO(i18n): strings go through the i18n layer once it exists.
 
 const ID = "recipe";
 const MAX_SERVINGS = 20;
@@ -22,6 +22,8 @@ type RecipeTabsProps = {
 
 /** Ingredients · Method · Classes. Panels stay mounted so ticks and running timers survive tab switches. */
 export function RecipeTabs({ detail, classCount, classesPanel }: RecipeTabsProps) {
+  const t = useMessages().recipe;
+  const lang = useLang();
   const tab = useRecipeTab();
   const [servings, setServings] = useState(detail.serves);
   const [gathered, setGathered] = useState<ReadonlySet<number>>(new Set());
@@ -38,17 +40,17 @@ export function RecipeTabs({ detail, classCount, classesPanel }: RecipeTabsProps
   const toggleStep = toggle(setDoneSteps);
 
   const options: { value: RecipeTab; label: ReactNode }[] = [
-    { value: "ingredients", label: "Ingredients" },
-    { value: "method", label: "Method" },
+    { value: "ingredients", label: t.ingredients },
+    { value: "method", label: t.method },
     {
       value: "classes",
       label: (
         <>
-          Classes
+          {t.classes}
           {classCount > 0 ? (
             <span className="grid h-5 min-w-5 place-items-center rounded-full bg-leaf px-1.5 text-cap leading-none font-bold text-on-dark tabular-nums">
-              {classCount}
-              <span className="sr-only"> {classCount === 1 ? "class" : "classes"}</span>
+              <span aria-hidden="true">{classCount}</span>
+              <span className="sr-only">{plural(lang, classCount, t.classCount)}</span>
             </span>
           ) : null}
         </>
@@ -67,7 +69,7 @@ export function RecipeTabs({ detail, classCount, classesPanel }: RecipeTabsProps
   return (
     <div id={RECIPE_TABS_ID} className="scroll-mt-4 desk:scroll-mt-28">
       <Segmented
-        label="Recipe"
+        label={t.tabsLabel}
         idPrefix={ID}
         options={options}
         value={tab}
@@ -77,13 +79,15 @@ export function RecipeTabs({ detail, classCount, classesPanel }: RecipeTabsProps
       <div {...panel("ingredients")}>
         <div className="flex items-center justify-between gap-4">
           <div className="min-w-0">
-            <p className="text-base font-semibold text-ink">Servings</p>
+            <p className="text-base font-semibold text-ink">{t.servings}</p>
             <p aria-live="polite" className="text-sm text-mute tabular-nums">
-              {gathered.size} of {detail.ingredients.length} gathered
+              {fill(t.gathered, { done: gathered.size, total: detail.ingredients.length })}
             </p>
           </div>
           <Stepper
-            label="servings"
+            label={t.servingsLabel}
+            decreaseLabel={t.fewerServings}
+            increaseLabel={t.moreServings}
             value={servings}
             onChange={setServings}
             min={1}

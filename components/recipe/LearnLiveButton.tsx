@@ -2,9 +2,8 @@
 
 import Link from "next/link";
 import { VideoIcon } from "@/components/layout/icons";
+import { useMessages } from "@/lib/i18n/client";
 import { RECIPE_TABS_ID, setRecipeTab } from "./recipe-tab";
-
-// TODO(i18n): strings go through the i18n layer once it exists.
 
 const BUTTON =
   "flex h-13 w-full items-center justify-center gap-2 rounded-btn bg-cinnamon px-5 text-base font-semibold text-on-dark";
@@ -15,6 +14,7 @@ const BUTTON =
  * when no class teaches this dish yet.
  */
 export function LearnLiveButton({ hasClasses }: { hasClasses: boolean }) {
+  const t = useMessages().recipe;
   function openClasses() {
     setRecipeTab("classes");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -29,12 +29,12 @@ export function LearnLiveButton({ hasClasses }: { hasClasses: boolean }) {
       {hasClasses ? (
         <button type="button" onClick={openClasses} className={BUTTON}>
           <VideoIcon className="size-5" />
-          Learn it live with a chef
+          {t.learnLive}
         </button>
       ) : (
         <Link href="/classes" className={BUTTON}>
           <VideoIcon className="size-5" />
-          Find a live class
+          {t.findClass}
         </Link>
       )}
     </div>

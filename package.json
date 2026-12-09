@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "i18n:translate": "node --env-file=.env.local scripts/translate-messages.mjs",
+    "i18n:check": "node scripts/translate-messages.mjs --check"
   },
   "dependencies": {
     "@google/genai": "^3.6.1",

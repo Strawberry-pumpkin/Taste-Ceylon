@@ -22,10 +22,14 @@ export interface Session {
   status?: "active" | "suspended";
   suspendedReason?: string | null;
   aal?: "aal1" | "aal2";
-  /** Paid plan. Missing = "free". Plus only while it is paid up. */
+  /** Paid plan. Missing = "free". Pro only while it is paid up. */
   plan?: Plan;
-  /** When Plus renews (or runs out, if cancelled). */
+  /** When Pro renews (or runs out, if cancelled). */
   planRenewsAt?: string | null;
+  /** The subscription's last known state. "on_hold" = a payment failed; null = never subscribed. */
+  planStatus?: "active" | "on_hold" | "paused" | "cancelled" | "failed" | "expired" | "pending" | null;
+  /** Cancelled: Pro stays until planRenewsAt, then does not renew. */
+  planCancelAtPeriodEnd?: boolean;
 }
 
 /**

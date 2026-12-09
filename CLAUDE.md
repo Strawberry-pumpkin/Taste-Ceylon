@@ -37,11 +37,16 @@ for look and behaviour: https://claude.ai/artifact/TSvqaXMothjQGBA8BE5b4D
 
 ## Structure
 ```
-app/(learner)/            page.tsx (Home), recipes/, recipes/[slug]/, scan/, classes/,
+app/[lang]/               hidden interface-language segment (see Content and language); the root
+                          layout, not-found and every page live under it
+app/[lang]/(learner)/     page.tsx (Home), recipes/, recipes/[slug]/, scan/, classes/,
                           classes/[id]/, checkout/, bookings/[id]/, live/[id]/, profile/
-app/(auth)/               login/, signup/, verify/, reset/, staff/login/   (no staff sign-up)
-app/(cook)/studio/        page.tsx, new/, live/[id]/, classes/[id]/edit/, earnings/, profile/
-app/about/  app/legal/[slug]/  app/admin/[section]/   (staff only, role-gated)
+app/[lang]/(auth)/        login/, signup/, verify/, reset/, staff/login/   (no staff sign-up)
+app/[lang]/(cook)/studio/ page.tsx, new/, live/[id]/, classes/[id]/edit/, earnings/, profile/
+app/[lang]/about/  app/[lang]/legal/[slug]/  app/[lang]/admin/[section]/   (staff only, role-gated)
+app/auth/callback, app/icons, manifest, apple-icon: route handlers and metadata, outside [lang]
+messages/                 en.json (source) + one generated file per interface language
+lib/i18n/                 config (languages), server (getMessages), client (useMessages), format
 components/ui/            Button, Chip, Tag, Card, IconButton, Segmented, Stepper, Sheet, Toast
 components/layout/        TopNav, TabBar, Header, Footer, PageShell
 components/auth/          RequireSession (every sign-in and role check)
@@ -219,11 +224,29 @@ Layout `max-w-content` `px-gutter`; spacing uses Tailwind's default 4-px scale (
 - Sentence case everywhere; short labels; no emoji; prices in USD (`$28`, not `$28.00`).
 - Always show the Sinhala name beside dish names, in the Sinhala font.
 - All UI strings through the i18n layer; captions support at least en, fr, de, es, it, ja, zh,
-  ko, ta, hi, ru, ar.
+  ko, ta, hi, ru, ar. The interface ships in the same 12 languages.
+- i18n layer: add every string to `messages/en.json` (grouped by screen), then read it with
+  `getMessages()` in Server Components or `useMessages()` in Client Components. Use `fill()` for
+  `{placeholders}`, `plural()` for counts and `rich()` for `<b>` / `<link>` tags inside a sentence;
+  never build sentences by joining strings. Server Actions use `getActionMessages()`.
+- After changing `en.json`, run `npm run i18n:translate` (Gemini, needs `GEMINI_API_KEY`) or update
+  the other files by hand; `npm run i18n:check` must pass. Missing keys fall back to English.
+- URLs carry no language: `proxy.ts` rewrites `/recipes` to `/{lang}/recipes` from the `rasa.lang`
+  cookie (else Accept-Language, else English). Links stay plain (`/recipes`); a shared `/fr/...`
+  link sets the cookie and redirects. Use `revalidatePage()` (lib/i18n/revalidate.ts), not
+  `revalidatePath()`, so every language's copy is refreshed.
+- Two language settings: the header picker sets the interface language (cookie, page reloads);
+  the caption language is separate (`useCaptionLanguage()`, Live screen) and defaults to it.
+- Right-to-left (Arabic): use logical utilities (`ms-`/`me-`, `ps-`/`pe-`, `start-`/`end-`,
+  `text-start`, `border-s`) instead of left/right, and flip direction icons with `rtl:-scale-x-100`.
+- Policy text (`content/policies.ts`) stays English until a lawyer-reviewed translation exists;
+  other languages show a note that the English text applies. Recipe and class content is not
+  translated yet.
 - Cooks are paid 85%; learners pay class price + 5% service fee; free cancellation ≥ 24 h before.
-- Plans: Free (10 scans a month) and Plus ($20 a month: 50 scans a month, 20% off live
-  classes). Scanning needs an account (no guest scans); Home, Recipes and About are public, but scanned dishes only show when signed in. All numbers live in `lib/pricing.ts` (and `plan_scan_limit`
-  in migration 10).
+- Plans: Free (10 scans a month) and Pro ($20 a month: 50 scans a month, 20% off live
+  classes). Pro is for learners only, billed monthly, no free trial; after cancelling it lasts until
+  the end of the paid month, and a failed renewal ends it straight away. Scanning needs an account (no guest scans); Home, Recipes and About are public, but scanned dishes only show when signed in. All numbers live in `lib/pricing.ts` (and `plan_scan_limit`
+  in the latest plan migration, `20261209000001_rename_plus_to_pro.sql`).
 - Allergen tags on every recipe and scan result; AI results always say they can be wrong.
 
 ## Services (vendors not chosen yet)
@@ -232,7 +255,13 @@ offline. Never call a vendor SDK from a component.
 - `DishRecognizer.identify(image) → { dishId, confidence, alternatives[] }`
 - `LiveTranslation.subscribe(classId, lang, onCaption)`; `translateQuestion(text, to)`
 - `VideoRoom.join(classId, role)`: only the cook publishes camera and mic; learners watch only (no mic or camera)
-- `Payments.createCheckout(bookingDraft) → { url | clientSecret }`; webhook confirms booking
+- `Payments` (Dodo Payments, REST via fetch, no SDK; `lib/services/dodo/`): `createProCheckout()` and
+  `createPortalLink()`, reached through `POST /api/billing/checkout` and `/api/billing/portal` (app env:
+  `DODO_PAYMENTS_API_KEY`, `DODO_PAYMENTS_ENVIRONMENT` (`test_mode` default), `DODO_PRO_PRODUCT_ID`).
+  Only Dodo's webhook changes a plan: the Supabase Edge Function `supabase/functions/dodo-webhook`
+  (Deno, deployed with `--no-verify-jwt`; secrets in Supabase, see the file header) calls
+  `apply_billing_event()` from migration `20261209000002_billing.sql`.
+  Class bookings: `createCheckout(bookingDraft)`, not built yet; its webhook will confirm the booking.
 - `Auth` (email + Google/Apple), `Storage` (scans deleted after 30 days, recordings after 7)
 Secrets only in env vars (`.env.local`, never committed).
 

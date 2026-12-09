@@ -9,10 +9,21 @@ type StepperProps = {
   max?: number;
   /** What is being counted, for screen readers: "servings", "guests". */
   label: string;
+  /** Button labels for screen readers: "Fewer servings", "More servings". */
+  decreaseLabel: string;
+  increaseLabel: string;
 };
 
 /** − value + in a bordered white box (r1). 44 px buttons; value announced on change. */
-export function Stepper({ value, onChange, min = 1, max = 99, label }: StepperProps) {
+export function Stepper({
+  value,
+  onChange,
+  min = 1,
+  max = 99,
+  label,
+  decreaseLabel,
+  increaseLabel,
+}: StepperProps) {
   const btn =
     "grid size-11 place-items-center rounded-r1 text-ink transition-colors hover:bg-chip disabled:text-line disabled:hover:bg-transparent";
   return (
@@ -22,7 +33,7 @@ export function Stepper({ value, onChange, min = 1, max = 99, label }: StepperPr
         className={btn}
         onClick={() => onChange(Math.max(min, value - 1))}
         disabled={value <= min}
-        aria-label={`Fewer ${label}`}
+        aria-label={decreaseLabel}
       >
         <MinusIcon className="size-5" />
       </button>
@@ -34,7 +45,7 @@ export function Stepper({ value, onChange, min = 1, max = 99, label }: StepperPr
         className={btn}
         onClick={() => onChange(Math.min(max, value + 1))}
         disabled={value >= max}
-        aria-label={`More ${label}`}
+        aria-label={increaseLabel}
       >
         <PlusIcon className="size-5" />
       </button>

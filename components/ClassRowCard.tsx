@@ -1,15 +1,21 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { CalendarIcon, ClockIcon, StarIcon } from "@/components/layout/icons";
 import { SessionTime } from "@/components/SessionTime";
 import type { LiveClass } from "@/content/classes";
 import { formatDuration, formatPrice } from "@/lib/format";
+import { fill } from "@/lib/i18n/format";
+import { useLang, useMessages } from "@/lib/i18n/client";
 
 /**
  * Compact class card (Home): square photo left, title, cook · city, then rating, length,
  * next session and price. The Classes page uses the larger 16:9 ClassCard.
  */
 export function ClassRowCard({ liveClass: c }: { liveClass: LiveClass }) {
+  const t = useMessages().cards;
+  const lang = useLang();
   return (
     <Link
       href={`/classes/${c.id}`}
@@ -27,22 +33,21 @@ export function ClassRowCard({ liveClass: c }: { liveClass: LiveClass }) {
         <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-mute">
           <span className="inline-flex items-center gap-1 tabular-nums">
             <StarIcon className="size-4" />
-            <span className="sr-only">Rated </span>
-            {c.rating.toFixed(1)}
-            <span className="sr-only"> out of 5</span>
+            <span className="sr-only">{fill(t.rated, { rating: c.rating.toFixed(1) })}</span>
+            <span aria-hidden="true">{c.rating.toFixed(1)}</span>
           </span>
           <span className="inline-flex items-center gap-1 tabular-nums">
             <ClockIcon className="size-4" />
-            <span className="sr-only">Length: </span>
-            {formatDuration(c.durationMinutes)}
+            <span className="sr-only">{t.length} </span>
+            {formatDuration(c.durationMinutes, lang)}
           </span>
           <span className="inline-flex items-center gap-1 whitespace-nowrap">
             <CalendarIcon className="size-4" />
-            <span className="sr-only">Next session: </span>
+            <span className="sr-only">{t.nextSession} </span>
             <SessionTime iso={c.nextSession} />
           </span>
           <span className="font-bold text-ink tabular-nums">
-            <span className="sr-only">Price: </span>
+            <span className="sr-only">{t.price} </span>
             {formatPrice(c.priceUsd)}
           </span>
         </p>

@@ -29,7 +29,7 @@ export const supabaseAuth: Auth = {
     const [{ data: profile }, { data: staffRoleRow }] = await Promise.all([
       supabase
         .from("profiles")
-        .select("full_name, avatar_url, role, caption_lang, city, status, suspended_reason, plan, plan_renews_at")
+        .select("full_name, avatar_url, role, caption_lang, city, status, suspended_reason, plan, plan_renews_at, plan_status, plan_cancel_at_period_end")
         .eq("id", user.id)
         .maybeSingle(),
       supabase
@@ -56,13 +56,15 @@ export const supabaseAuth: Auth = {
       status: profile?.status === "suspended" ? "suspended" : "active",
       suspendedReason: profile?.suspended_reason ?? null,
       aal: claimAal,
-      // Same rule as current_plan() in SQL: Plus counts only while it is paid up.
+      // Same rule as current_plan() in SQL: Pro counts only while it is paid up.
       plan:
-        profile?.plan === "plus" &&
+        profile?.plan === "pro" &&
         (!profile.plan_renews_at || new Date(profile.plan_renews_at) > new Date())
-          ? "plus"
+          ? "pro"
           : "free",
       planRenewsAt: profile?.plan_renews_at ?? null,
+      planStatus: profile?.plan_status ?? null,
+      planCancelAtPeriodEnd: profile?.plan_cancel_at_period_end ?? false,
     };
   },
 };

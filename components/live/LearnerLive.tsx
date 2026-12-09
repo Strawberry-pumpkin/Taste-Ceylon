@@ -8,9 +8,10 @@ import { GlobeIcon, HandIcon, PhoneIcon } from "@/components/layout/icons";
 import { IconButton } from "@/components/ui/IconButton";
 import { Segmented } from "@/components/ui/Segmented";
 import type { LiveClass } from "@/content/classes";
-import { getLanguage } from "@/content/languages";
+import { useLang, useMessages } from "@/lib/i18n/client";
+import { fill, languageName } from "@/lib/i18n/format";
 import { useShowOriginal } from "@/lib/caption-prefs";
-import { useLanguage } from "@/lib/use-language";
+import { useCaptionLanguage } from "@/lib/use-language";
 import { AskPanel } from "./AskPanel";
 import { CaptionLanguageSheet } from "./CaptionLanguageSheet";
 import { useCaptions, useLiveRoom } from "./hooks";
@@ -18,22 +19,21 @@ import { LiveScreen } from "./LiveScreen";
 import { LiveStage } from "./LiveStage";
 import { TranscriptPanel } from "./TranscriptPanel";
 
-// TODO(i18n): strings go through the i18n layer once it exists.
 // Learners watch only: no microphone or camera, although the screen guide draws both buttons.
 // TODO(product): the cook's screen does not show raised hands yet; confirm how they should.
 
-const TABS = [
-  { value: "transcript", label: "Transcript" },
-  { value: "ingredients", label: "Ingredients" },
-  { value: "ask", label: "Ask the chef" },
-] as const;
+const TAB_VALUES = ["transcript", "ingredients", "ask"] as const;
 
-type Tab = (typeof TABS)[number]["value"];
+type Tab = (typeof TAB_VALUES)[number];
 
 export function LearnerLive({ liveClass }: { liveClass: LiveClass }) {
+  const messages = useMessages();
+  const t = messages.live;
+  const uiLang = useLang();
+  const tabs = TAB_VALUES.map((value) => ({ value, label: t.tabs[value] }));
   const router = useRouter();
   const { state, connection } = useLiveRoom(liveClass.id, "learner");
-  const [language, setLang] = useLanguage();
+  const [language, setLang] = useCaptionLanguage();
   const lang = language.code;
   const [showOriginal, setShowOriginal] = useShowOriginal();
   const lines = useCaptions(liveClass.id, lang);
@@ -42,7 +42,7 @@ export function LearnerLive({ liveClass }: { liveClass: LiveClass }) {
   const [ticked, setTicked] = useState<readonly string[]>([]);
   const [sent, setSent] = useState<readonly string[]>([]);
 
-  const spoken = getLanguage(liveClass.spokenLanguage).english;
+  const spoken = languageName(liveClass.spokenLanguage, uiLang);
   const cookFirstName = liveClass.cook.name.split(" ")[0];
   const latestOriginal = lines.findLast((l) => l.original)?.original;
   const latestTranslation = lines.findLast((l) => l.translation)?.translation;
@@ -57,7 +57,7 @@ export function LearnerLive({ liveClass }: { liveClass: LiveClass }) {
   return (
     <>
       <LiveScreen
-        title={`Live class: ${liveClass.title}`}
+        title={fill(t.title, { title: liveClass.title })}
         stage={
           <LiveStage
             state={state}
@@ -74,7 +74,9 @@ export function LearnerLive({ liveClass }: { liveClass: LiveClass }) {
               <button
                 type="button"
                 aria-haspopup="dialog"
-                aria-label={`Caption language: ${language.english}`}
+                aria-label={fill(messages.language.captionCurrent, {
+                  name: languageName(language.code, uiLang),
+                })}
                 onClick={() => setChoosingLanguage(true)}
                 className="glass-caption relative inline-flex h-8 shrink-0 items-center gap-1.5 rounded-badge px-2.5 text-cap font-semibold after:absolute after:-inset-1.5"
               >
@@ -95,7 +97,7 @@ export function LearnerLive({ liveClass }: { liveClass: LiveClass }) {
         controls={
           <>
             <IconButton
-              label="Raise your hand"
+              label={t.raiseHand}
               aria-pressed={state.handRaised}
               tone={state.handRaised ? "on" : "off"}
               onClick={() => connection.current?.setHandRaised(!state.handRaised)}
@@ -103,7 +105,7 @@ export function LearnerLive({ liveClass }: { liveClass: LiveClass }) {
               <HandIcon className="size-5" />
             </IconButton>
             <IconButton
-              label="Leave class"
+              label={t.leave}
               tone="danger"
               onClick={() => router.push(`/classes/${liveClass.id}`)}
             >
@@ -115,9 +117,9 @@ export function LearnerLive({ liveClass }: { liveClass: LiveClass }) {
           <>
             <Segmented
               tone="dark"
-              label="Class panels"
+              label={t.panels}
               idPrefix="live"
-              options={TABS}
+              options={tabs}
               value={tab}
               onChange={setTab}
             />
@@ -152,7 +154,7 @@ export function LearnerLive({ liveClass }: { liveClass: LiveClass }) {
                 </ul>
               ) : (
                 <p className="rounded-r1 bg-live-surface p-3.5 text-sm text-live-mute">
-                  No ingredient list for this class yet.
+                  {t.noIngredients}
                 </p>
               )}
             </div>
