@@ -142,6 +142,20 @@ export function planStateFor(subscription: DodoSubscription): PlanState | null {
   }
 }
 
+/**
+ * Projects on Supabase's newer API keys may provide SUPABASE_SECRET_KEYS (JSON, name -> sb_secret_…)
+ * instead of the legacy SUPABASE_SERVICE_ROLE_KEY. Uses the "default" key, else the first one.
+ */
+function defaultSecretKey(json: string | undefined): string | undefined {
+  if (!json) return undefined;
+  try {
+    const keys = JSON.parse(json) as Record<string, string>;
+    return keys.default ?? Object.values(keys)[0];
+  } catch {
+    return undefined;
+  }
+}
+
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 // ---------------------------------------------------------------------------------------------
@@ -156,10 +170,20 @@ async function handle(request: Request): Promise<Response> {
   const apiKey = env("DODO_PAYMENTS_API_KEY");
   const productId = env("DODO_PRO_PRODUCT_ID");
   const supabaseUrl = env("SUPABASE_URL");
-  const serviceRoleKey = env("SUPABASE_SERVICE_ROLE_KEY");
-  if (!secret || !apiKey || !productId || !supabaseUrl || !serviceRoleKey) {
-    console.error("[dodo-webhook] missing secrets: DODO_PAYMENTS_WEBHOOK_KEY, DODO_PAYMENTS_API_KEY or DODO_PRO_PRODUCT_ID");
-    return new Response("Not configured", { status: 500 });
+  const serviceRoleKey = env("SUPABASE_SERVICE_ROLE_KEY") ?? defaultSecretKey(env("SUPABASE_SECRET_KEYS"));
+  const missing = Object.entries({
+    DODO_PAYMENTS_WEBHOOK_KEY: secret,
+    DODO_PAYMENTS_API_KEY: apiKey,
+    DODO_PRO_PRODUCT_ID: productId,
+    SUPABASE_URL: supabaseUrl,
+    "SUPABASE_SERVICE_ROLE_KEY (or SUPABASE_SECRET_KEYS)": serviceRoleKey,
+  })
+    .filter(([, value]) => !value)
+    .map(([name]) => name);
+  if (missing.length) {
+    // Names only, never values.
+    console.error(`[dodo-webhook] missing secrets: ${missing.join(", ")}`);
+    return new Response(`Not configured. Missing: ${missing.join(", ")}`, { status: 500 });
   }
   // Test mode unless live is asked for explicitly, so a missing setting never touches live data.
   const baseUrl =
