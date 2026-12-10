@@ -3,9 +3,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useEffectEvent, useRef, useState, type ChangeEvent } from "react";
-import { CameraIcon, SparkleIcon, UploadIcon } from "@/components/layout/icons";
+import {
+  BookIcon,
+  CameraIcon,
+  ChevronRightIcon,
+  SparkleIcon,
+  UploadIcon,
+} from "@/components/layout/icons";
 import { SpiceMeter } from "@/components/SpiceMeter";
 import { Tag } from "@/components/ui/Tag";
+import { getRecipeDetail } from "@/content/recipe-details";
 import { getRecipeForDish } from "@/content/recipes";
 import { useLang, useMessages } from "@/lib/i18n/client";
 import { fill, plural } from "@/lib/i18n/format";
@@ -389,6 +396,7 @@ function ResultCard({ result }: { result: DishRecognition }) {
   const t = useMessages().scan;
   const lang = useLang();
   const recipe = getRecipeForDish(result.dishId);
+  const description = recipe ? getRecipeDetail(recipe.slug)?.description : undefined;
   const match = percent(result.confidence, lang);
   return (
     <section
@@ -472,6 +480,32 @@ function ResultCard({ result }: { result: DishRecognition }) {
           </ul>
         </>
       ) : null}
+
+      {description ? <p className="mt-5 text-base text-mute">{description}</p> : null}
+
+      {/* Only for dishes we have a recipe for. No Save button: every scan is kept automatically. */}
+      {recipe ? (
+        <Link
+          href={`/recipes/${recipe.slug}`}
+          className="mt-5 inline-flex h-13 w-full min-w-0 items-center justify-center gap-2 rounded-btn bg-leaf px-5 text-base font-semibold text-on-dark transition-colors duration-150 hover:bg-leaf-deep active:bg-leaf-deep"
+        >
+          <BookIcon className="size-5 shrink-0" />
+          {t.howToMake}
+        </Link>
+      ) : null}
+
+      <Link
+        href="/recipes?view=scanned"
+        className="mt-4 flex min-h-11 items-center gap-3 rounded-r1 bg-chip px-4 py-3 text-sm text-ink transition-colors duration-150 hover:bg-line active:bg-line"
+      >
+        <CameraIcon className="size-5 shrink-0 text-mute" />
+        <span className="min-w-0 flex-1">
+          {rich(t.addedToScanned, {
+            b: (c) => <span className="font-semibold text-leaf">{c}</span>,
+          })}
+        </span>
+        <ChevronRightIcon className="size-5 shrink-0 text-mute rtl:rotate-180" />
+      </Link>
 
       <p className="mt-5 border-t border-line pt-4 text-cap text-mute">
         {t.aiWarning}

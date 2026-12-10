@@ -40,15 +40,18 @@ function matches(fields: readonly string[], query: string) {
 export function RecipeBrowser({
   recipes,
   signedIn,
+  initialFilter = "all",
 }: {
   recipes: readonly Recipe[];
   /** Scanned dishes (chip, preview row, list) are only shown to signed-in people. */
   signedIn: boolean;
+  /** Chip selected on arrival, e.g. "scanned" from /recipes?view=scanned. */
+  initialFilter?: Filter;
 }) {
   const t = useMessages().recipes;
   const lang = useLang();
   const [query, setQuery] = useState("");
-  const [filter, setFilter] = useState<Filter>("all");
+  const [filter, setFilter] = useState<Filter>(initialFilter);
   const { saved, toggle } = useSavedRecipes();
   const scans = useScanHistory(signedIn);
   const deferredQuery = useDeferredValue(query);
