@@ -1,15 +1,21 @@
-// Supabase Edge Function: Dodo Payments webhook for the Pro plan.
+// Supabase Edge Function: Dodo Payments webhook for the Pro plan and for single class purchases.
 //
 // Dodo calls https://<project-ref>.supabase.co/functions/v1/dodo-webhook for each event. This
-// checks the signature, reads the subscription's current state from Dodo, works out the plan
-// (CLAUDE.md > Plans) and stores it with apply_billing_event() (migration 20261209000002_billing.sql).
+// checks the signature, then reads the current state from Dodo rather than trusting the event:
+//   subscription.*     the subscription: works out the plan (CLAUDE.md > Plans) and stores it with
+//                      apply_billing_event() (migration 20261209000002_billing.sql);
+//   payment.succeeded  a class payment (checkout metadata kind = "class"): adds the booking with
+//                      apply_class_payment() (migration 20261210000001_class_purchases.sql);
+//   refund.succeeded   a fully refunded class payment: marks the booking refunded with
+//                      apply_class_refund().
+// Subscribe the endpoint to subscription.*, payment.succeeded and refund.succeeded.
 //
 // Deploy with JWT verification OFF: Dodo signs its requests itself and sends no Supabase token.
 //   supabase functions deploy dodo-webhook --no-verify-jwt
 //   (or, in the dashboard editor: Edge Functions > dodo-webhook > Details > "Verify JWT" off)
 //
 // Secrets (Edge Functions > Secrets, or `supabase secrets set`):
-//   DODO_PAYMENTS_API_KEY        test or live API key (needs Subscriptions: Read)
+//   DODO_PAYMENTS_API_KEY        test or live API key (needs Subscriptions: Read and Payments: Read)
 //   DODO_PAYMENTS_WEBHOOK_KEY    the endpoint's signing secret (whsec_…)
 //   DODO_PRO_PRODUCT_ID          the $20 monthly Pro product (pdt_…)
 //   DODO_PAYMENTS_ENVIRONMENT    "test_mode" (default) or "live_mode"
@@ -159,6 +165,48 @@ function defaultSecretKey(json: string | undefined): string | undefined {
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 // ---------------------------------------------------------------------------------------------
+// Class purchases
+// ---------------------------------------------------------------------------------------------
+
+/** The parts of Dodo's Payment object (GET /payments/{id}) used here. */
+export interface DodoPayment {
+  payment_id: string;
+  status: string | null;
+  /** Set by the app when it creates the checkout (lib/services/dodo/payments.ts). */
+  metadata: Record<string, unknown> | null;
+  product_cart: { product_id: string; quantity: number }[] | null;
+  /** "full" once the whole payment has been refunded. */
+  refund_status?: "partial" | "full" | null;
+}
+
+/** Who bought which class, if this is a finished class payment; null for anything else. */
+export function classPurchaseFrom(
+  payment: DodoPayment,
+): { userId: string; classId: string; productId: string } | null {
+  const metadata = payment.metadata ?? {};
+  if (metadata.kind !== "class") return null; // Pro subscription payments and others
+  if (payment.status !== "succeeded") return null;
+  const userId = String(metadata.user_id ?? "");
+  const classId = String(metadata.class_id ?? "");
+  const cart = payment.product_cart ?? [];
+  if (!UUID.test(userId) || !UUID.test(classId) || cart.length !== 1 || cart[0].quantity !== 1 || !cart[0].product_id) {
+    throw new Error(`payment ${payment.payment_id} looks like a class payment but is malformed`);
+  }
+  return { userId, classId, productId: cart[0].product_id };
+}
+
+async function fetchPayment(baseUrl: string, apiKey: string, paymentId: string): Promise<DodoPayment | null> {
+  const response = await fetch(`${baseUrl}/payments/${encodeURIComponent(paymentId)}`, {
+    headers: { Authorization: `Bearer ${apiKey}` },
+  });
+  if (response.status === 404) return null; // another mode, or the dashboard's example event
+  if (!response.ok) {
+    throw new Error(`GET /payments failed: ${response.status} ${(await response.text()).slice(0, 300)}`);
+  }
+  return (await response.json()) as DodoPayment;
+}
+
+// ---------------------------------------------------------------------------------------------
 // Handler
 // ---------------------------------------------------------------------------------------------
 
@@ -197,16 +245,85 @@ async function handle(request: Request): Promise<Response> {
     return new Response("Invalid signature", { status: 401 });
   }
 
-  let event: { type?: string; timestamp?: string; data?: { subscription_id?: string } };
+  let event: { type?: string; timestamp?: string; data?: { subscription_id?: string; payment_id?: string } };
   try {
     event = JSON.parse(rawBody);
   } catch {
     return new Response("Invalid JSON", { status: 400 });
   }
 
-  // Only subscription events change the plan. Payment events (payment.succeeded, …) always come
-  // with a subscription event that carries the same news, so they are acknowledged and skipped.
   const type = event.type ?? "";
+  const eventAt =
+    event.timestamp && !Number.isNaN(Date.parse(event.timestamp))
+      ? event.timestamp
+      : new Date(Number(request.headers.get("webhook-timestamp")) * 1000).toISOString();
+  const webhookId = request.headers.get("webhook-id");
+
+  // Class purchases: a finished payment adds the booking, a full refund removes the access.
+  if (type === "payment.succeeded" || type === "refund.succeeded") {
+    const paymentId = event.data?.payment_id;
+    if (!paymentId) return new Response(null, { status: 204 });
+    try {
+      const payment = await fetchPayment(baseUrl, apiKey, paymentId);
+      if (!payment) {
+        console.warn(`[dodo-webhook] ${type} ${paymentId}: payment not found in Dodo, skipped`);
+        return new Response(null, { status: 204 });
+      }
+      if ((payment.metadata ?? {}).kind !== "class") {
+        // Pro payments land here too. If a class purchase does, Dodo did not pass the checkout's
+        // metadata on to the payment: the key names below show what it did send (no values).
+        console.log(`[dodo-webhook] ${type} ${paymentId}: not a class payment (metadata keys: ${Object.keys(payment.metadata ?? {}).join(", ") || "none"})`);
+        return new Response(null, { status: 204 });
+      }
+
+      const supabase = createClient(supabaseUrl, serviceRoleKey, {
+        auth: { autoRefreshToken: false, persistSession: false },
+      });
+      let outcome: string;
+      if (type === "payment.succeeded") {
+        const purchase = classPurchaseFrom(payment);
+        if (!purchase) return new Response(null, { status: 204 }); // not succeeded (yet)
+        const { data, error } = await supabase.rpc("apply_class_payment", {
+          p_webhook_id: webhookId,
+          p_event_at: eventAt,
+          p_payment_id: paymentId,
+          p_user_id: purchase.userId,
+          p_class_id: purchase.classId,
+          p_product_id: purchase.productId,
+        });
+        if (error) throw error;
+        outcome = data as string;
+      } else {
+        if (payment.refund_status === "partial") {
+          // TODO(product): what a partial refund of a class means for access. Nothing changes for now.
+          console.warn(`[dodo-webhook] ${type} ${paymentId}: partial refund, booking left as it is`);
+          return new Response(null, { status: 204 });
+        }
+        // The payment's refund state can lag the event by a moment: retry until it says "full".
+        if (payment.refund_status !== "full") throw new Error(`payment ${paymentId} not marked fully refunded yet`);
+        const { data, error } = await supabase.rpc("apply_class_refund", {
+          p_webhook_id: webhookId,
+          p_event_at: eventAt,
+          p_payment_id: paymentId,
+        });
+        if (error) throw error;
+        outcome = data as string;
+      }
+
+      console.log(`[dodo-webhook] ${type} ${paymentId}: ${outcome}`);
+      if (["no_user", "no_class", "product_mismatch", "already_booked", "no_booking"].includes(outcome)) {
+        // Money moved without a matching booking, or twice: support needs to look (billing_events has it).
+        console.error(`[dodo-webhook] ${type} ${paymentId} needs a look: ${outcome}`);
+      }
+      return new Response(null, { status: 204 });
+    } catch (error) {
+      console.error(`[dodo-webhook] ${type} ${paymentId} failed`, error);
+      return new Response("Try again", { status: 500 });
+    }
+  }
+
+  // Only subscription events change the plan. Payment events for Pro always come with a
+  // subscription event that carries the same news, so they are acknowledged and skipped.
   const subscriptionId = event.data?.subscription_id;
   if (!type.startsWith("subscription.") || !subscriptionId) {
     return new Response(null, { status: 204 });
@@ -236,16 +353,11 @@ async function handle(request: Request): Promise<Response> {
     if (!state) return new Response(null, { status: 204 }); // still pending
 
     const userId = subscription.metadata?.user_id;
-    const eventAt =
-      event.timestamp && !Number.isNaN(Date.parse(event.timestamp))
-        ? event.timestamp
-        : new Date(Number(request.headers.get("webhook-timestamp")) * 1000).toISOString();
-
     const supabase = createClient(supabaseUrl, serviceRoleKey, {
       auth: { autoRefreshToken: false, persistSession: false },
     });
     const { data: outcome, error } = await supabase.rpc("apply_billing_event", {
-      p_webhook_id: request.headers.get("webhook-id"),
+      p_webhook_id: webhookId,
       p_event_type: type,
       p_event_at: eventAt,
       p_user_id: userId && UUID.test(userId) ? userId : null,

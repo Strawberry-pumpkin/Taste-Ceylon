@@ -9,26 +9,36 @@ import "server-only";
 //   DODO_PAYMENTS_API_KEY        Developer > API Keys (dodo_test_… or dodo_live_…)
 //   DODO_PAYMENTS_ENVIRONMENT    "test_mode" (default) or "live_mode"
 //   DODO_PRO_PRODUCT_ID          the $20 monthly Pro product (pdt_…), from the same mode as the key
+//                                (only Pro needs it; class products are created by the app, see class-products.ts)
 
 const BASE_URLS = {
   test_mode: "https://test.dodopayments.com",
   live_mode: "https://live.dodopayments.com",
 } as const;
 
-export function getDodoConfig() {
+export type DodoMode = keyof typeof BASE_URLS;
+
+/** API access (key and mode). Enough for class purchases; Pro also needs DODO_PRO_PRODUCT_ID. */
+export function getDodoApi() {
   const apiKey = process.env.DODO_PAYMENTS_API_KEY?.trim();
-  const productId = process.env.DODO_PRO_PRODUCT_ID?.trim();
-  if (!apiKey || !productId) return null;
+  if (!apiKey) return null;
   // Test mode unless live is asked for explicitly, so a missing setting never charges real cards.
-  const mode = process.env.DODO_PAYMENTS_ENVIRONMENT?.trim() === "live_mode" ? "live_mode" : "test_mode";
-  return { apiKey, productId, baseUrl: BASE_URLS[mode] };
+  const mode: DodoMode = process.env.DODO_PAYMENTS_ENVIRONMENT?.trim() === "live_mode" ? "live_mode" : "test_mode";
+  return { apiKey, mode, baseUrl: BASE_URLS[mode] };
+}
+
+export function getDodoConfig() {
+  const api = getDodoApi();
+  const productId = process.env.DODO_PRO_PRODUCT_ID?.trim();
+  if (!api || !productId) return null;
+  return { ...api, productId };
 }
 
 export async function dodoFetch<T>(
   path: string,
   init: { method?: "GET" | "POST"; body?: unknown } = {},
 ): Promise<T> {
-  const config = getDodoConfig();
+  const config = getDodoApi();
   if (!config) throw new Error("Dodo Payments is not configured");
   const response = await fetch(`${config.baseUrl}${path}`, {
     method: init.method ?? "GET",

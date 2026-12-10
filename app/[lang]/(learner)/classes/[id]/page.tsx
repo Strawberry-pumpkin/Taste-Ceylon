@@ -6,27 +6,42 @@ import { CalendarIcon, ClockIcon, GlobeIcon, StarIcon } from "@/components/layou
 import { PageShell } from "@/components/layout/PageShell";
 import { SessionTime } from "@/components/SessionTime";
 import { getLanguage } from "@/content/languages";
-import { formatDuration, formatPrice } from "@/lib/format";
+import { formatDuration, formatMoney, formatPrice } from "@/lib/format";
 import { getMessages } from "@/lib/i18n/server";
 import { getLiveClass } from "@/lib/live-class";
+import { classTotalCents } from "@/lib/pricing";
 import { auth, entitlements } from "@/lib/services";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
 type Params = PageProps<"/[lang]/classes/[id]">["params"];
+type SearchParams = PageProps<"/[lang]/classes/[id]">["searchParams"];
+
+// Shown after /api/classes/checkout sends the person back. TODO(i18n): this page's other copy is
+// still English too; move all of it into messages/en.json together.
+const CHECKOUT_NOTES: Record<string, string> = {
+  done: "Payment received. Your seat appears in a moment: refresh this page if the button has not changed.",
+  error: "We could not start the payment. Please try again.",
+  not_connected: "Payments are not connected yet.",
+  not_available: "This class is not open for booking.",
+  already_access: "You already have access to this class.",
+  free_class: "Free classes cannot be booked yet.", // TODO(product): how free classes are booked
+};
 
 export default async function ClassPage(props: PageProps<"/[lang]/classes/[id]">) {
   return (
     <PageShell title={(await getMessages()).pages.class}>
       <Suspense fallback={null}>
-        <ClassDetail params={props.params} />
+        <ClassDetail params={props.params} searchParams={props.searchParams} />
       </Suspense>
     </PageShell>
   );
 }
 
-async function ClassDetail({ params }: { params: Params }) {
+async function ClassDetail({ params, searchParams }: { params: Params; searchParams: SearchParams }) {
   const { id } = await params;
+  const { checkout } = await searchParams;
+  const checkoutNote = typeof checkout === "string" ? CHECKOUT_NOTES[checkout] : undefined;
   const liveClass = await getLiveClass(id);
   if (!liveClass) notFound();
 
@@ -46,12 +61,19 @@ async function ClassDetail({ params }: { params: Params }) {
   const session = await auth.getSession();
   const canJoin = session ? await entitlements.canJoin(session.userId, liveClass.id) : true;
   const isPro = session?.plan === "pro";
+  // Class price plus the 5% service fee: what the learner is charged.
+  const totalUsd = classTotalCents(Math.round(liveClass.priceUsd * 100)) / 100;
 
   const spoken = getLanguage(liveClass.spokenLanguage);
 
   return (
     <div className="space-y-6 pb-[calc(var(--tabbar-space)+var(--s8))] desk:grid desk:grid-cols-[minmax(0,1fr)_380px] desk:items-start desk:gap-8 desk:space-y-0 desk:pb-12">
       <div className="min-w-0 space-y-5">
+        {checkoutNote ? (
+          <p role="status" className="rounded-r1 border border-line bg-card px-4 py-3 text-sm text-ink">
+            {checkoutNote}
+          </p>
+        ) : null}
         <div className="relative aspect-video w-full overflow-hidden rounded-r3 bg-chip">
           <Image
             src={liveClass.image}
@@ -129,17 +151,28 @@ async function ClassDetail({ params }: { params: Params }) {
               {isLive ? "Join live class now" : "Join live class"}
             </Link>
           ) : (
-            <Link
-              href="/plans"
-              className="inline-flex h-13 w-full items-center justify-center gap-2 rounded-btn bg-cinnamon px-6 text-base font-semibold text-on-dark hover:opacity-95"
-            >
-              Get Pro to join all classes
-            </Link>
+            <div className="space-y-2">
+              <form action="/api/classes/checkout" method="post">
+                <input type="hidden" name="classId" value={liveClass.id} />
+                <button
+                  type="submit"
+                  className="inline-flex h-13 w-full items-center justify-center gap-2 rounded-btn bg-cinnamon px-6 text-base font-semibold text-on-dark hover:opacity-95"
+                >
+                  Book &amp; pay {formatMoney(totalUsd)}
+                </button>
+              </form>
+              <Link
+                href="/plans"
+                className="inline-flex h-11 w-full items-center justify-center rounded-btn border border-line bg-card px-6 text-sm font-semibold text-ink hover:bg-chip"
+              >
+                Or get Pro for every class
+              </Link>
+            </div>
           )}
           <p className="hidden text-cap text-mute desk:block">
             {canJoin
               ? "Watch live with real-time translated captions."
-              : "Pro membership unlocks every live class, or book a single seat."}
+              : "Pay once for this class (includes the 5% service fee), or get Pro for every live class."}
           </p>
         </div>
       </aside>

@@ -26,6 +26,14 @@ export const SCANS_PER_MONTH: Record<Plan, number> = { free: 10, pro: 50 };
 /** Pro members get this much off the class price. */
 export const PRO_CLASS_DISCOUNT = 0.2;
 
+/**
+ * What a learner is charged to buy one class, in cents: the cook's class price plus the 5%
+ * service fee. This is the price of the class's Dodo product. Pro members join without buying.
+ */
+export function classTotalCents(priceCents: number): number {
+  return priceCents + Math.round(priceCents * SERVICE_FEE);
+}
+
 const cents = (n: number) => Math.round(n * 100) / 100;
 
 /**

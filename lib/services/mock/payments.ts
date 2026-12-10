@@ -14,4 +14,10 @@ export const mockPayments: Payments = {
   async createPortalLink({ returnUrl }) {
     return { url: returnUrl };
   },
+  async createClassProduct() {
+    throw new Error("Payments are not connected");
+  },
+  async createClassCheckout() {
+    throw new Error("Payments are not connected");
+  },
 };

@@ -18,7 +18,8 @@ If using the **Supabase Dashboard -> SQL Editor**, copy and run each file in `su
 12. `supabase/migrations/20261204000001_remove_staff_aal2_requirement.sql` (staff no longer need 2-step verification)
 13. `supabase/migrations/20261209000001_rename_plus_to_pro.sql` (renames the paid plan Plus to Pro; same price and limits)
 14. `supabase/migrations/20261209000002_billing.sql` (Pro billing: subscription columns on `profiles`, `billing_events` log, `apply_billing_event()` for the Dodo webhook)
-15. `supabase/seed.sql` (optional sample cooks, classes, cases, refunds, and staff)
+15. `supabase/migrations/20261210000001_class_purchases.sql` (buying a single class: Dodo product columns on `classes`, `bookings.payment_id`, `apply_class_payment()` and `apply_class_refund()` for the webhook; cooks can now write only the class-form columns)
+16. `supabase/seed.sql` (optional sample cooks, classes, cases, refunds, and staff)
 
 If using the **Supabase CLI**:
 ```bash
@@ -27,10 +28,15 @@ supabase link --project-ref <your-ref>
 supabase db reset
 ```
 
-### Pro payments webhook (Edge Function)
+### Payments webhook (Edge Function)
 
-Dodo Payments tells Rasa about Pro subscriptions through `supabase/functions/dodo-webhook`.
-It needs migration 14 (`apply_billing_event()`).
+Dodo Payments tells Rasa about Pro subscriptions and single class purchases through
+`supabase/functions/dodo-webhook`. It needs migration 14 (`apply_billing_event()`) and migration 15
+(`apply_class_payment()`, `apply_class_refund()`). Redeploy it after pulling this change.
+
+Buying a class: the Next.js app (not the function) creates one Dodo product per class the first
+time it is bought, using `DODO_PAYMENTS_API_KEY` and the service-role key
+(`SUPABASE_SERVICE_ROLE_KEY` in `.env.local` / the host's settings). Only the webhook adds the booking.
 
 1. **Deploy it with JWT verification off** (Dodo signs its own requests and sends no Supabase token):
    - CLI: `supabase functions deploy dodo-webhook --no-verify-jwt`
@@ -40,7 +46,8 @@ It needs migration 14 (`apply_billing_event()`).
    `DODO_PRO_PRODUCT_ID`, `DODO_PAYMENTS_ENVIRONMENT` (`test_mode` or `live_mode`) and, after step 3,
    `DODO_PAYMENTS_WEBHOOK_KEY`. `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are provided automatically.
 3. **In Dodo** -> Developer -> Webhooks -> Add endpoint:
-   `https://<project-ref>.supabase.co/functions/v1/dodo-webhook`, `subscription.*` events. Copy the
+   `https://<project-ref>.supabase.co/functions/v1/dodo-webhook`, `subscription.*`, `payment.succeeded`
+   and `refund.succeeded` events (the last two are for class purchases). Copy the
    endpoint's signing secret (`whsec_…`) into the `DODO_PAYMENTS_WEBHOOK_KEY` secret.
 4. Check: the endpoint's **Testing -> Send example** should show up in the function's **Logs**
    (as "subscription not found, skipped", since the example is made up). A real test checkout's
