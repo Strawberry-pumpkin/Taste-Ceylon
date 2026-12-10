@@ -245,6 +245,8 @@
     "noAllergens": "No common allergens spotted",
     "spiceLevel": "Spice level:",
     "couldAlsoBe": "Could also be",
+    "howToMake": "How to make it",
+    "addedToScanned": "Added to <b>Recipes › Scanned dishes</b> so you can find it again",
     "aiWarning": "AI results can be wrong. Check allergens before you eat.",
     "errors": {
       "notConnected": "Scanning isn’t connected yet.",
