@@ -43,7 +43,7 @@ document.cookie = "mock_role=cook; path=/"
 - **Node.js 24** (the caption worker runs `.mts` files directly) and **npm**. The repo uses
   `package-lock.json`, so use `npm`, not `pnpm`.
 - Optional, depending on what you work on: a Supabase project, a Gemini API key, a LiveKit server
-  or LiveKit Cloud project, a Dodo Payments test account, a Firebase project.
+  or LiveKit Cloud project, a Dodo Payments test account.
 
 ## Setup
 
@@ -67,16 +67,22 @@ Fill in only the groups you need (see [Environment variables](#environment-varia
    (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`).
 4. For buying classes, also set `SUPABASE_SERVICE_ROLE_KEY` (server only).
 
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 ### 3. Gemini (dish scanner and live captions)
 
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 Create a key in [Google AI Studio](https://aistudio.google.com) and set `GEMINI_API_KEY`.
 Free-tier requests can be used by Google to improve its products, so do not send recordings of
 people who have not agreed to it.
 
+## Learn More
 ### 4. Live video (LiveKit)
 
+To learn more about Next.js, take a look at the following resources:
 Live video is a mock by default. For real video:
 
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 1. Run a LiveKit server locally: `livekit-server --dev` (install from
    <https://docs.livekit.io/home/self-hosting/local/>), or create a LiveKit Cloud project.
 2. Set `LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET` and `NEXT_PUBLIC_VIDEO_ROOM=livekit`.
@@ -84,6 +90,7 @@ Live video is a mock by default. For real video:
 3. Open the cook's page and the learner's page in separate browser profiles or at different
    addresses (`localhost` and `127.0.0.1`) so their sign-in cookies stay apart.
 
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 Learners only watch. Only the cook publishes camera and microphone.
 
 ### 5. Live captions worker
@@ -95,6 +102,7 @@ the translated captions.
 node --env-file=.env.local worker/captions/server.mts
 ```
 
+## Deploy on Vercel
 - It listens on port 4001. The app calls it through `CAPTION_WORKER_URL`.
 - Set `CAPTION_WORKER_SECRET` to the same value in the app and in the worker's `.env.local`.
 - When the app is deployed, the worker must be reachable over HTTPS. A Cloudflare tunnel does this
@@ -104,10 +112,8 @@ node --env-file=.env.local worker/captions/server.mts
   pointing at the **same** LiveKit server the deployed app uses.
 - To judge Gemini's quality on your own recordings first, see `worker/captions/test-kit/README.md`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 ### 6. Payments (Dodo Payments, test mode)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 1. In Dodo, create an API key and a **$20 monthly** Pro product (test mode).
 2. Set `DODO_PAYMENTS_API_KEY` and `DODO_PRO_PRODUCT_ID`. Leave `DODO_PAYMENTS_ENVIRONMENT` empty
    (or `test_mode`) until you go live.
@@ -117,12 +123,6 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
    `subscription.*`, `payment.succeeded` and `refund.succeeded`.
 4. Each class gets its own Dodo product the first time someone buys it. Pro members and admins
    join any class without buying.
-
-## Learn More
-### 7. Firebase (scan history)
-
-Optional. Fill in the `NEXT_PUBLIC_FIREBASE_*` values from your Firebase web app. Without them, scan
-history uses the mock service.
 
 ## Environment variables
 
@@ -136,28 +136,16 @@ NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
 SUPABASE_SERVICE_ROLE_KEY=            # secret, server only
 
-To learn more about Next.js, take a look at the following resources:
-# Firebase (scan history)
-NEXT_PUBLIC_FIREBASE_API_KEY=
-NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=
-NEXT_PUBLIC_FIREBASE_PROJECT_ID=
-NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=
-NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=
-NEXT_PUBLIC_FIREBASE_APP_ID=
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 # Gemini (dish scanner and live captions)
 GEMINI_API_KEY=                       # secret
+GEMINI_MODEL=                         # optional: leave empty for the default
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 # Live video (LiveKit). NEXT_PUBLIC_VIDEO_ROOM=livekit turns on real video
 NEXT_PUBLIC_VIDEO_ROOM=
 LIVEKIT_URL=
 LIVEKIT_API_KEY=                      # secret
 LIVEKIT_API_SECRET=                   # secret
 
-## Deploy on Vercel
 # Live captions worker
 CAPTION_WORKER_URL=
 CAPTION_WORKER_SECRET=                # secret, same value in the app and the worker
@@ -166,12 +154,11 @@ CAPTION_WORKER_SECRET=                # secret, same value in the app and the wo
 DODO_PAYMENTS_API_KEY=                # secret
 DODO_PAYMENTS_ENVIRONMENT=            # test_mode (default) or live_mode
 DODO_PRO_PRODUCT_ID=
+DODO_PAYMENTS_WEBHOOK_KEY=            # secret; only the Supabase Edge Function reads it (set it there too)
 ```
 
-Two more are set elsewhere: `DODO_PAYMENTS_WEBHOOK_KEY` is a Supabase secret for the payments Edge
-Function, not a `.env.local` value. `MOCK_SESSION_ROLE` (learner, cook, moderator, support or
-admin) is an optional way to pick the mock user. Model and port overrides are listed, commented out,
-in `.env.example`.
+`MOCK_SESSION_ROLE` (learner, cook, moderator, support or admin) is an optional way to pick the mock
+user. Port overrides are listed, commented out, in `.env.example`.
 
 ## Commands
 
