@@ -10,7 +10,8 @@ let client: GoogleGenAI | null = null;
 /** Created on first use so a missing key fails the scan, not the whole server. */
 function getClient() {
   const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) throw new Error("GEMINI_API_KEY is not set in .env.local");
+  // Locally from .env.local; when deployed, from the hosting platform's environment variables.
+  if (!apiKey) throw new Error("GEMINI_API_KEY is not set");
   client ??= new GoogleGenAI({ apiKey });
   return client;
 }

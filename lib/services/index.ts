@@ -10,7 +10,6 @@ import { mockLiveSessions } from "./mock/live-sessions";
 import { getDodoConfig } from "./dodo/client";
 import { dodoPayments } from "./dodo/payments";
 import { mockPayments } from "./mock/payments";
-import { ollamaDishRecognizer } from "./ollama/dish-recognizer";
 import type { Payments } from "./payments";
 import { supabaseAuth } from "./supabase/auth";
 import { supabaseEntitlements } from "./supabase/entitlements";
@@ -28,7 +27,6 @@ export const liveSessions: LiveSessions = supabase ? supabaseLiveSessions : mock
 // Server only. Dodo once DODO_PAYMENTS_API_KEY and DODO_PRO_PRODUCT_ID are set (see ./dodo/client.ts).
 export const payments: Payments = getDodoConfig() ? dodoPayments : mockPayments;
 
-// Server only: both recognizers import "server-only", so client components cannot use this.
-// DISH_RECOGNIZER=ollama in .env.local uses a local model for testing; anything else uses Gemini.
-export const dishRecognizer: DishRecognizer =
-  process.env.DISH_RECOGNIZER === "ollama" ? ollamaDishRecognizer : geminiDishRecognizer;
+// Server only: the recognizer imports "server-only", so client components cannot use this.
+// Needs GEMINI_API_KEY (and optionally GEMINI_MODEL) in the environment.
+export const dishRecognizer: DishRecognizer = geminiDishRecognizer;

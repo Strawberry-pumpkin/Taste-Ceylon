@@ -1,7 +1,7 @@
 import { RECIPES } from "@/content/recipes";
 import type { DishMatch, DishRecognition } from "./dish-recognizer";
 
-/** Shared by every DishRecognizer (Gemini, Ollama) so they all answer the same question. */
+/** The question every DishRecognizer asks, and the JSON shape it must answer in. */
 
 export const MAX_ALTERNATIVES = 3;
 
