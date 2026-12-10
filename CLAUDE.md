@@ -261,7 +261,10 @@ offline. Never call a vendor SDK from a component.
   Only Dodo's webhook changes a plan: the Supabase Edge Function `supabase/functions/dodo-webhook`
   (Deno, deployed with `--no-verify-jwt`; secrets in Supabase, see the file header) calls
   `apply_billing_event()` from migration `20261209000002_billing.sql`.
-  Class bookings: `createCheckout(bookingDraft)`, not built yet; its webhook will confirm the booking.
+  Class purchases: `createClassProduct()` (one Dodo product per class, price = class price + 5% fee,
+  created on first purchase by `lib/class-purchase.ts`) and `createClassCheckout()`, reached through
+  `POST /api/classes/checkout`. The same webhook adds the booking (`apply_class_payment()`, migration
+  `20261210000001_class_purchases.sql`). Who may watch: admin, active Pro, or a paid booking.
 - `Auth` (email + Google/Apple), `Storage` (scans deleted after 30 days, recordings after 7)
 Secrets only in env vars (`.env.local`, never committed).
 
