@@ -9,7 +9,10 @@ import { TOP_NAV_ITEMS, isActive } from "./nav-items";
 export function NavLinksView({ pathname }: { pathname: string | null }) {
   const t = useMessages().nav;
   return (
-    <ul className="flex min-w-0 items-center gap-0.5 wide:gap-1">
+    <ul
+      data-nav-row
+      className="scrollbar-none flex min-w-0 items-center gap-0.5 overflow-x-auto wide:gap-1"
+    >
       {TOP_NAV_ITEMS.map((item) => {
         const active = isActive(item, pathname);
         return (

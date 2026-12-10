@@ -498,6 +498,67 @@
     outline: 3px solid var(--cinnamon);
     outline-offset: 2px;
   }
+
+  /* Translations run longer than English (German compounds, Tamil words). A word wider than its
+     box breaks instead of overflowing; hyphenation follows <html lang>. */
+  h1,
+  h2,
+  h3,
+  dt,
+  dd {
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+}
+
+/* ==========================================================================
+   Per-script type (interface language on <html lang>, see app/[lang]/layout.tsx).
+   The type scale is tuned for Latin text. These override the @theme tokens per language.
+   ========================================================================== */
+
+/* Tight negative tracking breaks Arabic letter joining and crowds Indic and CJK glyphs. */
+html:lang(ar),
+html:lang(hi),
+html:lang(ta),
+html:lang(ja),
+html:lang(zh),
+html:lang(ko) {
+  --text-h2--letter-spacing: 0;
+  --text-h1--letter-spacing: 0;
+  --text-h1-desk--letter-spacing: 0;
+  --text-display--letter-spacing: 0;
+  --text-display-desk--letter-spacing: 0;
+  --text-mega--letter-spacing: 0;
+  --text-mega-desk--letter-spacing: 0;
+  --text-stat--letter-spacing: 0;
+  --text-stat-desk--letter-spacing: 0;
+}
+
+/* Tamil, Hindi and Arabic have marks above and below the line: headings need more leading. */
+html:lang(ta),
+html:lang(hi),
+html:lang(ar) {
+  --text-h2--line-height: 1.4;
+  --text-h1--line-height: 1.3;
+  --text-h1-desk--line-height: 1.3;
+  --text-display--line-height: 1.3;
+  --text-display-desk--line-height: 1.25;
+  --text-mega--line-height: 1.25;
+  --text-mega-desk--line-height: 1.2;
+  --text-stat--line-height: 1.25;
+  --text-stat-desk--line-height: 1.2;
+}
+
+/* Tamil words are long and its glyphs wide: one step down on the large sizes. */
+html:lang(ta) {
+  --text-h1: 26px;
+  --text-h1-desk: 34px;
+  --text-display: 26px;
+  --text-display-desk: 44px;
+  --text-mega: 28px;
+  --text-mega-desk: clamp(40px, 4vw, 60px);
+  --text-stat: 22px;
+  --text-stat-desk: 44px;
 }
 
 /* ==========================================================================
