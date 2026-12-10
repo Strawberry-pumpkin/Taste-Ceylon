@@ -1,6 +1,11 @@
 import type { Room, VideoTrack } from "livekit-client";
 import { endLiveClassAction, getJoinTokenAction } from "@/lib/actions/live";
-import { CAPTION_TOPIC, decodeCaption } from "@/lib/livekit/captions";
+import {
+  CAPTION_STATUS_TOPIC,
+  CAPTION_TOPIC,
+  decodeCaption,
+  decodeCaptionStatus,
+} from "@/lib/livekit/captions";
 import type { RoomConnection, RoomState, VideoRoom } from "../video-room";
 import { clearRoomCaptions, publishRoomCaption } from "./caption-bus";
 
@@ -126,9 +131,21 @@ export const livekitVideoRoom: VideoRoom = {
           syncPeople();
         })
         .on(RoomEvent.DataReceived, (payload, _participant, _kind, topic) => {
+          if (topic === CAPTION_STATUS_TOPIC) {
+            const languages = decodeCaptionStatus(payload);
+            if (languages) update({ captionLanguages: languages });
+            return;
+          }
           if (topic !== CAPTION_TOPIC) return;
           const caption = decodeCaption(payload);
-          if (caption) publishRoomCaption(classId, caption);
+          if (!caption) return;
+          publishRoomCaption(classId, caption);
+          if (
+            caption.track === "translation" &&
+            !state.captionLanguages.includes(caption.lang)
+          ) {
+            update({ captionLanguages: [...state.captionLanguages, caption.lang] });
+          }
         })
         .on(RoomEvent.Disconnected, (reason) => {
           if (closed || isFinal()) return;

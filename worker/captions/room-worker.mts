@@ -14,7 +14,12 @@ import {
   type RemoteTrack,
 } from "@livekit/rtc-node";
 import { AccessToken } from "livekit-server-sdk";
-import { CAPTION_TOPIC, encodeCaption } from "../../lib/livekit/captions.ts";
+import {
+  CAPTION_STATUS_TOPIC,
+  CAPTION_TOPIC,
+  encodeCaption,
+  encodeCaptionStatus,
+} from "../../lib/livekit/captions.ts";
 import {
   GEMINI_CHUNK_MS,
   GEMINI_CHUNK_SAMPLES,
@@ -133,6 +138,18 @@ function finalizeWav() {
       });
     });
   });
+}
+
+function publishStatus() {
+  if (shuttingDown || !room.isConnected || !room.localParticipant) return;
+  void room.localParticipant
+    .publishData(encodeCaptionStatus(targetLanguages), {
+      reliable: true,
+      topic: CAPTION_STATUS_TOPIC,
+    })
+    .catch((error: unknown) => {
+      console.error("[worker] failed to publish caption status:", error);
+    });
 }
 
 function publishCaption(event: GeminiCaptionEvent) {
@@ -277,6 +294,9 @@ process.once("SIGINT", () => void shutdown());
 process.once("SIGTERM", () => void shutdown());
 
 room
+  .on(RoomEvent.ParticipantConnected, () => {
+    publishStatus();
+  })
   .on(RoomEvent.TrackSubscribed, (track) => {
     if (track.kind === TrackKind.KIND_AUDIO) {
       void pumpAudio(track);
@@ -298,4 +318,5 @@ console.log(
 );
 await Promise.all(sessions.map((s) => s.start()));
 await room.connect(livekitUrl, await token.toJwt(), { autoSubscribe: true, dynacast: false });
+publishStatus();
 console.log(`[worker] connected to ${classId}, waiting for cook audio...`);

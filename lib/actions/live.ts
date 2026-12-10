@@ -3,6 +3,7 @@
 import { randomUUID } from "node:crypto";
 import { AccessToken } from "livekit-server-sdk";
 import { getLiveClass } from "@/lib/live-class";
+import { startCaptionWorker, stopCaptionWorker } from "@/lib/livekit/caption-worker";
 import { buildGrant } from "@/lib/livekit/grants";
 import { getLivekitConfig, livekitApi } from "@/lib/livekit/server";
 import { auth, entitlements, liveSessions } from "@/lib/services";
@@ -36,7 +37,10 @@ export async function getJoinTokenAction(classId: string, role: RoomRole): Promi
     if (session.role !== "cook" || session.userId !== liveClass.cookUserId) {
       return { ok: false, error: "not-allowed" };
     }
-    await markLive(classId, true);
+    await Promise.all([
+      markLive(classId, true),
+      startCaptionWorker(classId, liveClass.spokenLanguage),
+    ]);
   } else if (!(await entitlements.canJoin(session.userId, classId))) {
     return { ok: false, error: "not-allowed" };
   }
@@ -79,6 +83,6 @@ export async function endLiveClassAction(
     // A room nobody joined does not exist; that still counts as ended.
     if ((error as { status?: number }).status !== 404) return { ok: false, error: "unavailable" };
   }
-  await markLive(classId, false);
+  await Promise.all([markLive(classId, false), stopCaptionWorker(classId)]);
   return { ok: true };
 }
